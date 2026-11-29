@@ -1,0 +1,24 @@
+{
+  "opportunityId": "OPP-24020",
+  "synthetic": true,
+  "purpose": "evaluation",
+  "note": "Synthetic evaluation evidence. All companies, people and events are fictitious.",
+  "documents": [
+    {
+      "documentId": "proposal-review",
+      "title": "Proposal Review Notes - Demand Forecasting Program",
+      "documentType": "Meeting notes",
+      "documentDate": "2026-11-15",
+      "author": "Imani Brooks, Solution Architect, Contoso Cloud Solutions",
+      "version": null,
+      "opportunityId": "OPP-24020",
+      "accountId": "ACC-10010",
+      "sourceFile": "source/OPP-24020/proposal-review.md",
+      "pdfFile": "OPP-24020/proposal-review.pdf",
+      "sourceSha256": "5265790caa5593284d76d9877723fef38b85d071b90bc5997856db4ee833d4c5",
+      "pdfSha256": "cb9b05c6a7a58b29431343ed4e344c7272c589fc28887cc949fac07511ae9995",
+      "pdfBytes": 3839,
+      "pages": 1
+    }
+  ]
+}

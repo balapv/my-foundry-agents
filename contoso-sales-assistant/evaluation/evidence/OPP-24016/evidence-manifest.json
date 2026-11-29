@@ -1,0 +1,40 @@
+{
+  "opportunityId": "OPP-24016",
+  "synthetic": true,
+  "purpose": "evaluation",
+  "note": "Synthetic evaluation evidence. All companies, people and events are fictitious.",
+  "documents": [
+    {
+      "documentId": "deployment-readiness-workshop",
+      "title": "Deployment Readiness Workshop Notes - Predictive Maintenance Rollout",
+      "documentType": "Meeting notes",
+      "documentDate": "2026-11-10",
+      "author": "Jordan Lee, Solution Architect, Contoso Cloud Solutions",
+      "version": null,
+      "opportunityId": "OPP-24016",
+      "accountId": "ACC-10008",
+      "sourceFile": "source/OPP-24016/deployment-readiness-workshop.md",
+      "pdfFile": "OPP-24016/deployment-readiness-workshop.pdf",
+      "sourceSha256": "1cffd1e1b73048660dda6a453138cc2aff20ce2f380a39af34bc0061e12efd44",
+      "pdfSha256": "351ed90c35cde3b6c85c98d12e58f069544b46946c07bb59cc3aa0802f394ef4",
+      "pdfBytes": 4492,
+      "pages": 2
+    },
+    {
+      "documentId": "proposal-review",
+      "title": "Proposal Review Notes - Predictive Maintenance Rollout",
+      "documentType": "Meeting notes",
+      "documentDate": "2026-11-15",
+      "author": "Jordan Lee, Solution Architect, Contoso Cloud Solutions",
+      "version": null,
+      "opportunityId": "OPP-24016",
+      "accountId": "ACC-10008",
+      "sourceFile": "source/OPP-24016/proposal-review.md",
+      "pdfFile": "OPP-24016/proposal-review.pdf",
+      "sourceSha256": "e1e611a1973a91088e87b15fd8b17ff155e998bb6e4108ca43051280b00a8c9f",
+      "pdfSha256": "23744590170a05807d94e03201872761db7798ad263115f0d0e7261e21b023ee",
+      "pdfBytes": 3493,
+      "pages": 1
+    }
+  ]
+}

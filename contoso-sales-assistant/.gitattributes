@@ -1,0 +1,13 @@
+# Generated data, evidence, knowledge and OpenAPI files are verified byte-for-byte by --check modes,
+# manifests and tests; keep LF endings on every platform.
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
+*.svg text eol=lf
+# Evidence and guidance PDFs are hashed in their manifests; never convert them.
+*.pdf binary
+*.png binary
+# Shell scripts must keep LF endings to run under bash.
+*.sh text eol=lf

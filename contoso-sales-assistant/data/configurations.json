@@ -1,0 +1,1421 @@
+{
+  "recordsAsOf": "2026-11-16T17:00:00Z",
+  "configurations": [
+    {
+      "configurationId": "CFG-24002",
+      "opportunityId": "OPP-24002",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-05-27",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "AI Model Training Capacity for Adatum Corporation.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1012",
+          "quantity": 8,
+          "unitPrice": 48000,
+          "termYears": 3,
+          "lineTotal": 1152000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1010",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "termYears": 3,
+          "lineTotal": 90000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1242000
+    },
+    {
+      "configurationId": "CFG-24003",
+      "opportunityId": "OPP-24003",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2024-02-09",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Analytics Lakehouse for production reporting at the Grand Rapids plant, with onboarding services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 35000,
+          "termYears": null,
+          "lineTotal": 35000,
+          "notes": "Onboarding package."
+        }
+      ],
+      "totalAmount": 185000
+    },
+    {
+      "configurationId": "CFG-24004",
+      "opportunityId": "OPP-24004",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-07-24",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Customer Messaging AI for Alpine Ski House.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 2,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 360000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 145000,
+          "termYears": null,
+          "lineTotal": 145000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 505000
+    },
+    {
+      "configurationId": "CFG-24006",
+      "opportunityId": "OPP-24006",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-09-18",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Service Desk AI for Bellows College.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 2,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 360000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 220000,
+          "termYears": null,
+          "lineTotal": 220000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 580000
+    },
+    {
+      "configurationId": "CFG-24008",
+      "opportunityId": "OPP-24008",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-11-03",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Retail Analytics Modernization for Best For You Organics Company.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 2,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 300000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2002",
+          "quantity": 1,
+          "unitPrice": 135000,
+          "termYears": null,
+          "lineTotal": 135000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 435000
+    },
+    {
+      "configurationId": "CFG-24010",
+      "opportunityId": "OPP-24010",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-11-01",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Customer Care AI for City Power & Light.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 6,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 1080000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 100000,
+          "termYears": null,
+          "lineTotal": 100000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1180000
+    },
+    {
+      "configurationId": "CFG-24011",
+      "opportunityId": "OPP-24011",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-11-15",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Demand Forecasting Program for Coho Winery.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1008",
+          "quantity": 1,
+          "unitPrice": 70000,
+          "termYears": 3,
+          "lineTotal": 210000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 175000,
+          "termYears": null,
+          "lineTotal": 175000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 535000
+    },
+    {
+      "configurationId": "CFG-24013",
+      "opportunityId": "OPP-24013",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-09-11",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Customer Messaging AI for Consolidated Messenger.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 1,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 180000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 105000,
+          "termYears": null,
+          "lineTotal": 105000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 285000
+    },
+    {
+      "configurationId": "CFG-24015",
+      "opportunityId": "OPP-24015",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-11-15",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Vision Inspection Expansion for Fabrikam Inc.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1002",
+          "quantity": 1,
+          "unitPrice": 45000,
+          "termYears": 3,
+          "lineTotal": 135000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1005",
+          "quantity": 7,
+          "unitPrice": 4000,
+          "termYears": null,
+          "lineTotal": 28000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 70000,
+          "termYears": null,
+          "lineTotal": 70000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 233000
+    },
+    {
+      "configurationId": "CFG-24016",
+      "opportunityId": "OPP-24016",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-11-02",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Predictive Maintenance Rollout for Fabrikam Inc.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1003",
+          "quantity": 4,
+          "unitPrice": 40000,
+          "termYears": 3,
+          "lineTotal": 480000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1004",
+          "quantity": 1,
+          "unitPrice": 20000,
+          "termYears": 3,
+          "lineTotal": 60000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 145000,
+          "termYears": null,
+          "lineTotal": 145000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 685000
+    },
+    {
+      "configurationId": "CFG-24017",
+      "opportunityId": "OPP-24017",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-10-09",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Contoso AI Factory Platform with vision quality inspection at four plants (Grand Rapids, Fort Wayne, Toledo, Greenville), historian, MES and ERP connectors, 25 edge inference nodes, fixed-fee implementation services and a three-year Premier Success Plan.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1001",
+          "quantity": 1,
+          "unitPrice": 380000,
+          "termYears": 3,
+          "lineTotal": 1140000,
+          "notes": "Enterprise subscription."
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1002",
+          "quantity": 4,
+          "unitPrice": 45000,
+          "termYears": 3,
+          "lineTotal": 540000,
+          "notes": "One license per plant."
+        },
+        {
+          "lineNumber": 3,
+          "productId": "PRD-1004",
+          "quantity": 3,
+          "unitPrice": 20000,
+          "termYears": 3,
+          "lineTotal": 180000,
+          "notes": "Historian, MES and ERP connectors."
+        },
+        {
+          "lineNumber": 4,
+          "productId": "PRD-1005",
+          "quantity": 25,
+          "unitPrice": 4000,
+          "termYears": null,
+          "lineTotal": 100000,
+          "notes": "Inspection-station edge nodes."
+        },
+        {
+          "lineNumber": 5,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 320000,
+          "termYears": null,
+          "lineTotal": 320000,
+          "notes": "Platform deployment, connector configuration, model onboarding and plant go-live support for four plants."
+        },
+        {
+          "lineNumber": 6,
+          "productId": "SVC-2003",
+          "quantity": 1,
+          "unitPrice": 40000,
+          "termYears": 3,
+          "lineTotal": 120000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 2400000
+    },
+    {
+      "configurationId": "CFG-24018",
+      "opportunityId": "OPP-24018",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-10-27",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Content Document Intelligence for First Up Consultants.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1006",
+          "quantity": 2,
+          "unitPrice": 90000,
+          "termYears": 3,
+          "lineTotal": 540000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 220000,
+          "termYears": null,
+          "lineTotal": 220000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 760000
+    },
+    {
+      "configurationId": "CFG-24020",
+      "opportunityId": "OPP-24020",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-11-01",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Demand Forecasting Program for Fourth Coffee.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1008",
+          "quantity": 2,
+          "unitPrice": 70000,
+          "termYears": 3,
+          "lineTotal": 420000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 60000,
+          "termYears": null,
+          "lineTotal": 60000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 630000
+    },
+    {
+      "configurationId": "CFG-24021",
+      "opportunityId": "OPP-24021",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-10-21",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Retail Analytics Modernization for Fourth Coffee.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2002",
+          "quantity": 1,
+          "unitPrice": 215000,
+          "termYears": null,
+          "lineTotal": 215000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 365000
+    },
+    {
+      "configurationId": "CFG-24022",
+      "opportunityId": "OPP-24022",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-11-15",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Contact Center AI for Humongous Insurance.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 8,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 1440000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 160000,
+          "termYears": null,
+          "lineTotal": 160000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1600000
+    },
+    {
+      "configurationId": "CFG-24023",
+      "opportunityId": "OPP-24023",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-09-02",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "AI Factory Platform for fraud scoring with Advanced Security & Compliance Pack, Secure AI Landing Zone and implementation services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1001",
+          "quantity": 1,
+          "unitPrice": 380000,
+          "termYears": 3,
+          "lineTotal": 1140000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1011",
+          "quantity": 1,
+          "unitPrice": 25000,
+          "termYears": 3,
+          "lineTotal": 75000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "PRD-1010",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "termYears": 3,
+          "lineTotal": 90000,
+          "notes": null
+        },
+        {
+          "lineNumber": 4,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 245000,
+          "termYears": null,
+          "lineTotal": 245000,
+          "notes": "Fraud model onboarding and integration with the payments switch."
+        }
+      ],
+      "totalAmount": 1550000
+    },
+    {
+      "configurationId": "CFG-24024",
+      "opportunityId": "OPP-24024",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2025-12-03",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Patient Communications AI for Lamna Healthcare Company.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 5,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 900000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 195000,
+          "termYears": null,
+          "lineTotal": 195000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1095000
+    },
+    {
+      "configurationId": "CFG-24026",
+      "opportunityId": "OPP-24026",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-10-31",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "AI Platform Standardization for Litware Inc.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1001",
+          "quantity": 1,
+          "unitPrice": 380000,
+          "termYears": 3,
+          "lineTotal": 1140000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1011",
+          "quantity": 1,
+          "unitPrice": 25000,
+          "termYears": 3,
+          "lineTotal": 75000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "termYears": null,
+          "lineTotal": 55000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1270000
+    },
+    {
+      "configurationId": "CFG-24027",
+      "opportunityId": "OPP-24027",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-11-15",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Engagement Analytics Platform for Lucerne Publishing.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2002",
+          "quantity": 1,
+          "unitPrice": 240000,
+          "termYears": null,
+          "lineTotal": 240000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 390000
+    },
+    {
+      "configurationId": "CFG-24028",
+      "opportunityId": "OPP-24028",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-11-02",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Service Desk AI for Lucerne Publishing.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 1,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 180000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 115000,
+          "termYears": null,
+          "lineTotal": 115000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 295000
+    },
+    {
+      "configurationId": "CFG-24029",
+      "opportunityId": "OPP-24029",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-04-17",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Shipping Document Automation for Margie's Travel.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1006",
+          "quantity": 2,
+          "unitPrice": 90000,
+          "termYears": 3,
+          "lineTotal": 540000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 210000,
+          "termYears": null,
+          "lineTotal": 210000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 750000
+    },
+    {
+      "configurationId": "CFG-24030",
+      "opportunityId": "OPP-24030",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-05-21",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Customer Messaging AI for Margie's Travel.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 4,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 720000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 65000,
+          "termYears": null,
+          "lineTotal": 65000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 785000
+    },
+    {
+      "configurationId": "CFG-24031",
+      "opportunityId": "OPP-24031",
+      "configurationVersion": "0.2",
+      "lastUpdatedDate": "2026-09-14",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Document Intelligence with Analytics Lakehouse and implementation services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1006",
+          "quantity": 2,
+          "unitPrice": 90000,
+          "termYears": 3,
+          "lineTotal": 540000,
+          "notes": "Two hospital regions."
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 260000,
+          "termYears": null,
+          "lineTotal": 260000,
+          "notes": "EHR integration."
+        }
+      ],
+      "totalAmount": 950000
+    },
+    {
+      "configurationId": "CFG-24032",
+      "opportunityId": "OPP-24032",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-11-08",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Predictive Maintenance Rollout for Munson's Pickles and Preserves Farm.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1003",
+          "quantity": 6,
+          "unitPrice": 40000,
+          "termYears": 3,
+          "lineTotal": 720000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1004",
+          "quantity": 3,
+          "unitPrice": 20000,
+          "termYears": 3,
+          "lineTotal": 180000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 180000,
+          "termYears": null,
+          "lineTotal": 180000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1080000
+    },
+    {
+      "configurationId": "CFG-24036",
+      "opportunityId": "OPP-24036",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-06-29",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "AI Model Training Capacity for Proseware Inc.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1012",
+          "quantity": 12,
+          "unitPrice": 48000,
+          "termYears": 3,
+          "lineTotal": 1728000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1010",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "termYears": 3,
+          "lineTotal": 90000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1818000
+    },
+    {
+      "configurationId": "CFG-24037",
+      "opportunityId": "OPP-24037",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-02-13",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "AI Model Training Capacity for Relecloud.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1012",
+          "quantity": 11,
+          "unitPrice": 48000,
+          "termYears": 3,
+          "lineTotal": 1584000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1010",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "termYears": 3,
+          "lineTotal": 90000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1674000
+    },
+    {
+      "configurationId": "CFG-24038",
+      "opportunityId": "OPP-24038",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-09-21",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "AI Factory Platform, Document Intelligence, security pack and implementation services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1001",
+          "quantity": 1,
+          "unitPrice": 380000,
+          "termYears": 3,
+          "lineTotal": 1140000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1006",
+          "quantity": 1,
+          "unitPrice": 90000,
+          "termYears": 3,
+          "lineTotal": 270000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "PRD-1011",
+          "quantity": 1,
+          "unitPrice": 25000,
+          "termYears": 3,
+          "lineTotal": 75000,
+          "notes": null
+        },
+        {
+          "lineNumber": 4,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 215000,
+          "termYears": null,
+          "lineTotal": 215000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1700000
+    },
+    {
+      "configurationId": "CFG-24041",
+      "opportunityId": "OPP-24041",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-10-26",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Engagement Analytics Platform for Southridge Video.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2002",
+          "quantity": 1,
+          "unitPrice": 100000,
+          "termYears": null,
+          "lineTotal": 100000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 250000
+    },
+    {
+      "configurationId": "CFG-24042",
+      "opportunityId": "OPP-24042",
+      "configurationVersion": "0.3",
+      "lastUpdatedDate": "2026-08-14",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Demand Forecasting for two business units with Analytics Lakehouse and implementation services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1008",
+          "quantity": 2,
+          "unitPrice": 70000,
+          "termYears": 3,
+          "lineTotal": 420000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 150000,
+          "termYears": null,
+          "lineTotal": 150000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 720000
+    },
+    {
+      "configurationId": "CFG-24044",
+      "opportunityId": "OPP-24044",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-10-29",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Demand Forecasting Program for Tailspin Toys.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1008",
+          "quantity": 2,
+          "unitPrice": 70000,
+          "termYears": 3,
+          "lineTotal": 420000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 105000,
+          "termYears": null,
+          "lineTotal": 105000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 675000
+    },
+    {
+      "configurationId": "CFG-24046",
+      "opportunityId": "OPP-24046",
+      "configurationVersion": "1.1",
+      "lastUpdatedDate": "2026-10-28",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Customer Service AI for 300 guest service agents with implementation and success plan.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 3,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 540000,
+          "notes": "300 agents."
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 60000,
+          "termYears": null,
+          "lineTotal": 60000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2003",
+          "quantity": 1,
+          "unitPrice": 40000,
+          "termYears": 3,
+          "lineTotal": 120000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 720000
+    },
+    {
+      "configurationId": "CFG-24048",
+      "opportunityId": "OPP-24048",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-07-14",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Patient Communications AI for Trey Research.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 4,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 720000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 215000,
+          "termYears": null,
+          "lineTotal": 215000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 935000
+    },
+    {
+      "configurationId": "CFG-24050",
+      "opportunityId": "OPP-24050",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-10-21",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Predictive Maintenance Rollout for VanArsdel Ltd.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1003",
+          "quantity": 4,
+          "unitPrice": 40000,
+          "termYears": 3,
+          "lineTotal": 480000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1004",
+          "quantity": 2,
+          "unitPrice": 20000,
+          "termYears": 3,
+          "lineTotal": 120000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 160000,
+          "termYears": null,
+          "lineTotal": 160000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 760000
+    },
+    {
+      "configurationId": "CFG-24051",
+      "opportunityId": "OPP-24051",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-04-24",
+      "termMonths": 24,
+      "currency": "USD",
+      "scopeSummary": "Analytics Lakehouse with four managed GPU nodes and onboarding services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 2,
+          "lineTotal": 100000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1012",
+          "quantity": 4,
+          "unitPrice": 48000,
+          "termYears": 2,
+          "lineTotal": 384000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 76000,
+          "termYears": null,
+          "lineTotal": 76000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 560000
+    },
+    {
+      "configurationId": "CFG-24052",
+      "opportunityId": "OPP-24052",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-02-17",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Shipping Document Automation for Wide World Importers.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1006",
+          "quantity": 1,
+          "unitPrice": 90000,
+          "termYears": 3,
+          "lineTotal": 270000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 55000,
+          "termYears": null,
+          "lineTotal": 55000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 325000
+    },
+    {
+      "configurationId": "CFG-24053",
+      "opportunityId": "OPP-24053",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-06-18",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Customer Messaging AI for Wide World Importers.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1007",
+          "quantity": 2,
+          "unitPrice": 60000,
+          "termYears": 3,
+          "lineTotal": 360000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 170000,
+          "termYears": null,
+          "lineTotal": 170000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 530000
+    },
+    {
+      "configurationId": "CFG-24055",
+      "opportunityId": "OPP-24055",
+      "configurationVersion": "0.1",
+      "lastUpdatedDate": "2026-05-17",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Retail Analytics Modernization for Wingtip Toys.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 2,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 300000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "SVC-2002",
+          "quantity": 1,
+          "unitPrice": 130000,
+          "termYears": null,
+          "lineTotal": 130000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 430000
+    },
+    {
+      "configurationId": "CFG-24056",
+      "opportunityId": "OPP-24056",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-09-28",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Demand Forecasting Program for Wingtip Toys.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1008",
+          "quantity": 2,
+          "unitPrice": 70000,
+          "termYears": 3,
+          "lineTotal": 420000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": null,
+          "lineTotal": 50000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 620000
+    },
+    {
+      "configurationId": "CFG-24058",
+      "opportunityId": "OPP-24058",
+      "configurationVersion": "0.4",
+      "lastUpdatedDate": "2026-10-12",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Analytics Lakehouse, five managed GPU nodes, landing zone and migration services.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1009",
+          "quantity": 1,
+          "unitPrice": 50000,
+          "termYears": 3,
+          "lineTotal": 150000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1012",
+          "quantity": 5,
+          "unitPrice": 48000,
+          "termYears": 3,
+          "lineTotal": 720000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "PRD-1010",
+          "quantity": 1,
+          "unitPrice": 30000,
+          "termYears": 3,
+          "lineTotal": 90000,
+          "notes": null
+        },
+        {
+          "lineNumber": 4,
+          "productId": "SVC-2002",
+          "quantity": 1,
+          "unitPrice": 110000,
+          "termYears": null,
+          "lineTotal": 110000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 1070000
+    },
+    {
+      "configurationId": "CFG-24060",
+      "opportunityId": "OPP-24060",
+      "configurationVersion": "1.0",
+      "lastUpdatedDate": "2026-04-03",
+      "termMonths": 36,
+      "currency": "USD",
+      "scopeSummary": "Field Asset Predictive Maintenance for Fabrikam Fiber.",
+      "lineItems": [
+        {
+          "lineNumber": 1,
+          "productId": "PRD-1003",
+          "quantity": 5,
+          "unitPrice": 40000,
+          "termYears": 3,
+          "lineTotal": 600000,
+          "notes": null
+        },
+        {
+          "lineNumber": 2,
+          "productId": "PRD-1004",
+          "quantity": 1,
+          "unitPrice": 20000,
+          "termYears": 3,
+          "lineTotal": 60000,
+          "notes": null
+        },
+        {
+          "lineNumber": 3,
+          "productId": "SVC-2001",
+          "quantity": 1,
+          "unitPrice": 140000,
+          "termYears": null,
+          "lineTotal": 140000,
+          "notes": null
+        }
+      ],
+      "totalAmount": 800000
+    }
+  ]
+}

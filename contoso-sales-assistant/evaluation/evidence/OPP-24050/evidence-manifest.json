@@ -1,0 +1,40 @@
+{
+  "opportunityId": "OPP-24050",
+  "synthetic": true,
+  "purpose": "evaluation",
+  "note": "Synthetic evaluation evidence. All companies, people and events are fictitious.",
+  "documents": [
+    {
+      "documentId": "proposal-review",
+      "title": "Proposal Review Notes - Predictive Maintenance Rollout",
+      "documentType": "Meeting notes",
+      "documentDate": "2026-11-04",
+      "author": "Jordan Lee, Solution Architect, Contoso Cloud Solutions",
+      "version": null,
+      "opportunityId": "OPP-24050",
+      "accountId": "ACC-10026",
+      "sourceFile": "source/OPP-24050/proposal-review.md",
+      "pdfFile": "OPP-24050/proposal-review.pdf",
+      "sourceSha256": "3767eda08fdf52f6d55ee95dc3f24549ef40e92e68b26d9bc74ab4608afb60cb",
+      "pdfSha256": "5d892f90c05e8c9eeabfcdae510254141bd7dff791511418b5eb58bfb1224cec",
+      "pdfBytes": 5069,
+      "pages": 2
+    },
+    {
+      "documentId": "pricing-breakdown-letter",
+      "title": "Pricing Breakdown - Predictive Maintenance Rollout",
+      "documentType": "Customer correspondence",
+      "documentDate": "2026-11-07",
+      "author": "Avery Patel, Enterprise Account Executive, Contoso Cloud Solutions",
+      "version": null,
+      "opportunityId": "OPP-24050",
+      "accountId": "ACC-10026",
+      "sourceFile": "source/OPP-24050/pricing-breakdown-letter.md",
+      "pdfFile": "OPP-24050/pricing-breakdown-letter.pdf",
+      "sourceSha256": "95973c124abad9a87af6b451bb0aaf3f42a0ef25fab6e837bca1cd66fa3ffa3d",
+      "pdfSha256": "baa98af685733edaa10691908990414a5fc178b9a7c8be1f72932c2b2a9fe0dc",
+      "pdfBytes": 3169,
+      "pages": 1
+    }
+  ]
+}

@@ -1,0 +1,971 @@
+{
+  "recordsAsOf": "2026-11-16T17:00:00Z",
+  "accounts": [
+    {
+      "accountId": "ACC-10001",
+      "name": "Adatum Corporation",
+      "industry": "Technology and Software",
+      "subIndustry": "Enterprise software",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "San Jose",
+        "region": "California",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 10000,
+      "annualRevenueUsd": 4070000000,
+      "accountOwnerSellerId": "SELLER-1008",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://adatum-corporation.example.com",
+      "description": "Enterprise software organization headquartered in San Jose, California.",
+      "operatingFootprint": [
+        "10 engineering hubs"
+      ],
+      "strategicInitiatives": [
+        "Reduce infrastructure cost",
+        "Scale AI model development"
+      ],
+      "technologyEnvironment": [
+        "Public cloud infrastructure",
+        "Data warehouse",
+        "Developer platform"
+      ]
+    },
+    {
+      "accountId": "ACC-10002",
+      "name": "Alpine Ski House",
+      "industry": "Hospitality and Travel",
+      "subIndustry": "Resorts and recreation",
+      "segment": "Corporate",
+      "headquarters": {
+        "city": "Denver",
+        "region": "Colorado",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 3700,
+      "annualRevenueUsd": 858400000,
+      "accountOwnerSellerId": "SELLER-1006",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://alpine-ski-house.example.com",
+      "description": "Resorts and recreation organization headquartered in Denver, Colorado.",
+      "operatingFootprint": [
+        "3 operating locations"
+      ],
+      "strategicInitiatives": [
+        "Optimize capacity and routing",
+        "Automate document processing"
+      ],
+      "technologyEnvironment": [
+        "Booking or transportation management system",
+        "Contact center platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10003",
+      "name": "Bellows College",
+      "industry": "Education",
+      "subIndustry": "Higher education",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Boston",
+        "region": "Massachusetts",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 7200,
+      "annualRevenueUsd": 2671200000,
+      "accountOwnerSellerId": "SELLER-1004",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://bellows-college.example.com",
+      "description": "Higher education organization headquartered in Boston, Massachusetts.",
+      "operatingFootprint": [
+        "14 campuses or offices"
+      ],
+      "strategicInitiatives": [
+        "Improve student or customer engagement",
+        "Automate content and document workflows"
+      ],
+      "technologyEnvironment": [
+        "Content or learning management system",
+        "Customer relationship management system",
+        "Cloud productivity suite"
+      ]
+    },
+    {
+      "accountId": "ACC-10004",
+      "name": "Best For You Organics Company",
+      "industry": "Consumer Goods",
+      "subIndustry": "Packaged foods",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Portland",
+        "region": "Oregon",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 5500,
+      "annualRevenueUsd": 1083500000,
+      "accountOwnerSellerId": "SELLER-1003",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://best-for-you-organics-company.example.com",
+      "description": "Packaged foods organization headquartered in Portland, Oregon.",
+      "operatingFootprint": [
+        "10 distribution centers supporting store and online channels"
+      ],
+      "strategicInitiatives": [
+        "Automate customer service",
+        "Personalize digital commerce"
+      ],
+      "technologyEnvironment": [
+        "Point-of-sale platform",
+        "E-commerce platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10005",
+      "name": "City Power & Light",
+      "industry": "Energy and Utilities",
+      "subIndustry": "Electric utility",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Sacramento",
+        "region": "California",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 19100,
+      "annualRevenueUsd": 4660400000,
+      "accountOwnerSellerId": "SELLER-1005",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://city-power-light.example.com",
+      "description": "Electric utility organization headquartered in Sacramento, California.",
+      "operatingFootprint": [
+        "6 regional service territories"
+      ],
+      "strategicInitiatives": [
+        "Modernize customer care",
+        "Predictive maintenance for field assets"
+      ],
+      "technologyEnvironment": [
+        "Asset management system",
+        "SCADA historian",
+        "Customer information system"
+      ]
+    },
+    {
+      "accountId": "ACC-10006",
+      "name": "Coho Winery",
+      "industry": "Consumer Goods",
+      "subIndustry": "Beverages",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Napa",
+        "region": "California",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 16900,
+      "annualRevenueUsd": 5830500000,
+      "accountOwnerSellerId": "SELLER-1003",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://coho-winery.example.com",
+      "description": "Beverages organization headquartered in Napa, California.",
+      "operatingFootprint": [
+        "6 distribution centers supporting store and online channels"
+      ],
+      "strategicInitiatives": [
+        "Personalize digital commerce",
+        "Improve forecast accuracy for seasonal demand"
+      ],
+      "technologyEnvironment": [
+        "Point-of-sale platform",
+        "E-commerce platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10007",
+      "name": "Consolidated Messenger",
+      "industry": "Logistics and Distribution",
+      "subIndustry": "Parcel delivery",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Memphis",
+        "region": "Tennessee",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 9800,
+      "annualRevenueUsd": 3351600000,
+      "accountOwnerSellerId": "SELLER-1006",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://consolidated-messenger.example.com",
+      "description": "Parcel delivery organization headquartered in Memphis, Tennessee.",
+      "operatingFootprint": [
+        "5 operating locations"
+      ],
+      "strategicInitiatives": [
+        "Automate document processing",
+        "Optimize capacity and routing"
+      ],
+      "technologyEnvironment": [
+        "Booking or transportation management system",
+        "Contact center platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10008",
+      "name": "Fabrikam Inc",
+      "industry": "Advanced Manufacturing",
+      "subIndustry": "Industrial electronics",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Milwaukee",
+        "region": "Wisconsin",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 9500,
+      "annualRevenueUsd": 2736000000,
+      "accountOwnerSellerId": "SELLER-1007",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://fabrikam-inc.example.com",
+      "description": "Industrial electronics organization headquartered in Milwaukee, Wisconsin.",
+      "operatingFootprint": [
+        "9 production sites in North America"
+      ],
+      "strategicInitiatives": [
+        "Plant digitization program",
+        "Consolidate plant data into a common platform"
+      ],
+      "technologyEnvironment": [
+        "Manufacturing execution system at each site",
+        "Process historians",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10009",
+      "name": "First Up Consultants",
+      "industry": "Professional Services",
+      "subIndustry": "Management consulting",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Chicago",
+        "region": "Illinois",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 20900,
+      "annualRevenueUsd": 8569000000,
+      "accountOwnerSellerId": "SELLER-1004",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://first-up-consultants.example.com",
+      "description": "Management consulting organization headquartered in Chicago, Illinois.",
+      "operatingFootprint": [
+        "8 campuses or offices"
+      ],
+      "strategicInitiatives": [
+        "Modernize analytics",
+        "Improve student or customer engagement"
+      ],
+      "technologyEnvironment": [
+        "Content or learning management system",
+        "Customer relationship management system",
+        "Cloud productivity suite"
+      ]
+    },
+    {
+      "accountId": "ACC-10010",
+      "name": "Fourth Coffee",
+      "industry": "Retail",
+      "subIndustry": "Specialty coffee retail",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Seattle",
+        "region": "Washington",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 22400,
+      "annualRevenueUsd": 4860800000,
+      "accountOwnerSellerId": "SELLER-1003",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://fourth-coffee.example.com",
+      "description": "Specialty coffee retail organization headquartered in Seattle, Washington.",
+      "operatingFootprint": [
+        "10 distribution centers supporting store and online channels"
+      ],
+      "strategicInitiatives": [
+        "Automate customer service",
+        "Personalize digital commerce"
+      ],
+      "technologyEnvironment": [
+        "Point-of-sale platform",
+        "E-commerce platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10011",
+      "name": "Humongous Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Property and casualty insurance",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Hartford",
+        "region": "Connecticut",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 17000,
+      "annualRevenueUsd": 3451000000,
+      "accountOwnerSellerId": "SELLER-1001",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://humongous-insurance.example.com",
+      "description": "Property and casualty insurance organization headquartered in Hartford, Connecticut.",
+      "operatingFootprint": [
+        "12 regional operations centers"
+      ],
+      "strategicInitiatives": [
+        "Digitize customer servicing",
+        "Strengthen regulatory reporting"
+      ],
+      "technologyEnvironment": [
+        "Core banking or policy administration platform",
+        "Enterprise data warehouse",
+        "Customer relationship management system"
+      ]
+    },
+    {
+      "accountId": "ACC-10012",
+      "name": "Northstar Manufacturing",
+      "industry": "Advanced Manufacturing",
+      "subIndustry": "Precision components and industrial assemblies",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Grand Rapids",
+        "region": "Michigan",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 9400,
+      "annualRevenueUsd": 3100000000,
+      "accountOwnerSellerId": "SELLER-1007",
+      "relationshipType": "Customer",
+      "customerSince": "2024-03-29",
+      "website": "https://northstar-manufacturing.example.com",
+      "description": "Manufacturer of precision machined components and industrial assemblies for the heavy-equipment, energy and agricultural-machinery markets. Operates four plants in the United States.",
+      "operatingFootprint": [
+        "Grand Rapids, Michigan plant: three shifts, five days a week",
+        "Fort Wayne, Indiana plant: three shifts, five days a week",
+        "Toledo, Ohio plant: continuous 24x7 production on Lines 3 and 4",
+        "Greenville, South Carolina plant: continuous 24x7 production on its high-volume lines"
+      ],
+      "strategicInitiatives": [
+        "Smart Factory 2028: AI-assisted quality inspection and predictive maintenance across all plants",
+        "Reduce scrap and rework cost by 20% by fiscal year 2028",
+        "Standardize plant data on a common industrial data platform"
+      ],
+      "technologyEnvironment": [
+        "Manufacturing execution system (MES) at all four plants, administered by the Northstar Manufacturing Systems team",
+        "Process historian at each plant",
+        "Cloud ERP for finance, supply chain and quality notifications",
+        "Enterprise single sign-on for all business applications",
+        "Contoso Analytics Lakehouse subscription since 2024"
+      ]
+    },
+    {
+      "accountId": "ACC-10013",
+      "name": "Lamna Healthcare Company",
+      "industry": "Healthcare",
+      "subIndustry": "Hospital network",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 21000,
+      "annualRevenueUsd": 7917000000,
+      "accountOwnerSellerId": "SELLER-1002",
+      "relationshipType": "Customer",
+      "customerSince": "2025-12-14",
+      "website": "https://lamna-healthcare-company.example.com",
+      "description": "Hospital network organization headquartered in Minneapolis, Minnesota.",
+      "operatingFootprint": [
+        "13 hospitals, clinics or research sites"
+      ],
+      "strategicInitiatives": [
+        "Expand research data platform",
+        "Improve revenue cycle efficiency"
+      ],
+      "technologyEnvironment": [
+        "Electronic health record or laboratory information system",
+        "On-premises data warehouse",
+        "Enterprise single sign-on"
+      ]
+    },
+    {
+      "accountId": "ACC-10014",
+      "name": "Litware Inc",
+      "industry": "Technology and Software",
+      "subIndustry": "Security software",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Raleigh",
+        "region": "North Carolina",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 23200,
+      "annualRevenueUsd": 8189600000,
+      "accountOwnerSellerId": "SELLER-1008",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://litware-inc.example.com",
+      "description": "Security software organization headquartered in Raleigh, North Carolina.",
+      "operatingFootprint": [
+        "12 engineering hubs"
+      ],
+      "strategicInitiatives": [
+        "Scale AI model development",
+        "Reduce infrastructure cost"
+      ],
+      "technologyEnvironment": [
+        "Public cloud infrastructure",
+        "Data warehouse",
+        "Developer platform"
+      ]
+    },
+    {
+      "accountId": "ACC-10015",
+      "name": "Lucerne Publishing",
+      "industry": "Media and Publishing",
+      "subIndustry": "Book and journal publishing",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "New York",
+        "region": "New York",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 14700,
+      "annualRevenueUsd": 2969400000,
+      "accountOwnerSellerId": "SELLER-1004",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://lucerne-publishing.example.com",
+      "description": "Book and journal publishing organization headquartered in New York, New York.",
+      "operatingFootprint": [
+        "7 campuses or offices"
+      ],
+      "strategicInitiatives": [
+        "Modernize analytics",
+        "Automate content and document workflows"
+      ],
+      "technologyEnvironment": [
+        "Content or learning management system",
+        "Customer relationship management system",
+        "Cloud productivity suite"
+      ]
+    },
+    {
+      "accountId": "ACC-10016",
+      "name": "Margie's Travel",
+      "industry": "Hospitality and Travel",
+      "subIndustry": "Travel services",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Phoenix",
+        "region": "Arizona",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 17700,
+      "annualRevenueUsd": 7310100000,
+      "accountOwnerSellerId": "SELLER-1006",
+      "relationshipType": "Customer",
+      "customerSince": "2026-05-16",
+      "website": "https://margies-travel.example.com",
+      "description": "Travel services organization headquartered in Phoenix, Arizona.",
+      "operatingFootprint": [
+        "12 operating locations"
+      ],
+      "strategicInitiatives": [
+        "Improve guest and customer service response times",
+        "Optimize capacity and routing"
+      ],
+      "technologyEnvironment": [
+        "Booking or transportation management system",
+        "Contact center platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10017",
+      "name": "Munson's Pickles and Preserves Farm",
+      "industry": "Food Manufacturing",
+      "subIndustry": "Packaged food production",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Lancaster",
+        "region": "Pennsylvania",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 10600,
+      "annualRevenueUsd": 3498000000,
+      "accountOwnerSellerId": "SELLER-1007",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://munsons-pickles-and-preserves-farm.example.com",
+      "description": "Packaged food production organization headquartered in Lancaster, Pennsylvania.",
+      "operatingFootprint": [
+        "14 production sites in North America"
+      ],
+      "strategicInitiatives": [
+        "Reduce unplanned equipment downtime",
+        "Consolidate plant data into a common platform"
+      ],
+      "technologyEnvironment": [
+        "Manufacturing execution system at each site",
+        "Process historians",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10018",
+      "name": "Nod Publishers",
+      "industry": "Media and Publishing",
+      "subIndustry": "Educational publishing",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Philadelphia",
+        "region": "Pennsylvania",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 10500,
+      "annualRevenueUsd": 3066000000,
+      "accountOwnerSellerId": "SELLER-1004",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://nod-publishers.example.com",
+      "description": "Educational publishing organization headquartered in Philadelphia, Pennsylvania.",
+      "operatingFootprint": [
+        "2 campuses or offices"
+      ],
+      "strategicInitiatives": [
+        "Modernize analytics",
+        "Improve student or customer engagement"
+      ],
+      "technologyEnvironment": [
+        "Content or learning management system",
+        "Customer relationship management system",
+        "Cloud productivity suite"
+      ]
+    },
+    {
+      "accountId": "ACC-10019",
+      "name": "Proseware Inc",
+      "industry": "Technology and Software",
+      "subIndustry": "Developer tools",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Austin",
+        "region": "Texas",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 15400,
+      "annualRevenueUsd": 3495800000,
+      "accountOwnerSellerId": "SELLER-1008",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://proseware-inc.example.com",
+      "description": "Developer tools organization headquartered in Austin, Texas.",
+      "operatingFootprint": [
+        "3 engineering hubs"
+      ],
+      "strategicInitiatives": [
+        "Scale AI model development",
+        "Unify product analytics"
+      ],
+      "technologyEnvironment": [
+        "Public cloud infrastructure",
+        "Data warehouse",
+        "Developer platform"
+      ]
+    },
+    {
+      "accountId": "ACC-10020",
+      "name": "Relecloud",
+      "industry": "Technology and Software",
+      "subIndustry": "Cloud consumer services",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Seattle",
+        "region": "Washington",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 17000,
+      "annualRevenueUsd": 3230000000,
+      "accountOwnerSellerId": "SELLER-1008",
+      "relationshipType": "Customer",
+      "customerSince": "2026-03-09",
+      "website": "https://relecloud.example.com",
+      "description": "Cloud consumer services organization headquartered in Seattle, Washington.",
+      "operatingFootprint": [
+        "9 engineering hubs"
+      ],
+      "strategicInitiatives": [
+        "Reduce infrastructure cost",
+        "Scale AI model development"
+      ],
+      "technologyEnvironment": [
+        "Public cloud infrastructure",
+        "Data warehouse",
+        "Developer platform"
+      ]
+    },
+    {
+      "accountId": "ACC-10021",
+      "name": "School of Fine Art",
+      "industry": "Education",
+      "subIndustry": "Arts education",
+      "segment": "Corporate",
+      "headquarters": {
+        "city": "Providence",
+        "region": "Rhode Island",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 2300,
+      "annualRevenueUsd": 667000000,
+      "accountOwnerSellerId": "SELLER-1004",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://school-of-fine-art.example.com",
+      "description": "Arts education organization headquartered in Providence, Rhode Island.",
+      "operatingFootprint": [
+        "7 campuses or offices"
+      ],
+      "strategicInitiatives": [
+        "Modernize analytics",
+        "Automate content and document workflows"
+      ],
+      "technologyEnvironment": [
+        "Content or learning management system",
+        "Customer relationship management system",
+        "Cloud productivity suite"
+      ]
+    },
+    {
+      "accountId": "ACC-10022",
+      "name": "Southridge Video",
+      "industry": "Media and Publishing",
+      "subIndustry": "Video streaming",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Los Angeles",
+        "region": "California",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 21000,
+      "annualRevenueUsd": 4326000000,
+      "accountOwnerSellerId": "SELLER-1004",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://southridge-video.example.com",
+      "description": "Video streaming organization headquartered in Los Angeles, California.",
+      "operatingFootprint": [
+        "14 campuses or offices"
+      ],
+      "strategicInitiatives": [
+        "Modernize analytics",
+        "Improve student or customer engagement"
+      ],
+      "technologyEnvironment": [
+        "Content or learning management system",
+        "Customer relationship management system",
+        "Cloud productivity suite"
+      ]
+    },
+    {
+      "accountId": "ACC-10023",
+      "name": "Tailspin Toys",
+      "industry": "Retail",
+      "subIndustry": "Toy retail and e-commerce",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Columbus",
+        "region": "Ohio",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 8300,
+      "annualRevenueUsd": 2597900000,
+      "accountOwnerSellerId": "SELLER-1003",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://tailspin-toys.example.com",
+      "description": "Toy retail and e-commerce organization headquartered in Columbus, Ohio.",
+      "operatingFootprint": [
+        "10 distribution centers supporting store and online channels"
+      ],
+      "strategicInitiatives": [
+        "Automate customer service",
+        "Personalize digital commerce"
+      ],
+      "technologyEnvironment": [
+        "Point-of-sale platform",
+        "E-commerce platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10024",
+      "name": "Tailwind Traders",
+      "industry": "Retail",
+      "subIndustry": "Home improvement retail",
+      "segment": "Corporate",
+      "headquarters": {
+        "city": "Atlanta",
+        "region": "Georgia",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 1400,
+      "annualRevenueUsd": 340200000,
+      "accountOwnerSellerId": "SELLER-1003",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://tailwind-traders.example.com",
+      "description": "Home improvement retail organization headquartered in Atlanta, Georgia.",
+      "operatingFootprint": [
+        "2 distribution centers supporting store and online channels"
+      ],
+      "strategicInitiatives": [
+        "Personalize digital commerce",
+        "Automate customer service"
+      ],
+      "technologyEnvironment": [
+        "Point-of-sale platform",
+        "E-commerce platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10025",
+      "name": "Trey Research",
+      "industry": "Life Sciences",
+      "subIndustry": "Genomics research",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "San Diego",
+        "region": "California",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 12000,
+      "annualRevenueUsd": 2424000000,
+      "accountOwnerSellerId": "SELLER-1002",
+      "relationshipType": "Customer",
+      "customerSince": "2026-08-26",
+      "website": "https://trey-research.example.com",
+      "description": "Genomics research organization headquartered in San Diego, California.",
+      "operatingFootprint": [
+        "7 hospitals, clinics or research sites"
+      ],
+      "strategicInitiatives": [
+        "Reduce clinical documentation burden",
+        "Improve revenue cycle efficiency"
+      ],
+      "technologyEnvironment": [
+        "Electronic health record or laboratory information system",
+        "On-premises data warehouse",
+        "Enterprise single sign-on"
+      ]
+    },
+    {
+      "accountId": "ACC-10026",
+      "name": "VanArsdel Ltd",
+      "industry": "Advanced Manufacturing",
+      "subIndustry": "Industrial equipment",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Cleveland",
+        "region": "Ohio",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 15900,
+      "annualRevenueUsd": 5358300000,
+      "accountOwnerSellerId": "SELLER-1007",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://vanarsdel-ltd.example.com",
+      "description": "Industrial equipment organization headquartered in Cleveland, Ohio.",
+      "operatingFootprint": [
+        "13 production sites in North America"
+      ],
+      "strategicInitiatives": [
+        "Plant digitization program",
+        "Reduce unplanned equipment downtime"
+      ],
+      "technologyEnvironment": [
+        "Manufacturing execution system at each site",
+        "Process historians",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10027",
+      "name": "Wide World Importers",
+      "industry": "Logistics and Distribution",
+      "subIndustry": "Wholesale distribution",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Long Beach",
+        "region": "California",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 7700,
+      "annualRevenueUsd": 2487100000,
+      "accountOwnerSellerId": "SELLER-1006",
+      "relationshipType": "Customer",
+      "customerSince": "2026-07-10",
+      "website": "https://wide-world-importers.example.com",
+      "description": "Wholesale distribution organization headquartered in Long Beach, California.",
+      "operatingFootprint": [
+        "5 operating locations"
+      ],
+      "strategicInitiatives": [
+        "Optimize capacity and routing",
+        "Automate document processing"
+      ],
+      "technologyEnvironment": [
+        "Booking or transportation management system",
+        "Contact center platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10028",
+      "name": "Wingtip Toys",
+      "industry": "Retail",
+      "subIndustry": "Specialty toy retail",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Minneapolis",
+        "region": "Minnesota",
+        "country": "United States"
+      },
+      "salesRegion": "North America - Central",
+      "employeeCount": 23200,
+      "annualRevenueUsd": 8978400000,
+      "accountOwnerSellerId": "SELLER-1003",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://wingtip-toys.example.com",
+      "description": "Specialty toy retail organization headquartered in Minneapolis, Minnesota.",
+      "operatingFootprint": [
+        "6 distribution centers supporting store and online channels"
+      ],
+      "strategicInitiatives": [
+        "Personalize digital commerce",
+        "Automate customer service"
+      ],
+      "technologyEnvironment": [
+        "Point-of-sale platform",
+        "E-commerce platform",
+        "Cloud ERP"
+      ]
+    },
+    {
+      "accountId": "ACC-10029",
+      "name": "Woodgrove Bank",
+      "industry": "Financial Services",
+      "subIndustry": "Retail and commercial banking",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Charlotte",
+        "region": "North Carolina",
+        "country": "United States"
+      },
+      "salesRegion": "North America - East",
+      "employeeCount": 8500,
+      "annualRevenueUsd": 2788000000,
+      "accountOwnerSellerId": "SELLER-1001",
+      "relationshipType": "Prospect",
+      "customerSince": null,
+      "website": "https://woodgrove-bank.example.com",
+      "description": "Retail and commercial banking organization headquartered in Charlotte, North Carolina.",
+      "operatingFootprint": [
+        "5 regional operations centers"
+      ],
+      "strategicInitiatives": [
+        "Digitize customer servicing",
+        "Modernize fraud and risk analytics"
+      ],
+      "technologyEnvironment": [
+        "Core banking or policy administration platform",
+        "Enterprise data warehouse",
+        "Customer relationship management system"
+      ]
+    },
+    {
+      "accountId": "ACC-10030",
+      "name": "Fabrikam Fiber",
+      "industry": "Telecommunications",
+      "subIndustry": "Broadband and fiber services",
+      "segment": "Enterprise",
+      "headquarters": {
+        "city": "Denver",
+        "region": "Colorado",
+        "country": "United States"
+      },
+      "salesRegion": "North America - West",
+      "employeeCount": 19900,
+      "annualRevenueUsd": 4358100000,
+      "accountOwnerSellerId": "SELLER-1005",
+      "relationshipType": "Customer",
+      "customerSince": "2026-05-21",
+      "website": "https://fabrikam-fiber.example.com",
+      "description": "Broadband and fiber services organization headquartered in Denver, Colorado.",
+      "operatingFootprint": [
+        "10 regional service territories"
+      ],
+      "strategicInitiatives": [
+        "Predictive maintenance for field assets",
+        "Modernize customer care"
+      ],
+      "technologyEnvironment": [
+        "Asset management system",
+        "SCADA historian",
+        "Customer information system"
+      ]
+    }
+  ]
+}

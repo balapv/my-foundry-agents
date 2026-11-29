@@ -1,0 +1,1940 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Contoso Sales Operations API",
+    "version": "1.0.0",
+    "description": "Read-only Contoso Cloud Solutions CRM records: accounts, opportunities, stakeholder maps, sales activities, product configurations and the documents filed against each opportunity. The API returns what the sales system records. It does not score, rank, prioritize or interpret records. Dates are ISO 8601 calendar dates (YYYY-MM-DD); timestamps ending in Z are UTC. Amounts are US dollars. Each response includes recordsAsOf, the time of the data snapshot. Errors are returned as HTTP 200 with an error object. All data is synthetic; Contoso Cloud Solutions and its customers are fictitious."
+  },
+  "servers": [
+    {
+      "url": "https://YOUR-TOOLS-API-HOST"
+    }
+  ],
+  "paths": {
+    "/accounts": {
+      "get": {
+        "operationId": "get_account",
+        "summary": "Get an account",
+        "description": "Returns the account profile (industry, headquarters, size, sales region, account owner, recorded strategic initiatives, operating footprint and technology environment) and every opportunity on the account, open and closed, oldest first. Look up by accountId, or by accountName (an exact or partial name, case-insensitive). Provide exactly one. A name that matches more than one account returns INVALID_REQUEST listing the matching account IDs and names. IDs are case-insensitive; surrounding spaces are ignored. Failures are returned with HTTP 200 and an error object instead of data (no other fields). Possible error codes: ACCOUNT_NOT_FOUND, INVALID_REQUEST, SERVICE_UNAVAILABLE. Only SERVICE_UNAVAILABLE is retryable.",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "description": "Account ID, for example ACC-10012.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Aa][Cc][Cc]-\\d{5}\\s*$"
+            }
+          },
+          {
+            "name": "accountName",
+            "in": "query",
+            "required": false,
+            "description": "Account name or part of it, for example Northstar.",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Account profile and opportunities, or an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "On success, the data fields. On failure, only error.",
+                  "properties": {
+                    "recordsAsOf": {
+                      "type": "string",
+                      "description": "UTC time of the CRM data snapshot this response was read from.",
+                      "format": "date-time"
+                    },
+                    "account": {
+                      "type": "object",
+                      "description": "Account record.",
+                      "properties": {
+                        "accountId": {
+                          "type": "string",
+                          "description": "Account ID, for example ACC-10012.",
+                          "pattern": "^ACC-\\d{5}$"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Account name."
+                        },
+                        "industry": {
+                          "type": "string",
+                          "description": "Industry.",
+                          "enum": [
+                            "Advanced Manufacturing",
+                            "Consumer Goods",
+                            "Education",
+                            "Energy and Utilities",
+                            "Financial Services",
+                            "Food Manufacturing",
+                            "Healthcare",
+                            "Hospitality and Travel",
+                            "Insurance",
+                            "Life Sciences",
+                            "Logistics and Distribution",
+                            "Media and Publishing",
+                            "Professional Services",
+                            "Retail",
+                            "Technology and Software",
+                            "Telecommunications"
+                          ]
+                        },
+                        "subIndustry": {
+                          "type": "string",
+                          "description": "Sub-industry description."
+                        },
+                        "segment": {
+                          "type": "string",
+                          "description": "Sales segment.",
+                          "enum": [
+                            "Enterprise",
+                            "Corporate"
+                          ]
+                        },
+                        "headquarters": {
+                          "type": "object",
+                          "description": "Headquarters location.",
+                          "properties": {
+                            "city": {
+                              "type": "string",
+                              "description": "City."
+                            },
+                            "region": {
+                              "type": "string",
+                              "description": "State or province."
+                            },
+                            "country": {
+                              "type": "string",
+                              "description": "Country."
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "city",
+                            "region",
+                            "country"
+                          ]
+                        },
+                        "salesRegion": {
+                          "type": "string",
+                          "description": "Contoso sales region that covers the account.",
+                          "enum": [
+                            "North America - East",
+                            "North America - Central",
+                            "North America - West"
+                          ]
+                        },
+                        "employeeCount": {
+                          "type": "integer",
+                          "description": "Approximate number of employees."
+                        },
+                        "annualRevenueUsd": {
+                          "type": "number",
+                          "description": "Approximate annual revenue. US dollars."
+                        },
+                        "accountOwnerSellerId": {
+                          "type": "string",
+                          "description": "Contoso seller ID, for example SELLER-1007.",
+                          "pattern": "^SELLER-\\d{4}$"
+                        },
+                        "relationshipType": {
+                          "type": "string",
+                          "description": "Customer: has purchased from Contoso. Prospect: has not.",
+                          "enum": [
+                            "Customer",
+                            "Prospect"
+                          ]
+                        },
+                        "customerSince": {
+                          "type": "string",
+                          "description": "Date of the first Contoso purchase; null for prospects.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "website": {
+                          "type": "string",
+                          "description": "Company website (synthetic)."
+                        },
+                        "description": {
+                          "type": "string",
+                          "description": "Company description."
+                        },
+                        "operatingFootprint": {
+                          "type": "array",
+                          "description": "Recorded sites and operating patterns.",
+                          "items": {
+                            "type": "string",
+                            "description": "Site or operation."
+                          }
+                        },
+                        "strategicInitiatives": {
+                          "type": "array",
+                          "description": "Customer initiatives recorded by the account team.",
+                          "items": {
+                            "type": "string",
+                            "description": "Initiative."
+                          }
+                        },
+                        "technologyEnvironment": {
+                          "type": "array",
+                          "description": "Recorded systems and platforms in the customer environment.",
+                          "items": {
+                            "type": "string",
+                            "description": "System or platform."
+                          }
+                        },
+                        "accountOwner": {
+                          "type": "object",
+                          "description": "Account owner.",
+                          "properties": {
+                            "sellerId": {
+                              "type": "string",
+                              "description": "Contoso seller ID, for example SELLER-1007.",
+                              "pattern": "^SELLER-\\d{4}$"
+                            },
+                            "fullName": {
+                              "type": "string",
+                              "description": "Seller name."
+                            },
+                            "title": {
+                              "type": "string",
+                              "description": "Seller job title."
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "Seller work email."
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "sellerId",
+                            "fullName",
+                            "title",
+                            "email"
+                          ],
+                          "nullable": true
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "accountId",
+                        "name",
+                        "industry",
+                        "subIndustry",
+                        "segment",
+                        "headquarters",
+                        "salesRegion",
+                        "employeeCount",
+                        "annualRevenueUsd",
+                        "accountOwnerSellerId",
+                        "relationshipType",
+                        "customerSince",
+                        "website",
+                        "description",
+                        "operatingFootprint",
+                        "strategicInitiatives",
+                        "technologyEnvironment",
+                        "accountOwner"
+                      ]
+                    },
+                    "opportunities": {
+                      "type": "array",
+                      "description": "Opportunities on the account, oldest first.",
+                      "items": {
+                        "type": "object",
+                        "description": "Opportunity on the account.",
+                        "properties": {
+                          "opportunityId": {
+                            "type": "string",
+                            "description": "Opportunity ID, for example OPP-24017.",
+                            "pattern": "^OPP-\\d{5}$"
+                          },
+                          "name": {
+                            "type": "string",
+                            "description": "Opportunity name."
+                          },
+                          "stage": {
+                            "type": "string",
+                            "description": "Current sales stage.",
+                            "enum": [
+                              "Prospecting",
+                              "Qualification",
+                              "Discovery",
+                              "Solution Design",
+                              "Proposal",
+                              "Negotiation",
+                              "Closed Won",
+                              "Closed Lost"
+                            ]
+                          },
+                          "isClosed": {
+                            "type": "boolean",
+                            "description": "True when the stage is Closed Won or Closed Lost."
+                          },
+                          "amount": {
+                            "type": "number",
+                            "description": "Opportunity amount. US dollars."
+                          },
+                          "currency": {
+                            "type": "string",
+                            "description": "ISO 4217 currency code.",
+                            "enum": [
+                              "USD"
+                            ]
+                          },
+                          "closeDate": {
+                            "type": "string",
+                            "description": "Target close date for open opportunities; actual close date for closed ones.",
+                            "format": "date"
+                          },
+                          "ownerSellerId": {
+                            "type": "string",
+                            "description": "Contoso seller ID, for example SELLER-1007.",
+                            "pattern": "^SELLER-\\d{4}$"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "opportunityId",
+                          "name",
+                          "stage",
+                          "isClosed",
+                          "amount",
+                          "currency",
+                          "closeDate",
+                          "ownerSellerId"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Present only when the request failed.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code.",
+                          "enum": [
+                            "ACCOUNT_NOT_FOUND",
+                            "OPPORTUNITY_NOT_FOUND",
+                            "CONTACT_NOT_FOUND",
+                            "SELLER_NOT_FOUND",
+                            "INVALID_REQUEST",
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Explanation of the failure."
+                        },
+                        "httpStatus": {
+                          "type": "integer",
+                          "description": "Conventional HTTP status for the failure (400, 404 or 503)."
+                        },
+                        "retryable": {
+                          "type": "boolean",
+                          "description": "True only for SERVICE_UNAVAILABLE, a temporary condition."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "httpStatus",
+                        "retryable"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities/{opportunityId}": {
+      "get": {
+        "operationId": "get_opportunity",
+        "summary": "Get an opportunity",
+        "description": "Returns the opportunity record: account, owner, stage and stage history, amount, probability, forecast category, created and close dates, next step, solution areas, products in the configuration, technical evaluation, security review and proposal statuses, and recorded alternatives. Use get_product_configuration for line-item pricing. IDs are case-insensitive; surrounding spaces are ignored. Failures are returned with HTTP 200 and an error object instead of data (no other fields). Possible error codes: OPPORTUNITY_NOT_FOUND, INVALID_REQUEST, SERVICE_UNAVAILABLE. Only SERVICE_UNAVAILABLE is retryable.",
+        "parameters": [
+          {
+            "name": "opportunityId",
+            "in": "path",
+            "required": true,
+            "description": "Opportunity ID, for example OPP-24017.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Oo][Pp][Pp]-\\d{5}\\s*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Opportunity record, or an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "On success, the data fields. On failure, only error.",
+                  "properties": {
+                    "recordsAsOf": {
+                      "type": "string",
+                      "description": "UTC time of the CRM data snapshot this response was read from.",
+                      "format": "date-time"
+                    },
+                    "opportunity": {
+                      "type": "object",
+                      "description": "Opportunity record.",
+                      "properties": {
+                        "opportunityId": {
+                          "type": "string",
+                          "description": "Opportunity ID, for example OPP-24017.",
+                          "pattern": "^OPP-\\d{5}$"
+                        },
+                        "accountId": {
+                          "type": "string",
+                          "description": "Account ID, for example ACC-10012.",
+                          "pattern": "^ACC-\\d{5}$"
+                        },
+                        "name": {
+                          "type": "string",
+                          "description": "Opportunity name."
+                        },
+                        "ownerSellerId": {
+                          "type": "string",
+                          "description": "Contoso seller ID, for example SELLER-1007.",
+                          "pattern": "^SELLER-\\d{4}$"
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "Opportunity type.",
+                          "enum": [
+                            "New Business",
+                            "Expansion"
+                          ]
+                        },
+                        "stage": {
+                          "type": "string",
+                          "description": "Current sales stage.",
+                          "enum": [
+                            "Prospecting",
+                            "Qualification",
+                            "Discovery",
+                            "Solution Design",
+                            "Proposal",
+                            "Negotiation",
+                            "Closed Won",
+                            "Closed Lost"
+                          ]
+                        },
+                        "amount": {
+                          "type": "number",
+                          "description": "Opportunity amount, the total of the product configuration where one exists. US dollars."
+                        },
+                        "currency": {
+                          "type": "string",
+                          "description": "ISO 4217 currency code.",
+                          "enum": [
+                            "USD"
+                          ]
+                        },
+                        "probability": {
+                          "type": "integer",
+                          "description": "Stage-based win probability percentage recorded in the CRM (0-100)."
+                        },
+                        "forecastCategory": {
+                          "type": "string",
+                          "description": "Forecast category entered by the seller.",
+                          "enum": [
+                            "Pipeline",
+                            "Best Case",
+                            "Commit",
+                            "Closed",
+                            "Omitted"
+                          ]
+                        },
+                        "createdDate": {
+                          "type": "string",
+                          "description": "Date the opportunity was created.",
+                          "format": "date"
+                        },
+                        "closeDate": {
+                          "type": "string",
+                          "description": "Target close date for open opportunities; actual close date for closed ones.",
+                          "format": "date"
+                        },
+                        "lastActivityDate": {
+                          "type": "string",
+                          "description": "Date of the most recent completed activity logged against the opportunity.",
+                          "format": "date"
+                        },
+                        "leadSource": {
+                          "type": "string",
+                          "description": "How the opportunity originated.",
+                          "enum": [
+                            "Existing customer",
+                            "Inbound",
+                            "Marketing event",
+                            "Outbound",
+                            "Partner referral"
+                          ]
+                        },
+                        "summary": {
+                          "type": "string",
+                          "description": "Opportunity description entered by the seller."
+                        },
+                        "nextStep": {
+                          "type": "string",
+                          "description": "Next step entered by the seller; null for closed opportunities.",
+                          "nullable": true
+                        },
+                        "nextStepDate": {
+                          "type": "string",
+                          "description": "Date of the next step; null for closed opportunities.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "solutionAreas": {
+                          "type": "array",
+                          "description": "Solution areas in scope.",
+                          "items": {
+                            "type": "string",
+                            "description": "Solution area."
+                          }
+                        },
+                        "configurationId": {
+                          "type": "string",
+                          "description": "Product configuration ID; null if none.",
+                          "pattern": "^CFG-\\d{5}$",
+                          "nullable": true
+                        },
+                        "technicalEvaluationStatus": {
+                          "type": "string",
+                          "description": "Status of the customer's technical evaluation.",
+                          "enum": [
+                            "Not Started",
+                            "In Progress",
+                            "Completed"
+                          ]
+                        },
+                        "securityReviewStatus": {
+                          "type": "string",
+                          "description": "Status of the customer's security review.",
+                          "enum": [
+                            "Not Started",
+                            "In Review",
+                            "On Hold",
+                            "Approved",
+                            "Not Required"
+                          ]
+                        },
+                        "proposalStatus": {
+                          "type": "string",
+                          "description": "Status of the Contoso proposal.",
+                          "enum": [
+                            "Not Started",
+                            "In Preparation",
+                            "Under Customer Review",
+                            "Revision Requested",
+                            "Accepted",
+                            "Declined"
+                          ]
+                        },
+                        "proposalDeliveredDate": {
+                          "type": "string",
+                          "description": "Date the current proposal was delivered; null if not delivered.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "competitors": {
+                          "type": "array",
+                          "description": "Alternatives the customer is recorded as considering, including the status quo.",
+                          "items": {
+                            "type": "string",
+                            "description": "Alternative."
+                          }
+                        },
+                        "stageHistory": {
+                          "type": "array",
+                          "description": "Stages the opportunity has been in, oldest first.",
+                          "items": {
+                            "type": "object",
+                            "description": "Stage period.",
+                            "properties": {
+                              "stage": {
+                                "type": "string",
+                                "description": "Stage.",
+                                "enum": [
+                                  "Prospecting",
+                                  "Qualification",
+                                  "Discovery",
+                                  "Solution Design",
+                                  "Proposal",
+                                  "Negotiation",
+                                  "Closed Won",
+                                  "Closed Lost"
+                                ]
+                              },
+                              "enteredDate": {
+                                "type": "string",
+                                "description": "Date the opportunity entered the stage.",
+                                "format": "date"
+                              },
+                              "exitedDate": {
+                                "type": "string",
+                                "description": "Date the opportunity left the stage; null for the current stage.",
+                                "format": "date",
+                                "nullable": true
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "stage",
+                              "enteredDate",
+                              "exitedDate"
+                            ]
+                          }
+                        },
+                        "closedDate": {
+                          "type": "string",
+                          "description": "Date the opportunity was closed; null while open.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "closeReason": {
+                          "type": "string",
+                          "description": "Recorded close reason; null while open.",
+                          "enum": [
+                            "Selected Contoso",
+                            "Selected another vendor",
+                            "Budget not approved",
+                            "No decision",
+                            "Project cancelled"
+                          ],
+                          "nullable": true
+                        },
+                        "account": {
+                          "type": "object",
+                          "description": "Account summary.",
+                          "properties": {
+                            "accountId": {
+                              "type": "string",
+                              "description": "Account ID, for example ACC-10012.",
+                              "pattern": "^ACC-\\d{5}$"
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "Account name."
+                            },
+                            "industry": {
+                              "type": "string",
+                              "description": "Industry.",
+                              "enum": [
+                                "Advanced Manufacturing",
+                                "Consumer Goods",
+                                "Education",
+                                "Energy and Utilities",
+                                "Financial Services",
+                                "Food Manufacturing",
+                                "Healthcare",
+                                "Hospitality and Travel",
+                                "Insurance",
+                                "Life Sciences",
+                                "Logistics and Distribution",
+                                "Media and Publishing",
+                                "Professional Services",
+                                "Retail",
+                                "Technology and Software",
+                                "Telecommunications"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "accountId",
+                            "name",
+                            "industry"
+                          ]
+                        },
+                        "owner": {
+                          "type": "object",
+                          "description": "Opportunity owner.",
+                          "properties": {
+                            "sellerId": {
+                              "type": "string",
+                              "description": "Contoso seller ID, for example SELLER-1007.",
+                              "pattern": "^SELLER-\\d{4}$"
+                            },
+                            "fullName": {
+                              "type": "string",
+                              "description": "Seller name."
+                            },
+                            "title": {
+                              "type": "string",
+                              "description": "Seller job title."
+                            },
+                            "email": {
+                              "type": "string",
+                              "description": "Seller work email."
+                            }
+                          },
+                          "additionalProperties": false,
+                          "required": [
+                            "sellerId",
+                            "fullName",
+                            "title",
+                            "email"
+                          ],
+                          "nullable": true
+                        },
+                        "products": {
+                          "type": "array",
+                          "description": "Products in the opportunity's product configuration, in line-item order. Empty if no configuration.",
+                          "items": {
+                            "type": "object",
+                            "description": "Product.",
+                            "properties": {
+                              "productId": {
+                                "type": "string",
+                                "description": "Product ID, for example PRD-1001 or SVC-2001.",
+                                "pattern": "^(PRD|SVC)-\\d{4}$"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "Product name."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "productId",
+                              "name"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "opportunityId",
+                        "accountId",
+                        "name",
+                        "ownerSellerId",
+                        "type",
+                        "stage",
+                        "amount",
+                        "currency",
+                        "probability",
+                        "forecastCategory",
+                        "createdDate",
+                        "closeDate",
+                        "lastActivityDate",
+                        "leadSource",
+                        "summary",
+                        "nextStep",
+                        "nextStepDate",
+                        "solutionAreas",
+                        "configurationId",
+                        "technicalEvaluationStatus",
+                        "securityReviewStatus",
+                        "proposalStatus",
+                        "proposalDeliveredDate",
+                        "competitors",
+                        "stageHistory",
+                        "closedDate",
+                        "closeReason",
+                        "account",
+                        "owner",
+                        "products"
+                      ]
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Present only when the request failed.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code.",
+                          "enum": [
+                            "ACCOUNT_NOT_FOUND",
+                            "OPPORTUNITY_NOT_FOUND",
+                            "CONTACT_NOT_FOUND",
+                            "SELLER_NOT_FOUND",
+                            "INVALID_REQUEST",
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Explanation of the failure."
+                        },
+                        "httpStatus": {
+                          "type": "integer",
+                          "description": "Conventional HTTP status for the failure (400, 404 or 503)."
+                        },
+                        "retryable": {
+                          "type": "boolean",
+                          "description": "True only for SERVICE_UNAVAILABLE, a temporary condition."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "httpStatus",
+                        "retryable"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities/{opportunityId}/stakeholders": {
+      "get": {
+        "operationId": "get_stakeholders",
+        "summary": "Get opportunity stakeholders",
+        "description": "Returns the opportunity's stakeholder map as recorded by the seller (contact details, buying role, decision-maker flag, relationship status, date added and notes) with metadata on when the map was last updated. otherActivityParticipants lists customer contacts who took part in a completed activity on the opportunity but have no map entry. Engagement dates come from completed activities on this opportunity. An opportunity without a stakeholder map returns an empty stakeholders list with null map metadata; that is not an error. IDs are case-insensitive; surrounding spaces are ignored. Failures are returned with HTTP 200 and an error object instead of data (no other fields). Possible error codes: OPPORTUNITY_NOT_FOUND, INVALID_REQUEST, SERVICE_UNAVAILABLE. Only SERVICE_UNAVAILABLE is retryable.",
+        "parameters": [
+          {
+            "name": "opportunityId",
+            "in": "path",
+            "required": true,
+            "description": "Opportunity ID, for example OPP-24017.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Oo][Pp][Pp]-\\d{5}\\s*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Stakeholder map and other activity participants, or an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "On success, the data fields. On failure, only error.",
+                  "properties": {
+                    "recordsAsOf": {
+                      "type": "string",
+                      "description": "UTC time of the CRM data snapshot this response was read from.",
+                      "format": "date-time"
+                    },
+                    "opportunityId": {
+                      "type": "string",
+                      "description": "Opportunity ID, for example OPP-24017.",
+                      "pattern": "^OPP-\\d{5}$"
+                    },
+                    "accountId": {
+                      "type": "string",
+                      "description": "Account ID, for example ACC-10012.",
+                      "pattern": "^ACC-\\d{5}$"
+                    },
+                    "stakeholderMap": {
+                      "type": "object",
+                      "description": "Stakeholder map.",
+                      "properties": {
+                        "lastUpdatedDate": {
+                          "type": "string",
+                          "description": "Date the map was last updated; null if no map.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "lastUpdatedBySellerId": {
+                          "type": "string",
+                          "description": "Seller who last updated the map; null if no map.",
+                          "pattern": "^SELLER-\\d{4}$",
+                          "nullable": true
+                        },
+                        "stakeholders": {
+                          "type": "array",
+                          "description": "Map entries in the order recorded.",
+                          "items": {
+                            "type": "object",
+                            "description": "Contact recorded in the opportunity's stakeholder map.",
+                            "properties": {
+                              "contactId": {
+                                "type": "string",
+                                "description": "Customer contact ID, for example CON-30044.",
+                                "pattern": "^CON-\\d{5}$"
+                              },
+                              "fullName": {
+                                "type": "string",
+                                "description": "Contact name."
+                              },
+                              "title": {
+                                "type": "string",
+                                "description": "Job title."
+                              },
+                              "department": {
+                                "type": "string",
+                                "description": "Department."
+                              },
+                              "email": {
+                                "type": "string",
+                                "description": "Work email (synthetic)."
+                              },
+                              "phone": {
+                                "type": "string",
+                                "description": "Work phone (synthetic)."
+                              },
+                              "location": {
+                                "type": "string",
+                                "description": "Work location."
+                              },
+                              "reportsToContactId": {
+                                "type": "string",
+                                "description": "Contact ID of the manager; null if not recorded.",
+                                "pattern": "^CON-\\d{5}$",
+                                "nullable": true
+                              },
+                              "status": {
+                                "type": "string",
+                                "description": "Whether the contact is current at the account.",
+                                "enum": [
+                                  "Active",
+                                  "Inactive"
+                                ]
+                              },
+                              "buyingRole": {
+                                "type": "string",
+                                "description": "Buying role recorded by the seller.",
+                                "enum": [
+                                  "Executive Sponsor",
+                                  "Economic Buyer",
+                                  "Technical Evaluator",
+                                  "Business User",
+                                  "Influencer",
+                                  "Procurement",
+                                  "Security Reviewer"
+                                ]
+                              },
+                              "isDecisionMaker": {
+                                "type": "boolean",
+                                "description": "Decision-maker flag recorded by the seller."
+                              },
+                              "relationshipStatus": {
+                                "type": "string",
+                                "description": "Relationship status recorded by the seller.",
+                                "enum": [
+                                  "New",
+                                  "Developing",
+                                  "Established",
+                                  "Strong"
+                                ]
+                              },
+                              "addedDate": {
+                                "type": "string",
+                                "description": "Date the contact was added to the stakeholder map.",
+                                "format": "date"
+                              },
+                              "notes": {
+                                "type": "string",
+                                "description": "Seller notes on the map entry; null if none.",
+                                "nullable": true
+                              },
+                              "firstEngagementDate": {
+                                "type": "string",
+                                "description": "Date of the first completed activity on this opportunity with the contact as a participant; null if none.",
+                                "format": "date",
+                                "nullable": true
+                              },
+                              "lastEngagementDate": {
+                                "type": "string",
+                                "description": "Date of the most recent completed activity on this opportunity with the contact as a participant; null if none.",
+                                "format": "date",
+                                "nullable": true
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "contactId",
+                              "fullName",
+                              "title",
+                              "department",
+                              "email",
+                              "phone",
+                              "location",
+                              "reportsToContactId",
+                              "status",
+                              "buyingRole",
+                              "isDecisionMaker",
+                              "relationshipStatus",
+                              "addedDate",
+                              "notes",
+                              "firstEngagementDate",
+                              "lastEngagementDate"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "lastUpdatedDate",
+                        "lastUpdatedBySellerId",
+                        "stakeholders"
+                      ]
+                    },
+                    "otherActivityParticipants": {
+                      "type": "array",
+                      "description": "Participants without a map entry, by contact ID.",
+                      "items": {
+                        "type": "object",
+                        "description": "Customer contact who participated in a completed activity on this opportunity and has no stakeholder map entry.",
+                        "properties": {
+                          "contactId": {
+                            "type": "string",
+                            "description": "Customer contact ID, for example CON-30044.",
+                            "pattern": "^CON-\\d{5}$"
+                          },
+                          "fullName": {
+                            "type": "string",
+                            "description": "Contact name."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Job title."
+                          },
+                          "department": {
+                            "type": "string",
+                            "description": "Department."
+                          },
+                          "email": {
+                            "type": "string",
+                            "description": "Work email (synthetic)."
+                          },
+                          "phone": {
+                            "type": "string",
+                            "description": "Work phone (synthetic)."
+                          },
+                          "location": {
+                            "type": "string",
+                            "description": "Work location."
+                          },
+                          "reportsToContactId": {
+                            "type": "string",
+                            "description": "Contact ID of the manager; null if not recorded.",
+                            "pattern": "^CON-\\d{5}$",
+                            "nullable": true
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Whether the contact is current at the account.",
+                            "enum": [
+                              "Active",
+                              "Inactive"
+                            ]
+                          },
+                          "firstEngagementDate": {
+                            "type": "string",
+                            "description": "Date of the first completed activity on this opportunity with the contact as a participant; null if none.",
+                            "format": "date",
+                            "nullable": true
+                          },
+                          "lastEngagementDate": {
+                            "type": "string",
+                            "description": "Date of the most recent completed activity on this opportunity with the contact as a participant; null if none.",
+                            "format": "date",
+                            "nullable": true
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "contactId",
+                          "fullName",
+                          "title",
+                          "department",
+                          "email",
+                          "phone",
+                          "location",
+                          "reportsToContactId",
+                          "status",
+                          "firstEngagementDate",
+                          "lastEngagementDate"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Present only when the request failed.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code.",
+                          "enum": [
+                            "ACCOUNT_NOT_FOUND",
+                            "OPPORTUNITY_NOT_FOUND",
+                            "CONTACT_NOT_FOUND",
+                            "SELLER_NOT_FOUND",
+                            "INVALID_REQUEST",
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Explanation of the failure."
+                        },
+                        "httpStatus": {
+                          "type": "integer",
+                          "description": "Conventional HTTP status for the failure (400, 404 or 503)."
+                        },
+                        "retryable": {
+                          "type": "boolean",
+                          "description": "True only for SERVICE_UNAVAILABLE, a temporary condition."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "httpStatus",
+                        "retryable"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/activities": {
+      "get": {
+        "operationId": "get_sales_activities",
+        "summary": "Get sales activities",
+        "description": "Returns logged sales activities (meetings, calls, emails, demos, workshops, reviews and notes) with participants, summary, commitments with their current status, open questions and related document IDs. Filter by at least one of accountId, opportunityId, contactId (customer participant) or sellerId (seller who logged it); filters combine with AND. fromDate and toDate are inclusive. Results are in date order, oldest first. When more activities match than limit, the most recent ones are returned and truncated is true. Scheduled activities are future meetings. No matching activities returns an empty list; that is not an error. IDs are case-insensitive; surrounding spaces are ignored. Failures are returned with HTTP 200 and an error object instead of data (no other fields). Possible error codes: ACCOUNT_NOT_FOUND, OPPORTUNITY_NOT_FOUND, CONTACT_NOT_FOUND, SELLER_NOT_FOUND, INVALID_REQUEST, SERVICE_UNAVAILABLE. Only SERVICE_UNAVAILABLE is retryable.",
+        "parameters": [
+          {
+            "name": "accountId",
+            "in": "query",
+            "required": false,
+            "description": "Account ID, for example ACC-10012.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Aa][Cc][Cc]-\\d{5}\\s*$"
+            }
+          },
+          {
+            "name": "opportunityId",
+            "in": "query",
+            "required": false,
+            "description": "Opportunity ID, for example OPP-24017.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Oo][Pp][Pp]-\\d{5}\\s*$"
+            }
+          },
+          {
+            "name": "contactId",
+            "in": "query",
+            "required": false,
+            "description": "Customer contact ID, for example CON-30044.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Cc][Oo][Nn]-\\d{5}\\s*$"
+            }
+          },
+          {
+            "name": "sellerId",
+            "in": "query",
+            "required": false,
+            "description": "Seller ID, for example SELLER-1007.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Ss][Ee][Ll][Ll][Ee][Rr]-\\d{4}\\s*$"
+            }
+          },
+          {
+            "name": "fromDate",
+            "in": "query",
+            "required": false,
+            "description": "Earliest activity date, inclusive (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "toDate",
+            "in": "query",
+            "required": false,
+            "description": "Latest activity date, inclusive (YYYY-MM-DD).",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of activities to return (1-200, default 100).",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Matching activities, or an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "On success, the data fields. On failure, only error.",
+                  "properties": {
+                    "recordsAsOf": {
+                      "type": "string",
+                      "description": "UTC time of the CRM data snapshot this response was read from.",
+                      "format": "date-time"
+                    },
+                    "filters": {
+                      "type": "object",
+                      "description": "Filters applied, normalized.",
+                      "properties": {
+                        "accountId": {
+                          "type": "string",
+                          "description": "Account ID, for example ACC-10012.",
+                          "pattern": "^ACC-\\d{5}$",
+                          "nullable": true
+                        },
+                        "opportunityId": {
+                          "type": "string",
+                          "description": "Opportunity ID, for example OPP-24017.",
+                          "pattern": "^OPP-\\d{5}$",
+                          "nullable": true
+                        },
+                        "contactId": {
+                          "type": "string",
+                          "description": "Customer contact ID, for example CON-30044.",
+                          "pattern": "^CON-\\d{5}$",
+                          "nullable": true
+                        },
+                        "sellerId": {
+                          "type": "string",
+                          "description": "Contoso seller ID, for example SELLER-1007.",
+                          "pattern": "^SELLER-\\d{4}$",
+                          "nullable": true
+                        },
+                        "fromDate": {
+                          "type": "string",
+                          "description": "fromDate applied.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "toDate": {
+                          "type": "string",
+                          "description": "toDate applied.",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "limit": {
+                          "type": "integer",
+                          "description": "limit applied."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "accountId",
+                        "opportunityId",
+                        "contactId",
+                        "sellerId",
+                        "fromDate",
+                        "toDate",
+                        "limit"
+                      ]
+                    },
+                    "totalMatching": {
+                      "type": "integer",
+                      "description": "Number of activities matching the filters."
+                    },
+                    "returned": {
+                      "type": "integer",
+                      "description": "Number of activities in this response."
+                    },
+                    "truncated": {
+                      "type": "boolean",
+                      "description": "True when totalMatching exceeds returned."
+                    },
+                    "activities": {
+                      "type": "array",
+                      "description": "Activities, oldest first.",
+                      "items": {
+                        "type": "object",
+                        "description": "Logged sales activity.",
+                        "properties": {
+                          "activityId": {
+                            "type": "string",
+                            "description": "Activity ID, for example ACT-50001.",
+                            "pattern": "^ACT-\\d{5}$"
+                          },
+                          "opportunityId": {
+                            "type": "string",
+                            "description": "Opportunity ID, for example OPP-24017.",
+                            "pattern": "^OPP-\\d{5}$"
+                          },
+                          "accountId": {
+                            "type": "string",
+                            "description": "Account ID, for example ACC-10012.",
+                            "pattern": "^ACC-\\d{5}$"
+                          },
+                          "activityDate": {
+                            "type": "string",
+                            "description": "Date of the activity.",
+                            "format": "date"
+                          },
+                          "activityType": {
+                            "type": "string",
+                            "description": "Activity type.",
+                            "enum": [
+                              "Call",
+                              "Demo",
+                              "Email",
+                              "Meeting",
+                              "Note",
+                              "Proposal Review",
+                              "Security Review",
+                              "Technical Evaluation",
+                              "Workshop"
+                            ]
+                          },
+                          "subject": {
+                            "type": "string",
+                            "description": "Subject."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "Completed: took place. Scheduled: planned for a future date.",
+                            "enum": [
+                              "Completed",
+                              "Scheduled"
+                            ]
+                          },
+                          "loggedBy": {
+                            "type": "object",
+                            "description": "Seller who logged the activity.",
+                            "properties": {
+                              "sellerId": {
+                                "type": "string",
+                                "description": "Contoso seller ID, for example SELLER-1007.",
+                                "pattern": "^SELLER-\\d{4}$"
+                              },
+                              "fullName": {
+                                "type": "string",
+                                "description": "Seller name."
+                              },
+                              "title": {
+                                "type": "string",
+                                "description": "Seller job title."
+                              },
+                              "email": {
+                                "type": "string",
+                                "description": "Seller work email."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "sellerId",
+                              "fullName",
+                              "title",
+                              "email"
+                            ],
+                            "nullable": true
+                          },
+                          "customerParticipants": {
+                            "type": "array",
+                            "description": "Customer contacts who took part (or are invited, for scheduled activities).",
+                            "items": {
+                              "type": "object",
+                              "description": "Customer participant.",
+                              "properties": {
+                                "contactId": {
+                                  "type": "string",
+                                  "description": "Customer contact ID, for example CON-30044.",
+                                  "pattern": "^CON-\\d{5}$"
+                                },
+                                "fullName": {
+                                  "type": "string",
+                                  "description": "Contact name."
+                                },
+                                "title": {
+                                  "type": "string",
+                                  "description": "Job title."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "contactId",
+                                "fullName",
+                                "title"
+                              ]
+                            }
+                          },
+                          "contosoParticipants": {
+                            "type": "array",
+                            "description": "Contoso employees who took part.",
+                            "items": {
+                              "type": "object",
+                              "description": "Contoso participant.",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "description": "Name."
+                                },
+                                "role": {
+                                  "type": "string",
+                                  "description": "Role."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "name",
+                                "role"
+                              ]
+                            }
+                          },
+                          "summary": {
+                            "type": "string",
+                            "description": "Activity summary as logged."
+                          },
+                          "commitments": {
+                            "type": "array",
+                            "description": "Commitments recorded during the activity, with their current status.",
+                            "items": {
+                              "type": "object",
+                              "description": "Commitment.",
+                              "properties": {
+                                "owner": {
+                                  "type": "string",
+                                  "description": "Party responsible.",
+                                  "enum": [
+                                    "Contoso",
+                                    "Customer"
+                                  ]
+                                },
+                                "assignee": {
+                                  "type": "string",
+                                  "description": "Person responsible."
+                                },
+                                "description": {
+                                  "type": "string",
+                                  "description": "What was committed."
+                                },
+                                "dueDate": {
+                                  "type": "string",
+                                  "description": "Due date.",
+                                  "format": "date"
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "description": "Current status.",
+                                  "enum": [
+                                    "Open",
+                                    "Completed"
+                                  ]
+                                },
+                                "completedDate": {
+                                  "type": "string",
+                                  "description": "Completion date; null while open.",
+                                  "format": "date",
+                                  "nullable": true
+                                }
+                              },
+                              "additionalProperties": false,
+                              "required": [
+                                "owner",
+                                "assignee",
+                                "description",
+                                "dueDate",
+                                "status",
+                                "completedDate"
+                              ]
+                            }
+                          },
+                          "openQuestions": {
+                            "type": "array",
+                            "description": "Questions raised during the activity, as logged.",
+                            "items": {
+                              "type": "string",
+                              "description": "Question."
+                            }
+                          },
+                          "relatedDocumentIds": {
+                            "type": "array",
+                            "description": "IDs of documents attached to the activity.",
+                            "items": {
+                              "type": "string",
+                              "description": "Document ID."
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "activityId",
+                          "opportunityId",
+                          "accountId",
+                          "activityDate",
+                          "activityType",
+                          "subject",
+                          "status",
+                          "loggedBy",
+                          "customerParticipants",
+                          "contosoParticipants",
+                          "summary",
+                          "commitments",
+                          "openQuestions",
+                          "relatedDocumentIds"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Present only when the request failed.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code.",
+                          "enum": [
+                            "ACCOUNT_NOT_FOUND",
+                            "OPPORTUNITY_NOT_FOUND",
+                            "CONTACT_NOT_FOUND",
+                            "SELLER_NOT_FOUND",
+                            "INVALID_REQUEST",
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Explanation of the failure."
+                        },
+                        "httpStatus": {
+                          "type": "integer",
+                          "description": "Conventional HTTP status for the failure (400, 404 or 503)."
+                        },
+                        "retryable": {
+                          "type": "boolean",
+                          "description": "True only for SERVICE_UNAVAILABLE, a temporary condition."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "httpStatus",
+                        "retryable"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities/{opportunityId}/product-configuration": {
+      "get": {
+        "operationId": "get_product_configuration",
+        "summary": "Get an opportunity's product configuration",
+        "description": "Returns the configured products for the opportunity: line items with quantity, configured unit price, term, line total, product catalog details and list price, and the configuration total. An opportunity without a configuration returns configuration null; that is not an error. IDs are case-insensitive; surrounding spaces are ignored. Failures are returned with HTTP 200 and an error object instead of data (no other fields). Possible error codes: OPPORTUNITY_NOT_FOUND, INVALID_REQUEST, SERVICE_UNAVAILABLE. Only SERVICE_UNAVAILABLE is retryable.",
+        "parameters": [
+          {
+            "name": "opportunityId",
+            "in": "path",
+            "required": true,
+            "description": "Opportunity ID, for example OPP-24017.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Oo][Pp][Pp]-\\d{5}\\s*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Product configuration, or an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "On success, the data fields. On failure, only error.",
+                  "properties": {
+                    "recordsAsOf": {
+                      "type": "string",
+                      "description": "UTC time of the CRM data snapshot this response was read from.",
+                      "format": "date-time"
+                    },
+                    "opportunityId": {
+                      "type": "string",
+                      "description": "Opportunity ID, for example OPP-24017.",
+                      "pattern": "^OPP-\\d{5}$"
+                    },
+                    "configuration": {
+                      "type": "object",
+                      "description": "Configured products and pricing for the opportunity.",
+                      "properties": {
+                        "configurationId": {
+                          "type": "string",
+                          "description": "Product configuration ID, for example CFG-24017.",
+                          "pattern": "^CFG-\\d{5}$"
+                        },
+                        "opportunityId": {
+                          "type": "string",
+                          "description": "Opportunity ID, for example OPP-24017.",
+                          "pattern": "^OPP-\\d{5}$"
+                        },
+                        "configurationVersion": {
+                          "type": "string",
+                          "description": "Configuration version label."
+                        },
+                        "lastUpdatedDate": {
+                          "type": "string",
+                          "description": "Date the configuration was last updated.",
+                          "format": "date"
+                        },
+                        "termMonths": {
+                          "type": "integer",
+                          "description": "Contract term in months."
+                        },
+                        "currency": {
+                          "type": "string",
+                          "description": "ISO 4217 currency code.",
+                          "enum": [
+                            "USD"
+                          ]
+                        },
+                        "scopeSummary": {
+                          "type": "string",
+                          "description": "Scope description."
+                        },
+                        "lineItems": {
+                          "type": "array",
+                          "description": "Line items in line-number order.",
+                          "items": {
+                            "type": "object",
+                            "description": "Line item.",
+                            "properties": {
+                              "lineNumber": {
+                                "type": "integer",
+                                "description": "Line number."
+                              },
+                              "productId": {
+                                "type": "string",
+                                "description": "Product ID, for example PRD-1001 or SVC-2001.",
+                                "pattern": "^(PRD|SVC)-\\d{4}$"
+                              },
+                              "quantity": {
+                                "type": "integer",
+                                "description": "Quantity in the product's unit of measure."
+                              },
+                              "unitPrice": {
+                                "type": "number",
+                                "description": "Configured price per unit; per year for annual subscriptions. US dollars."
+                              },
+                              "termYears": {
+                                "type": "integer",
+                                "description": "Years billed for annual subscriptions; null for one-time items.",
+                                "nullable": true
+                              },
+                              "lineTotal": {
+                                "type": "number",
+                                "description": "Line total for the full term. US dollars."
+                              },
+                              "notes": {
+                                "type": "string",
+                                "description": "Line notes; null if none.",
+                                "nullable": true
+                              },
+                              "productName": {
+                                "type": "string",
+                                "description": "Product name."
+                              },
+                              "category": {
+                                "type": "string",
+                                "description": "Product category.",
+                                "enum": [
+                                  "Application",
+                                  "Data Platform",
+                                  "Hardware",
+                                  "Infrastructure",
+                                  "Integration",
+                                  "Platform",
+                                  "Security",
+                                  "Services",
+                                  "Support"
+                                ]
+                              },
+                              "pricingModel": {
+                                "type": "string",
+                                "description": "Pricing model.",
+                                "enum": [
+                                  "Annual subscription",
+                                  "Fixed fee",
+                                  "One-time"
+                                ]
+                              },
+                              "unitOfMeasure": {
+                                "type": "string",
+                                "description": "Unit of measure."
+                              },
+                              "listPriceUsd": {
+                                "type": "number",
+                                "description": "Catalog list price per unit; null when priced per engagement. US dollars.",
+                                "nullable": true
+                              }
+                            },
+                            "additionalProperties": false,
+                            "required": [
+                              "lineNumber",
+                              "productId",
+                              "quantity",
+                              "unitPrice",
+                              "termYears",
+                              "lineTotal",
+                              "notes",
+                              "productName",
+                              "category",
+                              "pricingModel",
+                              "unitOfMeasure",
+                              "listPriceUsd"
+                            ]
+                          }
+                        },
+                        "totalAmount": {
+                          "type": "number",
+                          "description": "Total of all line items. US dollars."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "configurationId",
+                        "opportunityId",
+                        "configurationVersion",
+                        "lastUpdatedDate",
+                        "termMonths",
+                        "currency",
+                        "scopeSummary",
+                        "lineItems",
+                        "totalAmount"
+                      ],
+                      "nullable": true
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Present only when the request failed.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code.",
+                          "enum": [
+                            "ACCOUNT_NOT_FOUND",
+                            "OPPORTUNITY_NOT_FOUND",
+                            "CONTACT_NOT_FOUND",
+                            "SELLER_NOT_FOUND",
+                            "INVALID_REQUEST",
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Explanation of the failure."
+                        },
+                        "httpStatus": {
+                          "type": "integer",
+                          "description": "Conventional HTTP status for the failure (400, 404 or 503)."
+                        },
+                        "retryable": {
+                          "type": "boolean",
+                          "description": "True only for SERVICE_UNAVAILABLE, a temporary condition."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "httpStatus",
+                        "retryable"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/opportunities/{opportunityId}/evidence": {
+      "get": {
+        "operationId": "get_opportunity_evidence",
+        "summary": "Get an opportunity's evidence documents",
+        "description": "Returns the documents filed against the opportunity (meeting notes, customer requirements and proposals) with their metadata and full text, oldest first. Documents are returned only for the opportunity requested. documentId matches relatedDocumentIds on sales activities. An opportunity with no filed documents returns an empty documents list; that is not an error. IDs are case-insensitive; surrounding spaces are ignored. Failures are returned with HTTP 200 and an error object instead of data (no other fields). Possible error codes: OPPORTUNITY_NOT_FOUND, INVALID_REQUEST, SERVICE_UNAVAILABLE. Only SERVICE_UNAVAILABLE is retryable.",
+        "parameters": [
+          {
+            "name": "opportunityId",
+            "in": "path",
+            "required": true,
+            "description": "Opportunity ID, for example OPP-24017.",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\s*[Oo][Pp][Pp]-\\d{5}\\s*$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Evidence documents, or an error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "On success, the data fields. On failure, only error.",
+                  "properties": {
+                    "recordsAsOf": {
+                      "type": "string",
+                      "description": "UTC time of the CRM data snapshot this response was read from.",
+                      "format": "date-time"
+                    },
+                    "opportunityId": {
+                      "type": "string",
+                      "description": "Opportunity ID, for example OPP-24017.",
+                      "pattern": "^OPP-\\d{5}$"
+                    },
+                    "accountId": {
+                      "type": "string",
+                      "description": "Account ID, for example ACC-10012.",
+                      "pattern": "^ACC-\\d{5}$"
+                    },
+                    "totalDocuments": {
+                      "type": "integer",
+                      "description": "Number of documents in this response."
+                    },
+                    "documents": {
+                      "type": "array",
+                      "description": "Documents filed against the opportunity, oldest first.",
+                      "items": {
+                        "type": "object",
+                        "description": "Document filed against the opportunity.",
+                        "properties": {
+                          "documentId": {
+                            "type": "string",
+                            "description": "Document ID, unique within the opportunity, for example proposal."
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Document title."
+                          },
+                          "documentType": {
+                            "type": "string",
+                            "description": "Document type, for example Meeting notes, Customer requirements or Proposal."
+                          },
+                          "documentDate": {
+                            "type": "string",
+                            "description": "Date of the meeting or document.",
+                            "format": "date"
+                          },
+                          "author": {
+                            "type": "string",
+                            "description": "Author or recorder, with title and organization."
+                          },
+                          "version": {
+                            "type": "string",
+                            "description": "Document version label; null if the document is not versioned.",
+                            "nullable": true
+                          },
+                          "contentFormat": {
+                            "type": "string",
+                            "description": "Format of content.",
+                            "enum": [
+                              "markdown"
+                            ]
+                          },
+                          "content": {
+                            "type": "string",
+                            "description": "Full document text as filed, in Markdown."
+                          },
+                          "sourceSha256": {
+                            "type": "string",
+                            "description": "SHA-256 of the filed document, for audit."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "documentId",
+                          "title",
+                          "documentType",
+                          "documentDate",
+                          "author",
+                          "version",
+                          "contentFormat",
+                          "content",
+                          "sourceSha256"
+                        ]
+                      }
+                    },
+                    "error": {
+                      "type": "object",
+                      "description": "Present only when the request failed.",
+                      "properties": {
+                        "code": {
+                          "type": "string",
+                          "description": "Error code.",
+                          "enum": [
+                            "ACCOUNT_NOT_FOUND",
+                            "OPPORTUNITY_NOT_FOUND",
+                            "CONTACT_NOT_FOUND",
+                            "SELLER_NOT_FOUND",
+                            "INVALID_REQUEST",
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "Explanation of the failure."
+                        },
+                        "httpStatus": {
+                          "type": "integer",
+                          "description": "Conventional HTTP status for the failure (400, 404 or 503)."
+                        },
+                        "retryable": {
+                          "type": "boolean",
+                          "description": "True only for SERVICE_UNAVAILABLE, a temporary condition."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "code",
+                        "message",
+                        "httpStatus",
+                        "retryable"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

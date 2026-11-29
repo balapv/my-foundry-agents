@@ -1,0 +1,1897 @@
+{
+  "recordsAsOf": "2026-11-16T17:00:00Z",
+  "stakeholderMaps": [
+    {
+      "opportunityId": "OPP-24001",
+      "lastUpdatedDate": "2026-07-28",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30001",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-28",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30002",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-28",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24002",
+      "lastUpdatedDate": "2026-05-22",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30001",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-01-20",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30002",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-01-20",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30003",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-05-22",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24003",
+      "lastUpdatedDate": "2024-03-29",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30044",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2023-11-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30051",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2023-12-04",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30047",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2024-02-09",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24004",
+      "lastUpdatedDate": "2026-05-03",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30008",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-05-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30009",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-05-03",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24005",
+      "lastUpdatedDate": "2026-08-18",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30010",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-08-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30011",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30012",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-18",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24006",
+      "lastUpdatedDate": "2026-09-15",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30010",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-05-04",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30011",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-04",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30012",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-09-15",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30013",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-15",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24007",
+      "lastUpdatedDate": "2026-09-17",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30014",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30015",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30016",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-09-17",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24008",
+      "lastUpdatedDate": "2026-10-23",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30014",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-24",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30015",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-24",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30016",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-23",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24009",
+      "lastUpdatedDate": "2026-08-07",
+      "lastUpdatedBySellerId": "SELLER-1005",
+      "stakeholders": [
+        {
+          "contactId": "CON-30017",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-07",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30018",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-07",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30019",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-07",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24010",
+      "lastUpdatedDate": "2026-10-29",
+      "lastUpdatedBySellerId": "SELLER-1005",
+      "stakeholders": [
+        {
+          "contactId": "CON-30017",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-06-16",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30018",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-06-16",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30019",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-10-29",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24011",
+      "lastUpdatedDate": "2026-11-09",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30020",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30021",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-08-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30022",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-11-09",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24012",
+      "lastUpdatedDate": "2026-08-11",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30020",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-08-11",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30021",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-08-11",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30022",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-08-11",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24013",
+      "lastUpdatedDate": "2026-09-10",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30024",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-07",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30025",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-07",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30026",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-10",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24014",
+      "lastUpdatedDate": "2026-07-19",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30024",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-07-19",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30025",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-19",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24015",
+      "lastUpdatedDate": "2026-10-27",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30027",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-08-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30028",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30029",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-10-27",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30030",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-10-27",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24016",
+      "lastUpdatedDate": "2026-11-01",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30027",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-20",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30028",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-20",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30029",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-11-01",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30030",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-11-01",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24017",
+      "lastUpdatedDate": "2026-10-14",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30044",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-15",
+          "notes": "Sponsor of the Smart Factory 2028 program."
+        },
+        {
+          "contactId": "CON-30045",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-24",
+          "notes": "Owns the technical evaluation and the requirements document."
+        },
+        {
+          "contactId": "CON-30049",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-07-08",
+          "notes": "Manufacturing Systems team administers the MES."
+        },
+        {
+          "contactId": "CON-30048",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30047",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-09",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30046",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "New",
+          "addedDate": "2026-10-14",
+          "notes": "Leads plant operations across the four plants."
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24018",
+      "lastUpdatedDate": "2026-10-18",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30031",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-12",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30032",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-12",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30033",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-10-18",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24019",
+      "lastUpdatedDate": "2026-09-17",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30031",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30032",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30033",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-09-17",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24020",
+      "lastUpdatedDate": "2026-11-01",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30034",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-09",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30035",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-09",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30036",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-11-01",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30037",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-11-01",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24021",
+      "lastUpdatedDate": "2026-10-20",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30034",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-05-07",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30035",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-07",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30036",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-20",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30037",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-20",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24022",
+      "lastUpdatedDate": "2026-08-17",
+      "lastUpdatedBySellerId": "SELLER-1001",
+      "stakeholders": [
+        {
+          "contactId": "CON-30042",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-08-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30043",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-08-17",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24023",
+      "lastUpdatedDate": "2026-10-22",
+      "lastUpdatedBySellerId": "SELLER-1001",
+      "stakeholders": [
+        {
+          "contactId": "CON-30121",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-04-13",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30123",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30122",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-05-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30124",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30125",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-22",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24024",
+      "lastUpdatedDate": "2025-09-22",
+      "lastUpdatedBySellerId": "SELLER-1002",
+      "stakeholders": [
+        {
+          "contactId": "CON-30058",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2025-09-22",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30059",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2025-09-22",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24025",
+      "lastUpdatedDate": "2026-10-02",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30060",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30061",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30062",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-02",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24026",
+      "lastUpdatedDate": "2026-10-12",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30060",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-28",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30061",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-28",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30062",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-12",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24027",
+      "lastUpdatedDate": "2026-11-11",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30063",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30064",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30065",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-11-11",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24028",
+      "lastUpdatedDate": "2026-10-31",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30063",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-25",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30064",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-05-25",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30065",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-31",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24029",
+      "lastUpdatedDate": "2026-04-14",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30066",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-02-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30067",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-02-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30069",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-04-14",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30068",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-04-14",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24030",
+      "lastUpdatedDate": "2026-05-18",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30066",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-03-13",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30067",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-03-13",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30069",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30068",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-05-18",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24031",
+      "lastUpdatedDate": "2026-09-14",
+      "lastUpdatedBySellerId": "SELLER-1002",
+      "stakeholders": [
+        {
+          "contactId": "CON-30054",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-01",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30055",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-07-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30056",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-07-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30057",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "New",
+          "addedDate": "2026-09-14",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24032",
+      "lastUpdatedDate": "2026-10-18",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30070",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-06-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30071",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-17",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30072",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30073",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-10-18",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24033",
+      "lastUpdatedDate": "2026-10-03",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30070",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30071",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30072",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-03",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24034",
+      "lastUpdatedDate": "2026-09-14",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30074",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-14",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30075",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-14",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24035",
+      "lastUpdatedDate": "2026-09-11",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30074",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-11",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30075",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-11",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24036",
+      "lastUpdatedDate": "2026-04-02",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30081",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-04-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30082",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-04-02",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24037",
+      "lastUpdatedDate": "2025-12-15",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30087",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2025-12-15",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30088",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2025-12-15",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24038",
+      "lastUpdatedDate": "2026-10-19",
+      "lastUpdatedBySellerId": "SELLER-1001",
+      "stakeholders": [
+        {
+          "contactId": "CON-30038",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-05-04",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30040",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-08",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30039",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-20",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30041",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-21",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24039",
+      "lastUpdatedDate": "2026-07-03",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30089",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30090",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-07-03",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24040",
+      "lastUpdatedDate": "2026-03-31",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30089",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-03-31",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30090",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-03-31",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24041",
+      "lastUpdatedDate": "2026-10-26",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30093",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30094",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-06-06",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30096",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-10-26",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30095",
+          "buyingRole": "Security Reviewer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-10-26",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24042",
+      "lastUpdatedDate": "2026-07-27",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30097",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-05-26",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30098",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-22",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30099",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-22",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24043",
+      "lastUpdatedDate": "2026-08-28",
+      "lastUpdatedBySellerId": "SELLER-1004",
+      "stakeholders": [
+        {
+          "contactId": "CON-30093",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-28",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30094",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-28",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30096",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-28",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24044",
+      "lastUpdatedDate": "2026-07-05",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30101",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-07-05",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30102",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-07-05",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24045",
+      "lastUpdatedDate": "2026-09-26",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30103",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-26",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30104",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-26",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30106",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-26",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24046",
+      "lastUpdatedDate": "2026-10-28",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30004",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-08",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30007",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-25",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30005",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-29",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30006",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-25",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24047",
+      "lastUpdatedDate": "2026-08-11",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30103",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-08-11",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30104",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-08-11",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30106",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-08-11",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24048",
+      "lastUpdatedDate": "2026-04-01",
+      "lastUpdatedBySellerId": "SELLER-1002",
+      "stakeholders": [
+        {
+          "contactId": "CON-30110",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-04-01",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30111",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-04-01",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24049",
+      "lastUpdatedDate": "2026-09-27",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30112",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-27",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30113",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-27",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24050",
+      "lastUpdatedDate": "2026-10-20",
+      "lastUpdatedBySellerId": "SELLER-1007",
+      "stakeholders": [
+        {
+          "contactId": "CON-30112",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-30",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30113",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-06-30",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30114",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-10-20",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24051",
+      "lastUpdatedDate": "2026-04-24",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30078",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-02-09",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30079",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-03-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30080",
+          "buyingRole": "Procurement",
+          "isDecisionMaker": false,
+          "relationshipStatus": "New",
+          "addedDate": "2026-04-24",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24052",
+      "lastUpdatedDate": "2026-02-17",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30115",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-01-24",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30116",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-01-24",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30117",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-02-17",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24053",
+      "lastUpdatedDate": "2026-06-16",
+      "lastUpdatedBySellerId": "SELLER-1006",
+      "stakeholders": [
+        {
+          "contactId": "CON-30115",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-04-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30116",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-04-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30117",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-06-16",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24054",
+      "lastUpdatedDate": "2026-07-13",
+      "lastUpdatedBySellerId": "SELLER-1008",
+      "stakeholders": [
+        {
+          "contactId": "CON-30083",
+          "buyingRole": "Influencer",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-04",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30084",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-05-11",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30085",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-07-13",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24055",
+      "lastUpdatedDate": "2026-05-07",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30118",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-02-23",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30119",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-02-23",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30120",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-05-07",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24056",
+      "lastUpdatedDate": "2026-09-27",
+      "lastUpdatedBySellerId": "SELLER-1003",
+      "stakeholders": [
+        {
+          "contactId": "CON-30118",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-03-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30119",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-03-18",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30120",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-27",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24057",
+      "lastUpdatedDate": "2026-09-22",
+      "lastUpdatedBySellerId": "SELLER-1001",
+      "stakeholders": [
+        {
+          "contactId": "CON-30126",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-22",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30127",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-22",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24058",
+      "lastUpdatedDate": "2026-10-12",
+      "lastUpdatedBySellerId": "SELLER-1002",
+      "stakeholders": [
+        {
+          "contactId": "CON-30107",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-07-13",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30108",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "New",
+          "addedDate": "2026-10-12",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30109",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-08-03",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24059",
+      "lastUpdatedDate": "2026-09-03",
+      "lastUpdatedBySellerId": "SELLER-1005",
+      "stakeholders": [
+        {
+          "contactId": "CON-30128",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30129",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Strong",
+          "addedDate": "2026-09-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30131",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-09-03",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30130",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-09-03",
+          "notes": null
+        }
+      ]
+    },
+    {
+      "opportunityId": "OPP-24060",
+      "lastUpdatedDate": "2026-04-02",
+      "lastUpdatedBySellerId": "SELLER-1005",
+      "stakeholders": [
+        {
+          "contactId": "CON-30128",
+          "buyingRole": "Executive Sponsor",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-01-26",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30129",
+          "buyingRole": "Technical Evaluator",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-01-26",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30131",
+          "buyingRole": "Business User",
+          "isDecisionMaker": false,
+          "relationshipStatus": "Developing",
+          "addedDate": "2026-04-02",
+          "notes": null
+        },
+        {
+          "contactId": "CON-30130",
+          "buyingRole": "Economic Buyer",
+          "isDecisionMaker": true,
+          "relationshipStatus": "Established",
+          "addedDate": "2026-04-02",
+          "notes": null
+        }
+      ]
+    }
+  ]
+}

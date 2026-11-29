@@ -1,0 +1,77 @@
+{
+  "knowledgeBase": "Contoso Cloud Solutions seller guidance",
+  "synthetic": true,
+  "note": "Generic, reusable seller guidance. Contains no opportunity-specific evidence.",
+  "documents": [
+    {
+      "documentId": "CCS-SG-101",
+      "title": "Enterprise Opportunity Qualification Guide",
+      "version": "3.2",
+      "effectiveDate": "2026-07-01",
+      "owner": "Sales Excellence, Contoso Cloud Solutions",
+      "classification": "Internal - Seller Guidance",
+      "sourceFile": "source/CCS-SG-101-opportunity-qualification.md",
+      "pdfFile": "CCS-SG-101-opportunity-qualification.pdf",
+      "sourceSha256": "d896ba226c1dea74313fb36001580e5f25551a49a42fae085dfc1eab67b206af",
+      "pdfSha256": "08bc846818da2e0662375a3003f7080addfbe0434a7b52af2fd5ade4b7de734e",
+      "pdfBytes": 12036,
+      "pages": 4
+    },
+    {
+      "documentId": "CCS-SG-102",
+      "title": "Stakeholder and Buying Committee Guide",
+      "version": "2.4",
+      "effectiveDate": "2026-07-01",
+      "owner": "Sales Excellence, Contoso Cloud Solutions",
+      "classification": "Internal - Seller Guidance",
+      "sourceFile": "source/CCS-SG-102-stakeholder-buying-committee.md",
+      "pdfFile": "CCS-SG-102-stakeholder-buying-committee.pdf",
+      "sourceSha256": "4b697e296bf9031a2d74608fce7f9a4b3b6440c89dcd191da4741514fe90860c",
+      "pdfSha256": "3d31eb2e24e9bf89b1ed695642a4a404b5f4702bf42830e1fd3726865c018ee4",
+      "pdfBytes": 8931,
+      "pages": 3
+    },
+    {
+      "documentId": "CCS-SG-103",
+      "title": "Customer Meeting Preparation Guide",
+      "version": "1.6",
+      "effectiveDate": "2026-07-01",
+      "owner": "Sales Excellence, Contoso Cloud Solutions",
+      "classification": "Internal - Seller Guidance",
+      "sourceFile": "source/CCS-SG-103-customer-meeting-preparation.md",
+      "pdfFile": "CCS-SG-103-customer-meeting-preparation.pdf",
+      "sourceSha256": "1abb3cedf44638038f0e1bd69d08564d079d6e1d10aed4f1f0d238499aed74d8",
+      "pdfSha256": "f9c177b99bd5a7d4f39a4dfc797c4229758003f9a88b4260ea48f5516ec78208",
+      "pdfBytes": 7397,
+      "pages": 3
+    },
+    {
+      "documentId": "CCS-SG-104",
+      "title": "AI Factory Modernization Deployment Guide",
+      "version": "2.1",
+      "effectiveDate": "2026-06-15",
+      "owner": "Manufacturing Solutions Practice, Contoso Cloud Solutions",
+      "classification": "Internal - Seller and Solution Guidance",
+      "sourceFile": "source/CCS-SG-104-ai-factory-deployment.md",
+      "pdfFile": "CCS-SG-104-ai-factory-deployment.pdf",
+      "sourceSha256": "855daa846a2287636c57d6b44b6d8bb16e5226ac70cb354470fa73f4aa1c2316",
+      "pdfSha256": "4b79a888bad85b8bcee10ec5a5776b1cf27151def8af379383676cb00b6ea719",
+      "pdfBytes": 9020,
+      "pages": 3
+    },
+    {
+      "documentId": "CCS-SG-105",
+      "title": "Commercial and Pricing Conversation Guide",
+      "version": "2.0",
+      "effectiveDate": "2026-07-01",
+      "owner": "Commercial Excellence, Contoso Cloud Solutions",
+      "classification": "Internal - Seller Guidance",
+      "sourceFile": "source/CCS-SG-105-commercial-pricing.md",
+      "pdfFile": "CCS-SG-105-commercial-pricing.pdf",
+      "sourceSha256": "9c9a5149ffc8bc81409f4fbc1a2d3d7d691e365d36ad48048b1400c6e20c863b",
+      "pdfSha256": "3d13a5518097dbfeef98839fbe4e036969d7defcfc615a6df95941c62d70d2b4",
+      "pdfBytes": 7931,
+      "pages": 3
+    }
+  ]
+}

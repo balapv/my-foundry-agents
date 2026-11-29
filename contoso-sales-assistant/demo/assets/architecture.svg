@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">Contoso Sales Assistant architecture</title>
+  <desc id="desc">The Contoso Sales Assistant is built and managed in Microsoft Foundry as prompt agent version 3. It is grounded in seller guidance through File Search and connected to the read-only Sales Operations API, which returns CRM facts and opportunity-scoped evidence. The same agent is published once to Microsoft Copilot and Microsoft Teams, where the seller works. The seller decides and updates CRM.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7f"/>
+    </marker>
+    <style>
+      .frame { fill: #f3f7fc; stroke: #0f4c81; stroke-width: 2; stroke-dasharray: 10 6; }
+      .agent { fill: #0f4c81; }
+      .src { fill: #ffffff; stroke: #0f4c81; stroke-width: 2; }
+      .pub { fill: #fff7e8; stroke: #c98a1b; stroke-width: 2; }
+      .surface { fill: #ffffff; stroke: #c8d1dc; stroke-width: 2; }
+      .primary { fill: #eef4fb; stroke: #0f4c81; stroke-width: 3; }
+      .human { fill: #14532d; }
+      .line { stroke: #5b6b7f; stroke-width: 2.5; fill: none; }
+      .h { font-size: 26px; font-weight: 600; fill: #12263a; }
+      .hw { font-size: 26px; font-weight: 600; fill: #ffffff; }
+      .s { font-size: 18px; fill: #4a5b6e; }
+      .sw { font-size: 18px; fill: #d8e6f5; }
+      .k { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; fill: #0f4c81; }
+      .title { font-size: 34px; font-weight: 700; fill: #12263a; }
+      .foot { font-size: 17px; fill: #5b6b7f; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="960" fill="#ffffff"/>
+  <text x="80" y="72" class="title">Contoso Sales Assistant</text>
+  <text x="80" y="108" class="s">Build once in Microsoft Foundry. Publish into the seller's workflow.</text>
+
+  <!-- Foundry frame -->
+  <rect x="80" y="140" width="1440" height="440" rx="18" class="frame"/>
+  <text x="110" y="176" class="k">BUILD, GROUND, VERSION, EVALUATE, PUBLISH · MICROSOFT FOUNDRY</text>
+
+  <!-- Agent -->
+  <rect x="560" y="200" width="480" height="120" rx="14" class="agent"/>
+  <text x="800" y="248" text-anchor="middle" class="hw">Contoso Sales Assistant</text>
+  <text x="800" y="282" text-anchor="middle" class="sw">Prompt agent v3 · reasoning and prioritization</text>
+
+  <!-- Sources -->
+  <rect x="150" y="400" width="560" height="140" rx="14" class="src"/>
+  <text x="180" y="438" class="k">KNOWLEDGE</text>
+  <text x="180" y="474" class="h">Seller guidance · File Search</text>
+  <text x="180" y="506" class="s">Reusable Contoso sales playbooks (one store)</text>
+
+  <rect x="890" y="400" width="560" height="140" rx="14" class="src"/>
+  <text x="920" y="438" class="k">TOOLS · READ-ONLY</text>
+  <text x="920" y="474" class="h">Sales Operations API</text>
+  <text x="920" y="506" class="s">CRM facts + get_opportunity_evidence(opportunityId)</text>
+
+  <path d="M680,320 L460,398" class="line" marker-end="url(#arrow)"/>
+  <path d="M920,320 L1140,398" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Publish -->
+  <rect x="600" y="620" width="400" height="80" rx="14" class="pub"/>
+  <text x="800" y="668" text-anchor="middle" class="h">Publish once</text>
+  <path d="M800,320 L800,618" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Surfaces -->
+  <rect x="300" y="760" width="440" height="110" rx="14" class="primary"/>
+  <text x="520" y="806" text-anchor="middle" class="h">Microsoft Copilot</text>
+  <text x="520" y="840" text-anchor="middle" class="s">Primary seller experience</text>
+
+  <rect x="860" y="760" width="440" height="110" rx="14" class="surface"/>
+  <text x="1080" y="806" text-anchor="middle" class="h">Microsoft Teams</text>
+  <text x="1080" y="840" text-anchor="middle" class="s">Same agent, same version</text>
+
+  <path d="M740,700 L560,758" class="line" marker-end="url(#arrow)"/>
+  <path d="M860,700 L1040,758" class="line" marker-end="url(#arrow)"/>
+
+  <text x="800" y="920" text-anchor="middle" class="foot">The agent recommends. The seller decides and updates CRM. All customer and sales data is synthetic.</text>
+</svg>
