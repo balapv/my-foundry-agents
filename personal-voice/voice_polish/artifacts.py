@@ -51,6 +51,22 @@ def voice_fingerprint(config: VoiceConfig) -> dict[str, str]:
     }
 
 
+def speaker_profile_digest(profile_id: str) -> str:
+    """Non-reversible identifier for a speaker profile, safe to write to shareable reports."""
+    return hashlib.sha256(profile_id.strip().lower().encode("utf-8")).hexdigest()
+
+
+def report_voice_matches_profile(reported_voice: dict, profile_id: str) -> bool:
+    """Whether a synthesis report's voice section was produced with ``profile_id``.
+
+    Current reports carry only ``speaker_profile_sha256``; older reports carry the raw ID.
+    """
+    digest = reported_voice.get("speaker_profile_sha256")
+    if digest:
+        return digest == speaker_profile_digest(profile_id)
+    return str(reported_voice.get("speaker_profile_id", "")).lower() == profile_id.strip().lower()
+
+
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with open(path, "rb") as handle:
@@ -201,9 +217,8 @@ def adopt_from_report(out_dir: Path, voice: dict, report_name: str) -> ArtifactI
     except (OSError, ValueError):
         return None
     reported_voice = report.get("voice") or {}
-    if (
-        reported_voice.get("base_model") != voice["base_model"]
-        or str(reported_voice.get("speaker_profile_id", "")).lower() != voice["speaker_profile_id"]
+    if reported_voice.get("base_model") != voice["base_model"] or not report_voice_matches_profile(
+        reported_voice, voice["speaker_profile_id"]
     ):
         return None
 

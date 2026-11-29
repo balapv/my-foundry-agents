@@ -11,7 +11,13 @@ import pytest
 
 from test_voice_polish import CONFIG, VALID_ENV, make_wav
 from voice_polish import cli
-from voice_polish.artifacts import ARTIFACT_INDEX, ArtifactIndex, adopt_from_report, voice_fingerprint
+from voice_polish.artifacts import (
+    ARTIFACT_INDEX,
+    ArtifactIndex,
+    adopt_from_report,
+    speaker_profile_digest,
+    voice_fingerprint,
+)
 from voice_polish.batch import (
     OverallStatus,
     SegmentStatus,
@@ -402,7 +408,8 @@ def test_json_report_contents(tmp_path):
     json_path, _ = write_reports(result, CONFIG)
     report = json.loads(json_path.read_text(encoding="utf-8"))
     assert report["overall_status"] == "REWRITE_REQUIRED"
-    assert report["voice"]["speaker_profile_id"] == CONFIG.speaker_profile_id
+    assert report["voice"]["speaker_profile"] == "configured"
+    assert report["voice"]["speaker_profile_sha256"] == speaker_profile_digest(CONFIG.speaker_profile_id)
     assert report["summary"] == {
         "narration_segments": 3,
         "accepted": 2,
@@ -756,6 +763,34 @@ def test_cli_batch_adopts_accepted_audio_from_an_earlier_report(cli_env, monkeyp
     path = write_manifest(tmp_path, manifest_data(narration("A", "00:00:00", 4, FIT)))
     assert cli.main(["batch", str(path), "--out-dir", str(out)]) == cli.EXIT_OK
     assert fake.calls == [] and "adopted 1 accepted WAV(s)" in capsys.readouterr().out
+
+
+def test_speaker_profile_id_is_kept_out_of_reports_and_console(cli_env, monkeypatch, tmp_path, capsys):
+    path = write_manifest(tmp_path, manifest_data(narration("A", "00:00:00", 4, FIT)))
+    out = tmp_path / "out"
+    monkeypatch.setattr(cli, "_make_synthesize", lambda config: FakeVoice({FIT: 3.5}))
+    assert cli.main(["batch", str(path), "--out-dir", str(out)]) == cli.EXIT_OK
+    console = capsys.readouterr().out
+    profile = CONFIG.speaker_profile_id.lower()
+    assert "Speaker profile: configured (from PERSONAL_VOICE_SPEAKER_PROFILE_ID)" in console
+    assert profile not in console.lower()
+    for name in (JSON_REPORT, "synthesis-report.md"):
+        assert profile not in (out / name).read_text(encoding="utf-8").lower()
+    # The artifact index keeps the raw ID: it is the reuse fingerprint.
+    assert ArtifactIndex.load(out)[0].records["A"].voice["speaker_profile_id"] == profile
+
+
+def test_legacy_report_with_raw_profile_id_is_still_adopted(tmp_path):
+    previous = run_batch(mixed_manifest(), FakeVoice({FIT: 3.5, SLIGHTLY_LONG: 10.6, TOO_LONG: 14.0}), tmp_path)
+    json_path, _ = write_reports(previous, CONFIG)
+    report = json.loads(json_path.read_text(encoding="utf-8"))
+    report["voice"] = {"type": "personal_voice", "base_model": CONFIG.base_model, "speaker_profile_id": CONFIG.speaker_profile_id}
+    json_path.write_text(json.dumps(report), encoding="utf-8")
+    assert sorted(adopt_from_report(tmp_path, VOICE, JSON_REPORT).records) == ["VO-01", "VO-02"]
+
+    (tmp_path / ARTIFACT_INDEX).unlink()
+    other = voice_fingerprint(dataclasses.replace(CONFIG, speaker_profile_id="11111111-2222-3333-4444-555555555555"))
+    assert adopt_from_report(tmp_path, other, JSON_REPORT) is None
 
 
 @pytest.mark.parametrize(

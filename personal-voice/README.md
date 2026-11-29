@@ -32,6 +32,9 @@ New narration uses **`MAI-Voice-2`** by default. It was preferred in a listening
 The base model is part of every accepted artifact's identity, so a WAV made with one model is never reused for a manifest that resolves to another. Changing the default doesn't regenerate anything by itself. `manifests/contoso-air.json` pins `DragonLatestNeural`, the model its accepted narration and final video were made with.
 
 `manifests/contoso-air-tight.json` pins `MAI-Voice-2`. It is the tighter Contoso Air edit, and its final video was approved; [`productions/contoso-air-tight.md`](productions/contoso-air-tight.md) is its production record with the artifact fingerprints.
+
+`manifests/contoso-claims.json` pins `MAI-Voice-2.1` with neutral synthesis (no `mstts:express-as` or `styledegree`). Its final video was approved; [`productions/contoso-claims.md`](productions/contoso-claims.md) is its production record. Its accepted artifacts are in `output\contoso-claims-mai21\`, so pass `--out-dir output\contoso-claims-mai21` to `batch` and `assemble` for this manifest. The default stays `MAI-Voice-2`. `MAI-Voice-2.1` is the preferred choice only for this Personal Voice and this demo narration, based on the listening tests in [`experiments/README.md`](experiments/README.md).
+
 ### Speech duration vs. WAV duration
 
 Azure can pad short clips with silence. For example, "Let's see it in action." came back as a 1.820 s WAV with about 1.2–1.35 s of speech. So each WAV is analyzed locally, without speech-to-text:
@@ -324,6 +327,8 @@ Synthesis duration varies by about ±7% between identical calls. Re-synthesizing
 - its rate is still between 1.00× and `--max-rate`.
 
 Otherwise the segment is synthesized as usual and the log says why. If the new result isn't accepted, the earlier WAV and its record are kept. Reused segments are marked `ACCEPTED (reused)` in the reports, with 0 synthesis attempts for that run. If `accepted-artifacts.json` doesn't exist yet, accepted segments are adopted from the previous `synthesis-report.json`, provided the voice matches and each WAV still has the duration that report recorded. Pass `--regenerate` to re-synthesize everything.
+
+**Speaker profile privacy.** The console and the synthesis and assembly reports never show the speaker profile ID; they show `configured (from <env var>)`. `synthesis-report.json` records only `speaker_profile_sha256`, a SHA-256 of the lowercased ID, which adoption and assembly compare. Older reports that contain the raw ID are still accepted. Only the local, gitignored `accepted-artifacts.json` keeps the raw ID, because it is part of the reuse fingerprint.
 
 #### Rewrite diagnostics
 

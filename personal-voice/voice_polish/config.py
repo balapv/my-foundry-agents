@@ -92,7 +92,7 @@ def load_config(environ: Mapping[str, str] | None = None, *, base_model: str | N
 
     profile_id = get(ENV_SPEAKER_PROFILE_ID)
     if not _GUID.match(profile_id):
-        raise ConfigError(f"{ENV_SPEAKER_PROFILE_ID} must be a GUID, got {profile_id!r}.")
+        raise ConfigError(f"{ENV_SPEAKER_PROFILE_ID} must be a GUID (the value is not shown).")
 
     base_model, source = resolve_base_model(base_model, env)
     if not is_personal_voice_base_model(base_model):

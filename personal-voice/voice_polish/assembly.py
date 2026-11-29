@@ -29,7 +29,14 @@ from typing import Callable
 import numpy as np
 
 from .audio import AudioError, SpeechAnalysis, analyze_samples, analyze_speech
-from .artifacts import OUTPUT_FORMAT_NAME, SSML_LANG, ArtifactIndex, ArtifactRecord, sha256_file
+from .artifacts import (
+    OUTPUT_FORMAT_NAME,
+    SSML_LANG,
+    ArtifactIndex,
+    ArtifactRecord,
+    report_voice_matches_profile,
+    sha256_file,
+)
 from .ffmpeg import (
     SETUP_HELP,
     FFmpegBackend,
@@ -275,7 +282,6 @@ def _check_clips(
     overrun = float(policy.get("allowed_overrun_seconds", 0.0))
     expected_voice = {
         "base_model": voice.get("base_model"),
-        "speaker_profile_id": str(voice.get("speaker_profile_id", "")).lower(),
         "lang": SSML_LANG,
         "output_format": OUTPUT_FORMAT_NAME,
     }
@@ -311,10 +317,15 @@ def _check_clips(
         if problem:
             changed.append(f"{seg.id}: {expected_file} {problem}")
             continue
-        if record.voice != expected_voice:
-            fingerprint.append(f"{seg.id}: voice fingerprint {record.voice} differs from the READY report")
+        record_settings = {k: v for k, v in record.voice.items() if k != "speaker_profile_id"}
+        record_profile = str(record.voice.get("speaker_profile_id", ""))
+        if record_settings != expected_voice:
+            fingerprint.append(f"{seg.id}: voice fingerprint {record_settings} differs from the READY report")
             continue
-        if expected_profile and record.voice.get("speaker_profile_id") != expected_profile.lower():
+        if not report_voice_matches_profile(voice, record_profile):
+            fingerprint.append(f"{seg.id}: speaker profile differs from the READY report")
+            continue
+        if expected_profile and record_profile.lower() != expected_profile.lower():
             fingerprint.append(f"{seg.id}: speaker profile differs from the configured Personal Voice")
             continue
         try:

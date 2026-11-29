@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 
+from .artifacts import speaker_profile_digest
 from .audio import SPEECH_FRAME_MS, SPEECH_THRESHOLD_DBFS
 from .batch import (
     BatchResult,
@@ -117,7 +118,9 @@ def build_report(result: BatchResult, config: VoiceConfig | None = None) -> dict
             {
                 "type": "personal_voice",
                 "base_model": config.base_model,
-                "speaker_profile_id": config.speaker_profile_id,
+                # The profile ID is never written to reports; accepted-artifacts.json keeps it for reuse.
+                "speaker_profile": "configured",
+                "speaker_profile_sha256": speaker_profile_digest(config.speaker_profile_id),
             }
             if config
             else None

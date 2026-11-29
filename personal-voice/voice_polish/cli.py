@@ -125,11 +125,16 @@ def _make_synthesize(config: VoiceConfig) -> SynthesizeFn:
     return synthesize
 
 
+def _profile_label(env_name: str | None = None) -> str:
+    """Console label for the speaker profile; the ID itself is never printed."""
+    return f"configured (from {env_name or ENV_SPEAKER_PROFILE_ID})"
+
+
 def _print_config(config: VoiceConfig, text: str) -> None:
     print(f"  Endpoint:        {config.endpoint}")
     print(f"  Region:          {config.region}")
     print(f"  Base model:      {config.base_model}")
-    print(f"  Speaker profile: {config.speaker_profile_id}")
+    print(f"  Speaker profile: {_profile_label()}")
     print(f"  Text:            {text}")
 
 
@@ -300,7 +305,7 @@ def _run_batch_command(argv: list[str]) -> int:
     print(f"Personal Voice batch synthesis: {manifest.project}")
     print(f"  Manifest:        {args.manifest}")
     print(f"  Base model:      {config.base_model} ({_model_source_label(model_source)})")
-    print(f"  Speaker profile: {config.speaker_profile_id}")
+    print(f"  Speaker profile: {_profile_label(manifest.speaker_profile_id_env)}")
     print(
         f"  Segments:        {len(manifest.narration)} narration, {len(manifest.preserve)} preserve-original"
     )

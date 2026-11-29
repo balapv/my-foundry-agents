@@ -20,7 +20,7 @@ import pytest
 from test_batch import manifest_data, narration, preserve
 from test_voice_polish import CONFIG
 from voice_polish import cli
-from voice_polish.artifacts import ARTIFACT_INDEX, ArtifactIndex, voice_fingerprint
+from voice_polish.artifacts import ARTIFACT_INDEX, ArtifactIndex, speaker_profile_digest, voice_fingerprint
 from voice_polish.assembly import (
     ASSEMBLY_JSON,
     ASSEMBLY_MD,
@@ -546,6 +546,28 @@ def test_accepted_wav_for_another_speaker_profile_is_rejected(project, tools):
     _, _, out = project
     result = do_assemble(project, tools, expected_speaker_profile="11111111-2222-3333-4444-555555555555")
     assert_failed_before_assembly(result, out, "Accepted WAVs use the READY Personal Voice configuration")
+
+
+def _set_report_voice(out: Path, voice: dict) -> None:
+    path = out / JSON_REPORT
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["voice"] = {"type": "personal_voice", "base_model": CONFIG.base_model, **voice}
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def test_legacy_report_with_raw_profile_id_is_accepted(project, tools):
+    _, _, out = project
+    _set_report_voice(out, {"speaker_profile_id": CONFIG.speaker_profile_id})
+    result = do_assemble(project, tools, expected_speaker_profile=CONFIG.speaker_profile_id)
+    assert result.status == READY, [c.detail for c in result.checks if not c.passed]
+
+
+def test_report_for_another_speaker_profile_is_rejected(project, tools):
+    _, _, out = project
+    _set_report_voice(out, {"speaker_profile_sha256": speaker_profile_digest("11111111-2222-3333-4444-555555555555")})
+    result = do_assemble(project, tools)
+    assert_failed_before_assembly(result, out, "Accepted WAVs use the READY Personal Voice configuration")
+    assert CONFIG.speaker_profile_id not in json.dumps(result.report)
 
 
 def test_missing_ffmpeg_fails_with_setup_instructions(project, tmp_path):

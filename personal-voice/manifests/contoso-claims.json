@@ -1,0 +1,343 @@
+{
+  "project": "contoso-claims",
+  "output_video": "ContosoClaimsAgent_PersonalVoice_MAI21_v3.mp4",
+  "notes": "Contoso Claims Agent demo. Source video: Clipchamp\\Contoso Claims Agent\\Exports\\Contoso Claims Agent.mp4 (269.633 s, h264 1920x1080 30 fps, AAC 48 kHz stereo). Timing source of truth: Contoso Claims Agent.srt.txt. The entire video is presenter narration: there are no PRESERVE segments, so all original audio is replaced and silence remains wherever there is no generated narration. Each narration start is its first SRT cue start (except CL-04B and CL-06D, which split a merged cue at the presenter's speech onset); each max_duration runs to the next narration start and the closing runs to the video end. Windows are maxima, not durations to fill. APPROVED (final): synthesized with MAI-Voice-2.1, neutral (no express-as or styledegree), into output\\contoso-claims-mai21 (pass --out-dir output\\contoso-claims-mai21 to batch and assemble). Production record: productions/contoso-claims.md.",
+  "voice": {
+    "speaker_profile_id_env": "PERSONAL_VOICE_SPEAKER_PROFILE_ID",
+    "base_model": "MAI-Voice-2.1"
+  },
+  "segments": [
+    {
+      "id": "CL-01A",
+      "start": "00:00:01.296",
+      "max_duration": 8.8,
+      "text": "A claims adjuster rarely has one source of truth. Evidence is scattered across claims records, reports, and photographs.",
+      "required_concepts": [
+        "no single source of truth",
+        "fragmented claims evidence"
+      ],
+      "notes": "SRT cues 1-2. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile). Editorial pass 2: conversational wording adopted from the expressiveness experiment. Editorial pass 3: tightened conversational wording to fit the window."
+    },
+    {
+      "id": "CL-01B",
+      "start": "00:00:10.096",
+      "max_duration": 4.88,
+      "text": "And before they can decide what really needs attention, they have to make sense of all of it.",
+      "required_concepts": [
+        "reconcile evidence before deciding"
+      ],
+      "notes": "SRT cue 3. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile). Editorial pass 2: conversational wording adopted from the expressiveness experiment."
+    },
+    {
+      "id": "CL-01C",
+      "start": "00:00:14.976",
+      "max_duration": 7.195,
+      "text": "So let's see a Foundry agent do the investigation, while the adjuster focuses on judgment.",
+      "required_concepts": [
+        "Foundry agent investigation",
+        "adjuster judgment"
+      ],
+      "notes": "SRT cue 4. Editorial pass 2: conversational wording adopted from the expressiveness experiment. Editorial pass 3: tightened conversational wording to fit the window."
+    },
+    {
+      "id": "CL-02A",
+      "start": "00:00:22.171",
+      "max_duration": 6.881,
+      "text": "This is a prompt agent in Microsoft Foundry. Foundry manages the runtime and orchestration.",
+      "required_concepts": [
+        "prompt agent",
+        "Microsoft Foundry",
+        "managed runtime and orchestration"
+      ],
+      "notes": "SRT cues 5-6. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile)."
+    },
+    {
+      "id": "CL-02B",
+      "start": "00:00:29.052",
+      "max_duration": 9.16,
+      "text": "I've assigned a model, provided instructions, and connected company knowledge and business tools. Foundry manages the agent.",
+      "required_concepts": [
+        "model and instructions",
+        "company knowledge",
+        "business tools",
+        "Foundry manages the agent"
+      ],
+      "notes": "SRT cues 7-8."
+    },
+    {
+      "id": "CL-02C",
+      "start": "00:00:38.212",
+      "max_duration": 12.08,
+      "text": "Reusable company policy comes through file search, while structured facts about the claim, policy, and customer come from the Claims Operations API.",
+      "required_concepts": [
+        "file search",
+        "company policy",
+        "Claims Operations API",
+        "structured claim facts",
+        "policy",
+        "customer"
+      ],
+      "notes": "SRT cues 9-10."
+    },
+    {
+      "id": "CL-02D",
+      "start": "00:00:50.292",
+      "max_duration": 8.181,
+      "text": "I can configure the agent visually in Foundry or define and manage it through code.",
+      "required_concepts": [
+        "configure visually in Foundry",
+        "define and manage through code"
+      ],
+      "notes": "SRT cue 11. Code view appears at 55.9 s."
+    },
+    {
+      "id": "CL-03A",
+      "start": "00:00:58.473",
+      "max_duration": 3.16,
+      "text": "This is the claims review application.",
+      "required_concepts": [
+        "claims review application"
+      ],
+      "notes": "SRT cue 12."
+    },
+    {
+      "id": "CL-03B",
+      "start": "00:01:01.633",
+      "max_duration": 18.031,
+      "text": "We're in the adjuster's workspace. Jordan Lee has submitted a claim for a 2024 Contoso Trail Star after a collision, with a repair estimate of $7,850.",
+      "required_concepts": [
+        "adjuster's workspace",
+        "Jordan Lee",
+        "2024 Contoso Trail Star",
+        "collision",
+        "$7,850 repair estimate"
+      ],
+      "notes": "SRT cues 13-14."
+    },
+    {
+      "id": "CL-03C",
+      "start": "00:01:19.664",
+      "max_duration": 8.16,
+      "text": "Let's start an investigation. We'll ask the agent to review the claim and recommend what the adjuster should do next.",
+      "required_concepts": [
+        "start an investigation",
+        "review the claim",
+        "recommend next step"
+      ],
+      "notes": "SRT cues 15-16."
+    },
+    {
+      "id": "CL-04A",
+      "start": "00:01:27.824",
+      "max_duration": 14.206,
+      "text": "What's important is that we're not stuffing everything into a single prompt. Structured claim facts come from business systems. Claims guidance comes through file search. Documents and photographs provide the case evidence.",
+      "required_concepts": [
+        "not a single prompt",
+        "business systems",
+        "file search",
+        "documents",
+        "photographs",
+        "case evidence"
+      ],
+      "notes": "SRT cues 17-18 and the start of cue 19 ('case evidence')."
+    },
+    {
+      "id": "CL-04B",
+      "start": "00:01:42.030",
+      "max_duration": 7.581,
+      "text": "The agent brings these sources together as part of one investigation.",
+      "required_concepts": [
+        "sources brought together",
+        "one investigation"
+      ],
+      "notes": "Remainder of SRT cue 19; start is the presenter's speech onset after 'case evidence' (source pause 101.70-102.03 s). The 3.4 s agent-working pause before CL-05A is preserved."
+    },
+    {
+      "id": "CL-05A",
+      "start": "00:01:49.611",
+      "max_duration": 12.241,
+      "text": "The agent confirms that collision coverage is active with a $1,000 deductible. It also verifies that the claim record, claim form, and police report are consistent.",
+      "required_concepts": [
+        "active collision coverage",
+        "$1,000 deductible",
+        "consistent claim records"
+      ],
+      "notes": "SRT cues 20-21."
+    },
+    {
+      "id": "CL-05B",
+      "start": "00:02:01.852",
+      "max_duration": 7.82,
+      "text": "But it flags one item for review: the replacement LED headlamp assembly.",
+      "required_concepts": [
+        "replacement LED headlamp assembly",
+        "item requires review"
+      ],
+      "notes": "SRT cue 22."
+    },
+    {
+      "id": "CL-05C",
+      "start": "00:02:09.672",
+      "max_duration": 11.458,
+      "text": "Let's ask why.",
+      "required_concepts": [
+        "ask the agent why"
+      ],
+      "notes": "SRT cue 23. Cue 24 ('Okay.') is filler and is dropped; the window keeps the agent-working pause."
+    },
+    {
+      "id": "CL-06A",
+      "start": "00:02:21.130",
+      "max_duration": 9.321,
+      "text": "Let's start with the repair estimate. There's a line item for a headlamp assembly costing $1,240.",
+      "required_concepts": [
+        "repair estimate",
+        "$1,240 headlamp assembly"
+      ],
+      "notes": "SRT cues 25-26."
+    },
+    {
+      "id": "CL-06B",
+      "start": "00:02:30.451",
+      "max_duration": 13.68,
+      "text": "Now look at the claim form. It describes damage to the rear bumper, right rear quarter, and right tail lamp. There is no mention of damage to the front-left headlamp assembly.",
+      "required_concepts": [
+        "claim form",
+        "rear damage",
+        "no front-left headlamp damage reported"
+      ],
+      "notes": "SRT cues 27-29."
+    },
+    {
+      "id": "CL-06C",
+      "start": "00:02:44.131",
+      "max_duration": 15.429,
+      "text": "The police report also describes damage concentrated around the rear-right portion of the vehicle, with no mention of front-left damage.",
+      "required_concepts": [
+        "police report",
+        "rear-right damage",
+        "no front-left damage"
+      ],
+      "notes": "SRT cue 30 and the police-report half of cue 31."
+    },
+    {
+      "id": "CL-06D",
+      "start": "00:02:59.560",
+      "max_duration": 9.702,
+      "text": "And the photographs tell the same story. They clearly show rear damage, but don't establish damage to the front-left headlamp assembly.",
+      "required_concepts": [
+        "photographs",
+        "rear damage",
+        "no evidence establishing front-left headlamp damage"
+      ],
+      "notes": "Photographs half of SRT cue 31; start is the presenter's speech onset (source pause 176.54-179.56 s). The photograph viewer opens at 176.1 s."
+    },
+    {
+      "id": "CL-07A",
+      "start": "00:03:09.262",
+      "max_duration": 13.62,
+      "text": "Here's what's powerful. The agent isn't just retrieving information. It's actually reasoning across the claim data, the documents, and the images, all in the same investigation.",
+      "required_concepts": [
+        "reasoning, not retrieval",
+        "claim data",
+        "documents",
+        "images",
+        "same investigation"
+      ],
+      "notes": "SRT cues 32-34. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile). Editorial pass 2: conversational wording adopted from the expressiveness experiment."
+    },
+    {
+      "id": "CL-07B",
+      "start": "00:03:22.882",
+      "max_duration": 10.681,
+      "text": "And it's not claiming that the headlamp wasn't damaged. It's saying that the evidence currently available doesn't establish that this repair belongs to this particular collision.",
+      "required_concepts": [
+        "not claiming no damage",
+        "current evidence",
+        "repair not established as part of this collision"
+      ],
+      "notes": "SRT cues 35-36."
+    },
+    {
+      "id": "CL-08A",
+      "start": "00:03:33.563",
+      "max_duration": 4.48,
+      "text": "Because this is a Foundry-managed agent, the investigation is observable.",
+      "required_concepts": [
+        "Foundry-managed agent",
+        "observable investigation"
+      ],
+      "notes": "SRT cue 37."
+    },
+    {
+      "id": "CL-08B",
+      "start": "00:03:38.043",
+      "max_duration": 13.421,
+      "text": "For every investigation, we can inspect the calls the agent made, the systems it accessed, and the information exchanged at each step.",
+      "required_concepts": [
+        "calls made",
+        "systems accessed",
+        "information exchanged"
+      ],
+      "notes": "SRT cues 38-39."
+    },
+    {
+      "id": "CL-08C",
+      "start": "00:03:51.464",
+      "max_duration": 8.568,
+      "text": "That gives us a way to understand, evaluate, and improve the agent instead of treating it as a black box.",
+      "required_concepts": [
+        "understand",
+        "evaluate",
+        "improve",
+        "not a black box"
+      ],
+      "notes": "SRT cue 40."
+    },
+    {
+      "id": "CL-09A",
+      "start": "00:04:00.032",
+      "max_duration": 11.521,
+      "text": "We give the agent instructions, enterprise knowledge, business tools, and evidence. It brings those sources together and reasons over them.",
+      "required_concepts": [
+        "instructions",
+        "enterprise knowledge",
+        "business systems and tools",
+        "evidence",
+        "agent reasons over sources"
+      ],
+      "notes": "SRT cues 41-42. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile)."
+    },
+    {
+      "id": "CL-09B",
+      "start": "00:04:11.553",
+      "max_duration": 6.32,
+      "text": "And that's where Foundry comes in: managed agents, tools, knowledge grounding, and observability.",
+      "required_concepts": [
+        "managed agent",
+        "tools",
+        "knowledge grounding",
+        "observability"
+      ],
+      "notes": "SRT cue 43. Editorial pass 2: conversational wording adopted from the expressiveness experiment. Editorial pass 3: tightened conversational wording to fit the window."
+    },
+    {
+      "id": "CL-09C",
+      "start": "00:04:17.873",
+      "max_duration": 5.29,
+      "text": "And the claims application brings all of that directly into the adjuster's workflow.",
+      "required_concepts": [
+        "claims application",
+        "adjuster workflow"
+      ],
+      "notes": "SRT cue 44. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile). Editorial pass 2: conversational wording adopted from the expressiveness experiment."
+    },
+    {
+      "id": "CL-09D",
+      "start": "00:04:23.163",
+      "max_duration": 6.47,
+      "text": "Thanks for watching.",
+      "notes": "SRT cues 45-46; window runs to the video end."
+    }
+  ]
+}
