@@ -1,0 +1,149 @@
+{
+  "project": "contoso-air",
+  "output_video": "ContosoAirDemo_PersonalVoice.mp4",
+  "voice": {
+    "speaker_profile_id_env": "PERSONAL_VOICE_SPEAKER_PROFILE_ID",
+    "base_model": "DragonLatestNeural"
+  },
+  "segments": [
+    {
+      "id": "VO-01",
+      "start": "00:00:00.000",
+      "max_duration": 18.0,
+      "text": "A customer doesn't care how many systems an airline runs. Their flight tomorrow is canceled, they're traveling with family, and they simply want help. Instead of navigating airline systems, policies, and replacement flights, let's see what happens when they simply talk to an agent.",
+      "required_concepts": ["customer problem", "canceled flight", "family", "airline systems and policies", "replacement flights", "talk to an agent"]
+    },
+    {
+      "id": "VO-02A",
+      "start": "00:00:20.000",
+      "max_duration": 4.0,
+      "text": "This is a native voice agent in Microsoft Foundry."
+    },
+    {
+      "id": "VO-02B",
+      "start": "00:00:25.000",
+      "max_duration": 10.0,
+      "text": "I've grounded it in Contoso Air policies with file search, and connected APIs for reservations, flight status, and seat availability.",
+      "required_concepts": ["Contoso Air policies", "file search", "APIs", "reservations", "flight status", "seat availability"]
+    },
+    {
+      "id": "VO-03",
+      "start": "00:00:35.000",
+      "max_duration": 12.0,
+      "text": "Those systems provide the facts. The agent combines them with company policy and the customer's situation to evaluate the options and determine what to recommend. Let's see it in action.",
+      "required_concepts": ["business systems provide facts", "company policy", "customer situation", "evaluate options", "recommendation"]
+    },
+    {
+      "id": "PRESERVE-01",
+      "start": "00:00:47.000",
+      "end": "00:02:16.000",
+      "preserve_original_audio": true,
+      "notes": "Live conversation with the agent; keep the original audio."
+    },
+    {
+      "id": "VO-04A",
+      "start": "00:02:18.000",
+      "max_duration": 8.0,
+      "text": "Notice what just happened. I interrupted the agent, and it immediately stopped speaking, listened, and responded to my new question."
+    },
+    {
+      "id": "VO-04B",
+      "start": "00:02:26.000",
+      "max_duration": 9.0,
+      "text": "This isn't a recording or a written response being read aloud. The agent is maintaining context throughout a natural, real-time conversation."
+    },
+    {
+      "id": "VO-05A",
+      "start": "00:02:37.000",
+      "max_duration": 8.0,
+      "text": "Notice what I didn't provide: a customer ID, confirmation number, flight number, or any other identifier.",
+      "required_concepts": ["customer did not provide identifiers", "customer ID", "confirmation number", "flight number"]
+    },
+    {
+      "id": "VO-05B",
+      "start": "00:02:45.000",
+      "max_duration": 9.0,
+      "text": "The agent identified the customer, retrieved the reservation, confirmed the cancellation, consulted policy, and evaluated the available flights.",
+      "required_concepts": ["identified customer", "retrieved reservation", "confirmed cancellation", "consulted policy", "evaluated available flights"]
+    },
+    {
+      "id": "VO-06A",
+      "start": "00:02:56.000",
+      "max_duration": 8.0,
+      "text": "The agent recommended CT226. Importantly, it wasn't simply choosing the first search result.",
+      "required_concepts": ["CT226 recommendation", "not first-result selection"]
+    },
+    {
+      "id": "VO-06B",
+      "start": "00:03:04.000",
+      "max_duration": 5.0,
+      "text": "In fact, the connecting flight came back first, as you can see in the trace."
+    },
+    {
+      "id": "VO-06C",
+      "start": "00:03:09.000",
+      "max_duration": 8.0,
+      "text": "The agent selected CT226 because it keeps all four travelers together in Economy Plus and avoids a connection."
+    },
+    {
+      "id": "VO-07A",
+      "start": "00:03:26.000",
+      "max_duration": 7.0,
+      "text": "And this isn't a black box. In Foundry, I can inspect the trace for every agent interaction.",
+      "required_concepts": ["not a black box", "Foundry", "traces", "agent interactions"]
+    },
+    {
+      "id": "VO-07B",
+      "start": "00:03:33.000",
+      "max_duration": 8.0,
+      "text": "For each interaction, I can see the tool calls, knowledge used, and information the agent received to produce its response.",
+      "required_concepts": ["tool calls", "knowledge used", "information received", "response"]
+    },
+    {
+      "id": "VO-08A",
+      "start": "00:03:52.000",
+      "max_duration": 7.0,
+      "text": "For this demo, I configured the agent visually in Foundry, including its instructions, knowledge, and tools."
+    },
+    {
+      "id": "VO-08B",
+      "start": "00:03:59.000",
+      "max_duration": 5.0,
+      "text": "I can also define and manage the same agent through the SDK.",
+      "required_concepts": ["same agent", "define and manage", "SDK"]
+    },
+    {
+      "id": "VO-09",
+      "start": "00:04:12.000",
+      "max_duration": 12.0,
+      "text": "Whether I build through the Foundry UI or code, the result is the same: an agent grounded in policy, connected to business systems, and delivering a natural, real-time conversation.",
+      "required_concepts": ["Foundry UI", "code", "grounded in policy", "connected to business systems", "natural real-time conversation"]
+    },
+    {
+      "id": "VO-10",
+      "start": "00:04:24.000",
+      "max_duration": 12.0,
+      "text": "What's interesting isn't that AI can speak. It's that the agent brings together customer context, company policy, and live business systems in a natural, real-time conversation."
+    },
+    {
+      "id": "VO-11",
+      "start": "00:04:38.000",
+      "max_duration": 10.0,
+      "text": "And because this is a Foundry voice agent, I didn't have to build a separate speech pipeline. Real-time voice is built into the agent experience.",
+      "required_concepts": ["Foundry voice agent", "no separate speech pipeline", "real-time voice built into agent experience"]
+    },
+    {
+      "id": "VO-12",
+      "start": "00:04:50.000",
+      "max_duration": 12.0,
+      "text": "With Foundry, you can build the agent, connect knowledge and business systems, evaluate and observe it, and bring that capability into the experiences where users already work.",
+      "required_concepts": ["Foundry", "build agent", "knowledge systems", "business systems", "evaluate", "observe", "bring capability to user experiences"]
+    },
+    {
+      "id": "VO-13",
+      "start": "00:05:07.000",
+      "max_duration": 2.5,
+      "text": "Thanks for watching."
+    }
+  ]
+}

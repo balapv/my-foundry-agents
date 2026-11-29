@@ -6,9 +6,9 @@ The goal of Phase 1 is intentionally narrow: prove that we can synthesize speech
 
 Use this configuration:
 
-- Azure Speech region: `swedencentral`
-- Azure Speech endpoint: `https://balapv-sweden-central-resource.cognitiveservices.azure.com/`
-- Personal Voice speaker profile ID: `47a5ed79-98bb-44a9-86e7-e22e957f2bf3`
+- Azure Speech region: `<your-region>`
+- Azure Speech endpoint: `https://<your-speech-resource>.cognitiveservices.azure.com/`
+- Personal Voice speaker profile ID: `<your-speaker-profile-id>`, provided through `PERSONAL_VOICE_SPEAKER_PROFILE_ID` in the local `.env`, never in source control
 
 Do not put credentials or secrets in source control.
 

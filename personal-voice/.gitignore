@@ -1,0 +1,13 @@
+# Local configuration — never commit
+.env
+.env.*
+!.env.example
+
+# Generated audio
+output/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
