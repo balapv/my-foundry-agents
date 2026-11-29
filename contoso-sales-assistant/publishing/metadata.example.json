@@ -1,0 +1,17 @@
+{
+  "_comment": "Phase 1 spike metadata for the TEMPORARY publishing-test agent. Never put secrets, endpoints or resource IDs in these fields: Microsoft 365 shows them to users.",
+  "publishTest": {
+    "agentDisplayName": "Contoso Sales Publish Test",
+    "performBotRegistration": true,
+    "publishScope": "Shared",
+    "publishAsAutopilot": false,
+    "appVersion": "1.0.0",
+    "shortDescription": "Temporary publishing test (synthetic data).",
+    "fullDescription": "Temporary agent used only to verify that a Microsoft Foundry prompt agent can be published to Microsoft Copilot and Teams. All companies and records are synthetic. It will be removed after testing.",
+    "developerName": "Contoso Demo",
+    "developerWebsiteUrl": "https://www.example.com",
+    "privacyUrl": "https://www.example.com/privacy",
+    "termsOfUseUrl": "https://www.example.com/terms"
+  },
+  "_finalReference": "Phase 2 reference only (spec section 26): display name 'Contoso Sales Assistant', Shared scope first. Not used in Phase 1."
+}

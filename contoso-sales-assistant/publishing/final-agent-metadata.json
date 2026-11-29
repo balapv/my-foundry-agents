@@ -1,0 +1,16 @@
+{
+  "_comment": "Phase 3 publishing metadata for the FINAL Contoso Sales Assistant, used by publishing/publish_final_agent.py. Microsoft 365 shows these fields to users: never add endpoints, resource or subscription IDs, secrets, or opportunity-specific content. Field names match the Foundry microsoft365 publish body proven in the Phase 1 spike. appVersion is the Microsoft 365 package version (not the agent version) and cannot be reused.",
+  "finalAgent": {
+    "agentDisplayName": "Contoso Sales Assistant",
+    "performBotRegistration": true,
+    "publishScope": "Shared",
+    "publishAsAutopilot": false,
+    "appVersion": "1.0.0",
+    "shortDescription": "Prioritize deal risks and prepare seller actions from grounded sales evidence.",
+    "fullDescription": "Contoso Sales Assistant helps Contoso Cloud Solutions sellers prepare for customer engagements. For the opportunity you name, it reviews the opportunity context in the Contoso Sales Operations system (account, stage, stakeholders and sales activity), reads the meeting notes, customer requirements and proposal documents filed for that opportunity, and applies Contoso seller guidance. It identifies the most important issue to address now and the stakeholder who matters most, recommends seller actions, and helps you prepare for the next customer meeting with focused questions and a concrete meeting outcome. It is read-only: it does not change CRM records, but it can draft proposed update text for you to review and enter yourself. All companies, people and records are synthetic.",
+    "developerName": "Contoso Cloud Solutions",
+    "developerWebsiteUrl": "https://www.example.com",
+    "privacyUrl": "https://www.example.com/privacy",
+    "termsOfUseUrl": "https://www.example.com/terms"
+  }
+}

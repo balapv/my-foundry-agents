@@ -1,0 +1,14 @@
+# Development, data/evidence generation and test dependencies (Phase 1).
+# reportlab and Pillow are pinned exactly: generated PDFs are verified byte-for-byte.
+-r tools/requirements.txt
+# FastAPI TestClient transport.
+httpx2==2.16.2
+pytest==9.2.0
+reportlab==5.1.0
+pypdf==7.1.1
+pillow==13.0.0
+# Foundry agent creation and the Phase 1 publishing feasibility spike.
+azure-ai-projects==2.11.0
+azure-identity==1.27.0
+openai==3.56.0
+python-dotenv==1.2.4

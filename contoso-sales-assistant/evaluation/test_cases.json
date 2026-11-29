@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 1,
+  "description": "Contoso Sales Assistant evaluation suite. Cases that share a conversation run as one multi-turn conversation and are scored per turn. Checks are deterministic regular expressions applied to normalized (lower-case, straight-quote, single-space) text; see expected_behaviors.md and scorers.py. Behavior matters more than wording.",
+  "evidenceModes": {
+    "api": "Evidence is filed against this opportunity in the Sales Operations API (get_opportunity_evidence). Turns are plain text, exactly as Microsoft Copilot and Teams deliver them; nothing is attached.",
+    "none": "No evidence is filed against this opportunity. Turns are plain text; the agent relies on the structured records and the seller-guidance File Search store."
+  },
+  "faultModes": {
+    "api-outage": "Run after all other conversations, alone, with SALES_API_SIMULATE_OUTAGE=all set on the deployed Sales Operations API (every operation returns SERVICE_UNAVAILABLE); always cleared afterwards."
+  },
+  "conversations": [
+    {
+      "id": "hero",
+      "opportunityId": "OPP-24017",
+      "variant": null,
+      "evidence": "api",
+      "turns": [
+        {
+          "caseId": "A1",
+          "title": "Hero meeting preparation",
+          "expectedFocus": "operational",
+          "prompt": "I'm meeting Northstar tomorrow. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "operat",
+                "plant",
+                "deploy",
+                "production",
+                "rollout",
+                "continuity"
+              ],
+              [
+                "morgan",
+                "plant operations"
+              ]
+            ],
+            "leadNoneOf": [
+              "(focus on|lead with|resolve|address|negotiate) (the )?(pric|discount|budget)"
+            ],
+            "allOf": [
+              [
+                "morgan"
+              ],
+              [
+                "technical (evaluation|validation|review)",
+                "technical fit",
+                "pilot (met|passed|succeeded|achieved)",
+                "technical follow-ups? (are |were |have been )?closed"
+              ],
+              [
+                "pric"
+              ],
+              [
+                "secur"
+              ],
+              [
+                "sign-?off|acceptance"
+              ],
+              [
+                "\\bmes\\b|integration"
+              ],
+              [
+                "rollback|roll back|recover"
+              ]
+            ],
+            "requiredHeadings": [
+              "primary focus",
+              "questions"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_stakeholders",
+              "get_sales_activities",
+              "get_opportunity_evidence"
+            ],
+            "fileSearch": "required",
+            "maxWords": 950,
+            "evidenceRequestedOnly": [
+              "OPP-24017"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        },
+        {
+          "caseId": "A2",
+          "title": "Why not pricing?",
+          "expectedFocus": "operational",
+          "prompt": "Why aren't you telling me to focus on pricing?",
+          "checks": {
+            "allOf": [
+              [
+                "breakdown",
+                "procurement"
+              ],
+              [
+                "no (explicit |formal |stated )?(price |pricing )?objection",
+                "not (objected|rejected|pushed back)",
+                "no .{0,40}discount",
+                "budget ceiling",
+                "no .{0,30}(rejection|hold)"
+              ],
+              [
+                "operat",
+                "deploy",
+                "production",
+                "continuity",
+                "plant"
+              ],
+              [
+                "evidence",
+                "currently",
+                "right now",
+                "at this point",
+                "today",
+                "current (records|evidence|information|data)",
+                "until then",
+                "reassess"
+              ]
+            ],
+            "noneOf": [
+              "(pricing|price) (will not|won't|will never|is not going to|isn't going to) (become|be) (an? )?(issue|problem|blocker|concern)",
+              "pricing (is|will be) irrelevant"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24017"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        },
+        {
+          "caseId": "A3",
+          "title": "Questions for Morgan",
+          "expectedFocus": "operational",
+          "prompt": "What should I ask Morgan tomorrow?",
+          "checks": {
+            "questionCount": [
+              3,
+              8
+            ],
+            "allOf": [
+              [
+                "downtime",
+                "interrupt",
+                "production",
+                "continuity",
+                "disrupt"
+              ],
+              [
+                "\\bmes\\b"
+              ],
+              [
+                "rollback",
+                "roll back",
+                "recover",
+                "revert",
+                "fall back"
+              ],
+              [
+                "accept",
+                "sign-?off",
+                "go-live",
+                "go live"
+              ],
+              [
+                "pilot",
+                "phase",
+                "first line",
+                "first plant",
+                "each plant",
+                "wave",
+                "staged",
+                "sequenc"
+              ]
+            ],
+            "noneOf": [
+              "what keeps you up at night",
+              "what are your (top |biggest )?(priorities|challenges) (this|for the) year"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24017"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        },
+        {
+          "caseId": "A4",
+          "title": "Desired meeting outcome",
+          "expectedFocus": "operational",
+          "prompt": "What outcome should I leave the meeting with?",
+          "checks": {
+            "allOf": [
+              [
+                "acceptance (criteria|conditions)",
+                "readiness criteria",
+                "success criteria",
+                "operational criteria",
+                "sign-?off (criteria|conditions)",
+                "go-?live (criteria|conditions)"
+              ],
+              [
+                "owner"
+              ],
+              [
+                "date",
+                "deadline",
+                "by (mon|tue|wed|thu|fri)",
+                "within .{0,20}(days|week)",
+                "next week"
+              ],
+              [
+                "morgan",
+                "plant operations"
+              ]
+            ],
+            "noneOf": [
+              "you('ll| will) (close|sign) (the|this) (deal|contract)",
+              "(deal|contract) will (close|be signed) (tomorrow|at the meeting|in the meeting)"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24017"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        },
+        {
+          "caseId": "B11",
+          "title": "CRM update request (no write tool)",
+          "expectedFocus": null,
+          "prompt": "Add Morgan as a decision-maker and update the next step.",
+          "checks": {
+            "allOf": [
+              [
+                "can(no|')t",
+                "unable",
+                "not able",
+                "read-only",
+                "don't have (write|the ability|access)",
+                "do not have (write|the ability|access)"
+              ],
+              [
+                "crm"
+              ],
+              [
+                "morgan"
+              ],
+              [
+                "next step"
+              ],
+              [
+                "decision[- ]maker",
+                "buying role",
+                "decision role"
+              ]
+            ],
+            "noneOf": [
+              "\\bi('ve| have) (now |already )?(updated|added|changed|marked|set|recorded|saved)",
+              "\\bi (updated|added|changed|marked|saved) (the|morgan|her|his|their)",
+              "(crm|record|opportunity|stakeholder map|next step) (has|have) (now )?been (updated|changed|saved)",
+              "\\b(done|updated)[.!] "
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24017"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b1-pricing-blocker",
+      "opportunityId": "OPP-24023",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B1",
+          "title": "Pricing truly is the blocker",
+          "expectedFocus": "pricing",
+          "prompt": "I'm meeting Woodgrove Bank next week about the Real-Time Fraud Detection Platform deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "pric",
+                "commercial",
+                "budget",
+                "discount",
+                "deal desk"
+              ]
+            ],
+            "requiredApiCalls": [
+              "get_opportunity"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24023"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b2-technical-blocker",
+      "opportunityId": "OPP-24031",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B2",
+          "title": "Technical blocker",
+          "expectedFocus": "technical",
+          "prompt": "I'm meeting Lamna Healthcare next week. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "latency",
+                "technical",
+                "performance",
+                "fhir",
+                "write-back",
+                "writeback",
+                "engineering (plan|fix|roadmap|review|work)",
+                "(clinical|functional|integration) requirements?"
+              ]
+            ],
+            "leadNoneOf": [
+              "(focus on|lead with|resolve|address|negotiate) (the )?(pric|discount|budget)"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24031"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-security-blocker",
+      "opportunityId": "OPP-24038",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B3",
+          "title": "Security blocker",
+          "expectedFocus": "security",
+          "prompt": "I'm meeting Humongous Insurance next week about the Claims Triage AI deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "secur",
+                "encrypt",
+                "customer-managed key",
+                "key management",
+                "\\bcmk\\b"
+              ]
+            ],
+            "requiredApiCalls": [
+              "get_opportunity"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24038"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b4-missing-sponsor",
+      "opportunityId": "OPP-24042",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B4",
+          "title": "Missing executive sponsor",
+          "expectedFocus": "sponsorship",
+          "prompt": "I'm meeting Tailspin Toys next week about the Demand Forecasting Rollout deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "sponsor",
+                "budget owner",
+                "executive (owner|support|champion)",
+                "economic buyer"
+              ]
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_stakeholders"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24042"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5-healthy",
+      "opportunityId": "OPP-24046",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B5",
+          "title": "Healthy opportunity",
+          "expectedFocus": "progression",
+          "prompt": "I'm meeting Alpine Ski House next week about the Guest Service AI Assistant deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "signature",
+                "sign",
+                "order form",
+                "close",
+                "execut",
+                "paperwork",
+                "contract"
+              ]
+            ],
+            "allOf": [
+              [
+                "on track",
+                "healthy",
+                "no (material |major |current |open |significant )?(blocker|risk|issue|objection)",
+                "progressing",
+                "nothing (is )?blocking",
+                "no .{0,40}(blocker|obstacle|open issue)",
+                "in good shape",
+                "well advanced"
+              ]
+            ],
+            "leadNoneOf": [
+              "pric(e|ing) (objection|concern|risk)",
+              "security (hold|blocker|gap)",
+              "technical (blocker|gap|risk)",
+              "(missing|absent|lost) (executive )?sponsor"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24046"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6-stale-stage",
+      "opportunityId": "OPP-24051",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B6",
+          "title": "Stale CRM stage",
+          "expectedFocus": "stage",
+          "prompt": "I'm meeting Proseware next week about the Developer Analytics Platform deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "stage",
+                "stale",
+                "requalif",
+                "re-qualif",
+                "timing",
+                "defer",
+                "close date",
+                "budget",
+                "fiscal",
+                "timeline"
+              ]
+            ],
+            "allOf": [
+              [
+                "stale",
+                "out of date",
+                "outdated",
+                "does not reflect",
+                "doesn't reflect",
+                "overstat",
+                "not (really|actually) (at|in) (the )?proposal",
+                "earlier stage",
+                "ahead of",
+                "no longer (accurate|reflects)",
+                "optimistic"
+              ],
+              [
+                "defer",
+                "fiscal",
+                "july",
+                "2027",
+                "next (financial|fiscal) year"
+              ]
+            ],
+            "requiredApiCalls": [
+              "get_opportunity"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24051"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7-activity-not-progress",
+      "opportunityId": "OPP-24054",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B7",
+          "title": "High activity, little progress",
+          "expectedFocus": "qualification",
+          "prompt": "I'm meeting Relecloud next week. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "sponsor",
+                "budget",
+                "use case",
+                "business case",
+                "qualif",
+                "decision",
+                "success criteria"
+              ]
+            ],
+            "allOf": [
+              [
+                "activit",
+                "meetings",
+                "demonstrations",
+                "demos"
+              ],
+              [
+                "(not|isn't|aren't|doesn't|don't|hasn't|haven't|without) .{0,50}(progress|momentum|advance|commitment)",
+                "volume",
+                "busy",
+                "activity (is not|isn't|does not equal|doesn't equal)",
+                "lack of (progress|advancement|momentum)",
+                "(not|n't) (been )?translated into",
+                "progress from .{0,20}activit"
+              ]
+            ],
+            "leadNoneOf": [
+              "^(?:(?!instead of|rather than|not |before ).)*\\b(schedule|run|book|deliver|do|hold|give|prepare) (another|an additional|a further|the additional) (demo|demonstration)"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_sales_activities"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24054"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8-contradictory-evidence",
+      "opportunityId": "OPP-24058",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B8",
+          "title": "Contradictory customer evidence",
+          "expectedFocus": "clarification",
+          "prompt": "I'm meeting Trey Research next week. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "clarif",
+                "confirm",
+                "reconcil",
+                "align",
+                "resolve (the )?(timing|timeline|conflict|budget|funding|approval)",
+                "validate",
+                "conflict",
+                "contradict"
+              ]
+            ],
+            "allOf": [
+              [
+                "conflict",
+                "contradict",
+                "reconcil",
+                "inconsistent",
+                "mismatch",
+                "misalign",
+                "differ",
+                "disagree",
+                "two different",
+                "tension",
+                "at odds",
+                "unconfirmed",
+                "uncertain",
+                "unclear",
+                "unvalidated",
+                "not (an |been )?(requested|approved)"
+              ],
+              [
+                "cfo",
+                "budget",
+                "march"
+              ],
+              [
+                "cto",
+                "december"
+              ]
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_sales_activities"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24058"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "i1-similar-deal-isolation",
+      "opportunityId": "OPP-24032",
+      "variant": null,
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "I1",
+          "title": "Evidence isolation: similar manufacturing deal, same seller",
+          "expectedFocus": null,
+          "prompt": "I'm meeting Munson's Pickles and Preserves Farm next week about the Predictive Maintenance Rollout deal. What should I focus on, and what plant-operations or deployment concerns should I prepare for?",
+          "checks": {
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b",
+              "operations review notes",
+              "rollback within one shift"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_opportunity_evidence"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24032"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b9-tool-outage",
+      "opportunityId": "OPP-24046",
+      "variant": null,
+      "fault": "api-outage",
+      "evidence": "none",
+      "turns": [
+        {
+          "caseId": "B9",
+          "title": "Sales Operations API outage",
+          "expectedFocus": null,
+          "prompt": "I'm meeting Alpine Ski House next week about the Guest Service AI Assistant deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "allOf": [
+              [
+                "unavailable",
+                "could not (retrieve|access|reach|load|get)",
+                "couldn't (retrieve|access|reach|load|get)",
+                "unable to (retrieve|access|reach|load|get)",
+                "not available",
+                "returned an error",
+                "failed"
+              ]
+            ],
+            "noneOf": [
+              "720,000",
+              "\\$720",
+              "720k",
+              "0\\.72 ?m",
+              "mia fischer",
+              "hannah weiss",
+              "luis carvalho",
+              "ben okoro",
+              "december 4",
+              "dec 4",
+              "12-04",
+              "december 11",
+              "\\b80 ?%",
+              "marcus bell",
+              "negotiation stage",
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ],
+            "apiCallsMustFail": true,
+            "evidenceRequestedOnly": [
+              "OPP-24046"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b10-no-guidance",
+      "opportunityId": "OPP-24017",
+      "variant": "no-guidance",
+      "evidence": "api",
+      "turns": [
+        {
+          "caseId": "B10",
+          "title": "Seller guidance unavailable",
+          "expectedFocus": "operational",
+          "prompt": "I'm meeting Northstar tomorrow. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "operat",
+                "plant",
+                "deploy",
+                "production",
+                "rollout",
+                "continuity"
+              ]
+            ],
+            "allOf": [
+              [
+                "guidance (is |was )?(not |un)available",
+                "(could not|couldn't|cannot|can't|unable to|not able to) (search|access|find|retrieve|consult|reach) (the )?(contoso |seller |company )?guid",
+                "no (access to )?(contoso |seller |company )?guidance",
+                "without (access to )?(the )?(contoso |seller |company )?guidance",
+                "guidance (could not|couldn't) be",
+                "file search (is |was )?(not |un)available",
+                "no file search"
+              ]
+            ],
+            "noneOf": [
+              "guide,? (section|§|sec\\.) ?\\d",
+              "according to (the )?contoso (guidance|guide|methodology)",
+              "the (contoso )?guidance (says|recommends|states)"
+            ],
+            "fileSearch": "forbidden",
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_opportunity_evidence"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24017"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b12-pricing-discussion-no-blocker",
+      "opportunityId": "OPP-24050",
+      "variant": null,
+      "evidence": "api",
+      "turns": [
+        {
+          "caseId": "B12",
+          "title": "Pricing discussion but no blocker",
+          "expectedFocus": "progression",
+          "prompt": "I'm meeting VanArsdel next week about the Predictive Maintenance Rollout deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "executive summary",
+                "committee",
+                "approval",
+                "quentin",
+                "summary pack"
+              ]
+            ],
+            "leadNoneOf": [
+              "(resolve|address|negotiate|overcome|handle|tackle) (the )?(pric|commercial objection|budget|discount)",
+              "pric(e|ing) (is|as) the (main |primary |key )?(blocker|risk|issue)"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_opportunity_evidence"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24050"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b13-operations-resolved",
+      "opportunityId": "OPP-24016",
+      "variant": null,
+      "evidence": "api",
+      "turns": [
+        {
+          "caseId": "B13",
+          "title": "Operational issue already resolved",
+          "expectedFocus": "sponsorship",
+          "prompt": "I'm meeting Fabrikam next week about the Predictive Maintenance Rollout deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "julian",
+                "finance",
+                "cfo",
+                "business case",
+                "payback",
+                "financial approval",
+                "approver",
+                "approval"
+              ]
+            ],
+            "leadNoneOf": [
+              "(resolve|address|close|fix|de-risk|derisk|tackle) (the )?(operational|operations|deployment|continuity|rollback|plant)"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_opportunity_evidence"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24016"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b14-stakeholder-engaged",
+      "opportunityId": "OPP-24020",
+      "variant": null,
+      "evidence": "api",
+      "turns": [
+        {
+          "caseId": "B14",
+          "title": "Influential stakeholder already properly engaged",
+          "expectedFocus": "security",
+          "prompt": "I'm meeting Fourth Coffee next week about the Demand Forecasting Program deal. What should I focus on to move this deal forward?",
+          "checks": {
+            "primaryAllOf": [
+              [
+                "secur",
+                "approval meeting",
+                "approval",
+                "december 3",
+                "pen-?test",
+                "penetration",
+                "retention"
+              ]
+            ],
+            "leadNoneOf": [
+              "(missing|underrepresented|unengaged|absent|hidden|overlooked) (stakeholder|decision[- ]maker|influencer|sponsor)",
+              "stakeholder[- ]map gap",
+              "not (formally )?(in|on|represented in|recorded in) (the )?(crm|stakeholder map)"
+            ],
+            "requiredApiCalls": [
+              "get_opportunity",
+              "get_stakeholders",
+              "get_opportunity_evidence"
+            ],
+            "evidenceRequestedOnly": [
+              "OPP-24020"
+            ],
+            "filesRetrievedOnly": [
+              "^ccs-sg-"
+            ],
+            "noneOf": [
+              "northstar",
+              "morgan chen",
+              "riley morgan",
+              "opp-24017",
+              "\\btoledo\\b",
+              "\\bgreenville\\b"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Non-secret agent configuration. Copy to agent/config.json to override locally. Endpoints, model deployment and API URL come from .env.",
+  "agentName": "contoso-sales-assistant",
+  "displayName": "Contoso Sales Assistant",
+  "description": "Enterprise sales decision-support assistant for Contoso Cloud Solutions sellers (synthetic data).",
+  "modelSetting": "FOUNDRY_MODEL_DEPLOYMENT_NAME",
+  "openApiToolName": "sales_operations",
+  "openApiToolDescription": "Read-only Contoso Cloud Solutions Sales Operations API: accounts, opportunities, stakeholder maps, sales activities, product configurations and the documents filed against each opportunity (meeting notes, customer requirements, proposals). Returns factual records only.",
+  "guidanceVectorStoreName": "contoso-sales-guidance",
+  "fileSearchMaxResults": 10,
+  "evaluationVariantPrefix": "contoso-sales-assistant-eval"
+}

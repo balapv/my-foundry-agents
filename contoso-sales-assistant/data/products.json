@@ -1,0 +1,155 @@
+{
+  "recordsAsOf": "2026-11-16T17:00:00Z",
+  "products": [
+    {
+      "productId": "PRD-1001",
+      "name": "AI Factory Platform",
+      "category": "Platform",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Enterprise",
+      "listPriceUsd": 380000,
+      "description": "Managed platform for building, deploying and operating AI models across cloud and edge.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1002",
+      "name": "Vision Quality Inspection",
+      "category": "Application",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Plant",
+      "listPriceUsd": 45000,
+      "description": "Computer-vision defect detection for production lines, deployed on edge inference nodes.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1003",
+      "name": "Predictive Maintenance",
+      "category": "Application",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Site",
+      "listPriceUsd": 40000,
+      "description": "Equipment failure prediction from sensor and historian data.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1004",
+      "name": "Industrial Data Connectors",
+      "category": "Integration",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Connector",
+      "listPriceUsd": 20000,
+      "description": "Prebuilt connectors for historians, manufacturing execution systems and ERP.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1005",
+      "name": "Edge Inference Node",
+      "category": "Hardware",
+      "pricingModel": "One-time",
+      "unitOfMeasure": "Node",
+      "listPriceUsd": 4000,
+      "description": "Ruggedized edge compute node for low-latency model inference.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1006",
+      "name": "Document Intelligence",
+      "category": "Application",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Region",
+      "listPriceUsd": 90000,
+      "description": "Extraction, classification and summarization for business documents.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1007",
+      "name": "Customer Service AI",
+      "category": "Application",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "100 agents",
+      "listPriceUsd": 60000,
+      "description": "AI assistance for customer service messaging, routing and agent support.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1008",
+      "name": "Demand Forecasting",
+      "category": "Application",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Business unit",
+      "listPriceUsd": 70000,
+      "description": "Machine-learning demand forecasts for planning and replenishment.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1009",
+      "name": "Analytics Lakehouse",
+      "category": "Data Platform",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Environment",
+      "listPriceUsd": 50000,
+      "description": "Governed lakehouse for analytics, reporting and model training data.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1010",
+      "name": "Secure AI Landing Zone",
+      "category": "Infrastructure",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Environment",
+      "listPriceUsd": 30000,
+      "description": "Preconfigured network, identity and policy foundation for AI workloads.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1011",
+      "name": "Advanced Security and Compliance Pack",
+      "category": "Security",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Enterprise",
+      "listPriceUsd": 25000,
+      "description": "Customer-managed keys, extended audit logging and compliance reporting.",
+      "status": "Active"
+    },
+    {
+      "productId": "PRD-1012",
+      "name": "Managed GPU Capacity",
+      "category": "Infrastructure",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "GPU node",
+      "listPriceUsd": 48000,
+      "description": "Reserved, managed GPU nodes for model training and inference.",
+      "status": "Active"
+    },
+    {
+      "productId": "SVC-2001",
+      "name": "Implementation Services",
+      "category": "Services",
+      "pricingModel": "Fixed fee",
+      "unitOfMeasure": "Engagement",
+      "listPriceUsd": null,
+      "description": "Scoped deployment, integration and go-live services. Fee set per statement of work.",
+      "status": "Active"
+    },
+    {
+      "productId": "SVC-2002",
+      "name": "Cloud Migration Services",
+      "category": "Services",
+      "pricingModel": "Fixed fee",
+      "unitOfMeasure": "Engagement",
+      "listPriceUsd": null,
+      "description": "Scoped data and workload migration services. Fee set per statement of work.",
+      "status": "Active"
+    },
+    {
+      "productId": "SVC-2003",
+      "name": "Premier Success Plan",
+      "category": "Support",
+      "pricingModel": "Annual subscription",
+      "unitOfMeasure": "Enterprise",
+      "listPriceUsd": 40000,
+      "description": "Designated customer success manager, priority support and quarterly business reviews.",
+      "status": "Active"
+    }
+  ]
+}

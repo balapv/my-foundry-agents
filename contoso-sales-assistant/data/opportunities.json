@@ -1,0 +1,3358 @@
+{
+  "recordsAsOf": "2026-11-16T17:00:00Z",
+  "opportunities": [
+    {
+      "opportunityId": "OPP-24001",
+      "accountId": "ACC-10001",
+      "name": "AI Platform Standardization",
+      "ownerSellerId": "SELLER-1008",
+      "type": "Expansion",
+      "stage": "Discovery",
+      "amount": 1300000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-07-28",
+      "closeDate": "2027-02-12",
+      "lastActivityDate": "2026-11-01",
+      "leadSource": "Marketing event",
+      "summary": "AI Platform Standardization: AI Factory Platform, Advanced Security and Compliance Pack, Implementation Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Tamsin Hartley.",
+      "nextStepDate": "2026-11-20",
+      "solutionAreas": [
+        "AI Platform",
+        "Security",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-07-28",
+          "exitedDate": "2026-08-18"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-18",
+          "exitedDate": "2026-10-12"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-10-12",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24002",
+      "accountId": "ACC-10001",
+      "name": "AI Model Training Capacity",
+      "ownerSellerId": "SELLER-1008",
+      "type": "Expansion",
+      "stage": "Closed Lost",
+      "amount": 1242000,
+      "currency": "USD",
+      "probability": 0,
+      "forecastCategory": "Omitted",
+      "createdDate": "2026-01-20",
+      "closeDate": "2026-05-27",
+      "lastActivityDate": "2026-05-27",
+      "leadSource": "Existing customer",
+      "summary": "AI Model Training Capacity: Managed GPU Capacity, Secure AI Landing Zone. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "AI Infrastructure",
+        "AI Platform"
+      ],
+      "configurationId": "CFG-24002",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-01-20",
+          "exitedDate": "2026-04-29"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-29",
+          "exitedDate": "2026-05-17"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-17",
+          "exitedDate": "2026-05-22"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-05-22",
+          "exitedDate": "2026-05-27"
+        },
+        {
+          "stage": "Closed Lost",
+          "enteredDate": "2026-05-27",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-05-27",
+      "closeReason": "Project cancelled"
+    },
+    {
+      "opportunityId": "OPP-24003",
+      "accountId": "ACC-10012",
+      "name": "Plant Analytics Starter",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Closed Won",
+      "amount": 185000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2023-11-02",
+      "closeDate": "2024-03-29",
+      "lastActivityDate": "2024-03-29",
+      "leadSource": "Partner referral",
+      "summary": "Analytics Lakehouse subscription for production reporting at the Grand Rapids plant, with a fixed-fee onboarding package.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24003",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2024-02-09",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Qualification",
+          "enteredDate": "2023-11-02",
+          "exitedDate": "2023-12-04"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2023-12-04",
+          "exitedDate": "2024-01-10"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2024-01-10",
+          "exitedDate": "2024-02-09"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2024-02-09",
+          "exitedDate": "2024-03-08"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2024-03-08",
+          "exitedDate": "2024-03-29"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2024-03-29",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2024-03-29",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24004",
+      "accountId": "ACC-10002",
+      "name": "Customer Messaging AI",
+      "ownerSellerId": "SELLER-1006",
+      "type": "New Business",
+      "stage": "Negotiation",
+      "amount": 505000,
+      "currency": "USD",
+      "probability": 80,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-05-03",
+      "closeDate": "2027-01-15",
+      "lastActivityDate": "2026-10-30",
+      "leadSource": "Partner referral",
+      "summary": "Customer Messaging AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Contract terms call with Quentin Barros.",
+      "nextStepDate": "2026-11-25",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24004",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-07-24",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-03",
+          "exitedDate": "2026-05-04"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-05-04",
+          "exitedDate": "2026-05-08"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-08",
+          "exitedDate": "2026-06-19"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-06-19",
+          "exitedDate": "2026-07-24"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-07-24",
+          "exitedDate": "2026-10-26"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-10-26",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24005",
+      "accountId": "ACC-10003",
+      "name": "Content Document Intelligence",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Qualification",
+      "amount": 600000,
+      "currency": "USD",
+      "probability": 20,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-18",
+      "closeDate": "2027-02-21",
+      "lastActivityDate": "2026-11-09",
+      "leadSource": "Marketing event",
+      "summary": "Content Document Intelligence: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": "Qualification call to confirm scope and timeline with Adrian Kaplan.",
+      "nextStepDate": "2026-11-28",
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-18",
+          "exitedDate": "2026-11-06"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-11-06",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24006",
+      "accountId": "ACC-10003",
+      "name": "Service Desk AI",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Negotiation",
+      "amount": 580000,
+      "currency": "USD",
+      "probability": 80,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-05-04",
+      "closeDate": "2026-12-30",
+      "lastActivityDate": "2026-10-20",
+      "leadSource": "Marketing event",
+      "summary": "Service Desk AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Contract terms call with Adrian Kaplan.",
+      "nextStepDate": "2026-11-28",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24006",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-09-18",
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-04",
+          "exitedDate": "2026-08-09"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-09",
+          "exitedDate": "2026-08-10"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-08-10",
+          "exitedDate": "2026-08-22"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-08-22",
+          "exitedDate": "2026-09-15"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-09-15",
+          "exitedDate": "2026-10-17"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-10-17",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24007",
+      "accountId": "ACC-10004",
+      "name": "Demand Forecasting Program",
+      "ownerSellerId": "SELLER-1003",
+      "type": "Expansion",
+      "stage": "Qualification",
+      "amount": 700000,
+      "currency": "USD",
+      "probability": 20,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-17",
+      "closeDate": "2027-05-05",
+      "lastActivityDate": "2026-10-18",
+      "leadSource": "Inbound",
+      "summary": "Demand Forecasting Program: Demand Forecasting, Analytics Lakehouse, Implementation Services. 3-year term.",
+      "nextStep": "Qualification call to confirm scope and timeline with Caleb Rasmussen.",
+      "nextStepDate": "2026-11-27",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-17",
+          "exitedDate": "2026-10-17"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-10-17",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24008",
+      "accountId": "ACC-10004",
+      "name": "Retail Analytics Modernization",
+      "ownerSellerId": "SELLER-1003",
+      "type": "Expansion",
+      "stage": "Solution Design",
+      "amount": 435000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-06-24",
+      "closeDate": "2027-03-31",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Partner referral",
+      "summary": "Retail Analytics Modernization: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Solution design review with Ines Yamada.",
+      "nextStepDate": "2026-12-05",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24008",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-24",
+          "exitedDate": "2026-06-25"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-25",
+          "exitedDate": "2026-09-19"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-19",
+          "exitedDate": "2026-10-23"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-23",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24009",
+      "accountId": "ACC-10005",
+      "name": "Network Analytics Platform",
+      "ownerSellerId": "SELLER-1005",
+      "type": "New Business",
+      "stage": "Discovery",
+      "amount": 420000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-08-07",
+      "closeDate": "2027-01-16",
+      "lastActivityDate": "2026-11-12",
+      "leadSource": "Existing customer",
+      "summary": "Network Analytics Platform: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Emeka Corrigan.",
+      "nextStepDate": "2026-12-07",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-07",
+          "exitedDate": "2026-11-04"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-11-04",
+          "exitedDate": "2026-11-11"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-11-11",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24010",
+      "accountId": "ACC-10005",
+      "name": "Customer Care AI",
+      "ownerSellerId": "SELLER-1005",
+      "type": "New Business",
+      "stage": "Negotiation",
+      "amount": 1180000,
+      "currency": "USD",
+      "probability": 80,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-06-16",
+      "closeDate": "2026-12-29",
+      "lastActivityDate": "2026-11-03",
+      "leadSource": "Existing customer",
+      "summary": "Customer Care AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Contract terms call with Elias Hartley.",
+      "nextStepDate": "2026-12-03",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24010",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-11-01",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-16",
+          "exitedDate": "2026-06-22"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-22",
+          "exitedDate": "2026-07-25"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-07-25",
+          "exitedDate": "2026-10-26"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-26",
+          "exitedDate": "2026-10-29"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-29",
+          "exitedDate": "2026-11-01"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-11-01",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24011",
+      "accountId": "ACC-10006",
+      "name": "Demand Forecasting Program",
+      "ownerSellerId": "SELLER-1003",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 535000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-06",
+      "closeDate": "2027-02-17",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Inbound",
+      "summary": "Demand Forecasting Program: Demand Forecasting, Analytics Lakehouse, Implementation Services. 3-year term.",
+      "nextStep": "Solution design review with Farah Yamada.",
+      "nextStepDate": "2026-11-21",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24011",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "In Preparation",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Status quo"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-06",
+          "exitedDate": "2026-10-30"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-10-30",
+          "exitedDate": "2026-11-05"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-11-05",
+          "exitedDate": "2026-11-09"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-11-09",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24012",
+      "accountId": "ACC-10006",
+      "name": "Retail Analytics Modernization",
+      "ownerSellerId": "SELLER-1003",
+      "type": "New Business",
+      "stage": "Discovery",
+      "amount": 360000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-08-11",
+      "closeDate": "2027-02-20",
+      "lastActivityDate": "2026-11-07",
+      "leadSource": "Outbound",
+      "summary": "Retail Analytics Modernization: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Farah Yamada.",
+      "nextStepDate": "2026-12-07",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-11",
+          "exitedDate": "2026-08-15"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-15",
+          "exitedDate": "2026-11-06"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-11-06",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24013",
+      "accountId": "ACC-10007",
+      "name": "Customer Messaging AI",
+      "ownerSellerId": "SELLER-1006",
+      "type": "Expansion",
+      "stage": "Closed Lost",
+      "amount": 285000,
+      "currency": "USD",
+      "probability": 0,
+      "forecastCategory": "Omitted",
+      "createdDate": "2026-05-07",
+      "closeDate": "2026-09-27",
+      "lastActivityDate": "2026-09-27",
+      "leadSource": "Inbound",
+      "summary": "Customer Messaging AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24013",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Declined",
+      "proposalDeliveredDate": "2026-09-11",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-07",
+          "exitedDate": "2026-05-20"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-05-20",
+          "exitedDate": "2026-05-21"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-21",
+          "exitedDate": "2026-08-24"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-08-24",
+          "exitedDate": "2026-09-10"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-09-10",
+          "exitedDate": "2026-09-27"
+        },
+        {
+          "stage": "Closed Lost",
+          "enteredDate": "2026-09-27",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-09-27",
+      "closeReason": "Selected another vendor"
+    },
+    {
+      "opportunityId": "OPP-24014",
+      "accountId": "ACC-10007",
+      "name": "Shipping Document Automation",
+      "ownerSellerId": "SELLER-1006",
+      "type": "Expansion",
+      "stage": "Discovery",
+      "amount": 460000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-07-19",
+      "closeDate": "2027-04-05",
+      "lastActivityDate": "2026-10-30",
+      "leadSource": "Marketing event",
+      "summary": "Shipping Document Automation: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Emeka Zielinski.",
+      "nextStepDate": "2026-12-05",
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Status quo"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-07-19",
+          "exitedDate": "2026-10-21"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-10-21",
+          "exitedDate": "2026-10-27"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-10-27",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24015",
+      "accountId": "ACC-10008",
+      "name": "Vision Inspection Expansion",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 233000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-06",
+      "closeDate": "2027-01-21",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Marketing event",
+      "summary": "Vision Inspection Expansion: Vision Quality Inspection, Edge Inference Node, Implementation Services. 3-year term.",
+      "nextStep": "Solution design review with Lucas Ferreira.",
+      "nextStepDate": "2026-12-05",
+      "solutionAreas": [
+        "Vision Quality Inspection",
+        "Edge Computing",
+        "Services"
+      ],
+      "configurationId": "CFG-24015",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-06",
+          "exitedDate": "2026-08-08"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-08",
+          "exitedDate": "2026-09-27"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-27",
+          "exitedDate": "2026-10-27"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-27",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24016",
+      "accountId": "ACC-10008",
+      "name": "Predictive Maintenance Rollout",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Proposal",
+      "amount": 685000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-06-20",
+      "closeDate": "2027-01-22",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Existing customer",
+      "summary": "Predictive Maintenance Rollout: Predictive Maintenance, Industrial Data Connectors, Implementation Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Bianca Zielinski.",
+      "nextStepDate": "2026-12-02",
+      "solutionAreas": [
+        "Predictive Maintenance",
+        "Industrial Data Integration",
+        "Services"
+      ],
+      "configurationId": "CFG-24016",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-11-02",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-20",
+          "exitedDate": "2026-08-01"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-01",
+          "exitedDate": "2026-10-10"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-10-10",
+          "exitedDate": "2026-10-18"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-18",
+          "exitedDate": "2026-11-01"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-11-01",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24017",
+      "accountId": "ACC-10012",
+      "name": "AI Factory Modernization",
+      "ownerSellerId": "SELLER-1007",
+      "type": "Expansion",
+      "stage": "Proposal",
+      "amount": 2400000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-06-15",
+      "closeDate": "2026-12-31",
+      "lastActivityDate": "2026-11-13",
+      "leadSource": "Existing customer",
+      "summary": "Smart Factory 2028 program: AI-assisted vision quality inspection on the Contoso AI Factory Platform across Northstar's four plants, with industrial data connectors (historian, MES and ERP), edge inference nodes, implementation services and a Premier Success Plan. Three-year term. Pilot on Grand Rapids Line 2 completed in September 2026.",
+      "nextStep": "Proposal follow-up meeting with Riley Morgan, Taylor Brooks and Jamie Alvarez: walk through the pricing breakdown and payment options and confirm the path to contract.",
+      "nextStepDate": "2026-11-17",
+      "solutionAreas": [
+        "AI Platform",
+        "Vision Quality Inspection",
+        "Industrial Data Integration",
+        "Edge Computing",
+        "Services"
+      ],
+      "configurationId": "CFG-24017",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-10-09",
+      "competitors": [
+        "Status quo: existing rules-based inspection systems"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-15",
+          "exitedDate": "2026-06-22"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-22",
+          "exitedDate": "2026-07-08"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-07-08",
+          "exitedDate": "2026-08-05"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-08-05",
+          "exitedDate": "2026-10-06"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-06",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24018",
+      "accountId": "ACC-10009",
+      "name": "Content Document Intelligence",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 760000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-07-12",
+      "closeDate": "2027-04-01",
+      "lastActivityDate": "2026-10-24",
+      "leadSource": "Partner referral",
+      "summary": "Content Document Intelligence: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": "Solution design review with Cyrus Pruitt.",
+      "nextStepDate": "2026-12-05",
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": "CFG-24018",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-07-12",
+          "exitedDate": "2026-09-01"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-09-01",
+          "exitedDate": "2026-09-15"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-15",
+          "exitedDate": "2026-10-18"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-18",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24019",
+      "accountId": "ACC-10009",
+      "name": "Engagement Analytics Platform",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Prospecting",
+      "amount": 390000,
+      "currency": "USD",
+      "probability": 10,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-17",
+      "closeDate": "2027-06-02",
+      "lastActivityDate": "2026-09-21",
+      "leadSource": "Partner referral",
+      "summary": "Engagement Analytics Platform: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Introductory meeting with Joanna Novak.",
+      "nextStepDate": "2026-11-26",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-17",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24020",
+      "accountId": "ACC-10010",
+      "name": "Demand Forecasting Program",
+      "ownerSellerId": "SELLER-1003",
+      "type": "Expansion",
+      "stage": "Proposal",
+      "amount": 630000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-08-09",
+      "closeDate": "2027-01-14",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Outbound",
+      "summary": "Demand Forecasting Program: Demand Forecasting, Analytics Lakehouse, Implementation Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Adrian Quigley.",
+      "nextStepDate": "2026-12-03",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24020",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-11-01",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-09",
+          "exitedDate": "2026-08-11"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-11",
+          "exitedDate": "2026-09-13"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-13",
+          "exitedDate": "2026-10-09"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-09",
+          "exitedDate": "2026-11-01"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-11-01",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24021",
+      "accountId": "ACC-10010",
+      "name": "Retail Analytics Modernization",
+      "ownerSellerId": "SELLER-1003",
+      "type": "Expansion",
+      "stage": "Proposal",
+      "amount": 365000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-05-07",
+      "closeDate": "2027-01-22",
+      "lastActivityDate": "2026-11-07",
+      "leadSource": "Existing customer",
+      "summary": "Retail Analytics Modernization: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Adrian Quigley.",
+      "nextStepDate": "2026-11-29",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24021",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-10-21",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-07",
+          "exitedDate": "2026-05-17"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-05-17",
+          "exitedDate": "2026-06-16"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-16",
+          "exitedDate": "2026-10-05"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-05",
+          "exitedDate": "2026-10-20"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-20",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24022",
+      "accountId": "ACC-10011",
+      "name": "Contact Center AI",
+      "ownerSellerId": "SELLER-1001",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 1600000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-17",
+      "closeDate": "2026-12-23",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Outbound",
+      "summary": "Contact Center AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Solution design review with Gideon Thorne.",
+      "nextStepDate": "2026-12-05",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24022",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "In Preparation",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-17",
+          "exitedDate": "2026-08-22"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-22",
+          "exitedDate": "2026-10-19"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-10-19",
+          "exitedDate": "2026-11-11"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-11-11",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24023",
+      "accountId": "ACC-10029",
+      "name": "Real-Time Fraud Detection Platform",
+      "ownerSellerId": "SELLER-1001",
+      "type": "New Business",
+      "stage": "Negotiation",
+      "amount": 1550000,
+      "currency": "USD",
+      "probability": 70,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-04-13",
+      "closeDate": "2026-12-15",
+      "lastActivityDate": "2026-11-10",
+      "leadSource": "Marketing event",
+      "summary": "AI Factory Platform for real-time card and payment fraud scoring with security pack, landing zone and implementation services. Three-year term.",
+      "nextStep": "Commercial call with Grace Thompson on revised pricing.",
+      "nextStepDate": "2026-11-19",
+      "solutionAreas": [
+        "AI Platform",
+        "Security",
+        "Services"
+      ],
+      "configurationId": "CFG-24023",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Revision Requested",
+      "proposalDeliveredDate": "2026-09-02",
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-04-13",
+          "exitedDate": "2026-04-27"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-27",
+          "exitedDate": "2026-05-18"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-18",
+          "exitedDate": "2026-06-22"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-06-22",
+          "exitedDate": "2026-09-02"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-09-02",
+          "exitedDate": "2026-10-08"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-10-08",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24024",
+      "accountId": "ACC-10013",
+      "name": "Patient Communications AI",
+      "ownerSellerId": "SELLER-1002",
+      "type": "Expansion",
+      "stage": "Closed Won",
+      "amount": 1095000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2025-09-22",
+      "closeDate": "2025-12-14",
+      "lastActivityDate": "2025-12-14",
+      "leadSource": "Inbound",
+      "summary": "Patient Communications AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24024",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2025-12-03",
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2025-09-22",
+          "exitedDate": "2025-10-02"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2025-10-02",
+          "exitedDate": "2025-11-10"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2025-11-10",
+          "exitedDate": "2025-11-13"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2025-11-13",
+          "exitedDate": "2025-12-02"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2025-12-02",
+          "exitedDate": "2025-12-09"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2025-12-09",
+          "exitedDate": "2025-12-14"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2025-12-14",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2025-12-14",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24025",
+      "accountId": "ACC-10014",
+      "name": "AI Model Training Capacity",
+      "ownerSellerId": "SELLER-1008",
+      "type": "New Business",
+      "stage": "Qualification",
+      "amount": 1530000,
+      "currency": "USD",
+      "probability": 20,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-10-02",
+      "closeDate": "2027-01-28",
+      "lastActivityDate": "2026-11-11",
+      "leadSource": "Existing customer",
+      "summary": "AI Model Training Capacity: Managed GPU Capacity, Secure AI Landing Zone. 3-year term.",
+      "nextStep": "Qualification call to confirm scope and timeline with Kofi Lindholm.",
+      "nextStepDate": "2026-11-24",
+      "solutionAreas": [
+        "AI Infrastructure",
+        "AI Platform"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-10-02",
+          "exitedDate": "2026-11-07"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-11-07",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24026",
+      "accountId": "ACC-10014",
+      "name": "AI Platform Standardization",
+      "ownerSellerId": "SELLER-1008",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 1270000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-06-28",
+      "closeDate": "2027-01-19",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Inbound",
+      "summary": "AI Platform Standardization: AI Factory Platform, Advanced Security and Compliance Pack, Implementation Services. 3-year term.",
+      "nextStep": "Solution design review with Quentin Whitford.",
+      "nextStepDate": "2026-11-21",
+      "solutionAreas": [
+        "AI Platform",
+        "Security",
+        "Services"
+      ],
+      "configurationId": "CFG-24026",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Status quo"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-28",
+          "exitedDate": "2026-07-17"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-17",
+          "exitedDate": "2026-09-17"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-17",
+          "exitedDate": "2026-10-12"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-12",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24027",
+      "accountId": "ACC-10015",
+      "name": "Engagement Analytics Platform",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 390000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-03",
+      "closeDate": "2026-12-27",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Marketing event",
+      "summary": "Engagement Analytics Platform: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Solution design review with Tamsin Mercer.",
+      "nextStepDate": "2026-11-23",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24027",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-03",
+          "exitedDate": "2026-08-05"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-05",
+          "exitedDate": "2026-09-27"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-27",
+          "exitedDate": "2026-11-11"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-11-11",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24028",
+      "accountId": "ACC-10015",
+      "name": "Service Desk AI",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Proposal",
+      "amount": 295000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-05-25",
+      "closeDate": "2026-12-06",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Existing customer",
+      "summary": "Service Desk AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Yusuf Hartley.",
+      "nextStepDate": "2026-11-17",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24028",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-11-02",
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-25",
+          "exitedDate": "2026-07-15"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-15",
+          "exitedDate": "2026-07-22"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-07-22",
+          "exitedDate": "2026-10-21"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-21",
+          "exitedDate": "2026-10-31"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-31",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24029",
+      "accountId": "ACC-10016",
+      "name": "Shipping Document Automation",
+      "ownerSellerId": "SELLER-1006",
+      "type": "Expansion",
+      "stage": "Closed Won",
+      "amount": 750000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2026-02-18",
+      "closeDate": "2026-05-16",
+      "lastActivityDate": "2026-05-16",
+      "leadSource": "Existing customer",
+      "summary": "Shipping Document Automation: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": "CFG-24029",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-04-17",
+      "competitors": [
+        "Status quo"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-02-18",
+          "exitedDate": "2026-02-28"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-02-28",
+          "exitedDate": "2026-03-25"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-03-25",
+          "exitedDate": "2026-03-31"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-03-31",
+          "exitedDate": "2026-04-14"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-04-14",
+          "exitedDate": "2026-05-15"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-05-15",
+          "exitedDate": "2026-05-16"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2026-05-16",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-05-16",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24030",
+      "accountId": "ACC-10016",
+      "name": "Customer Messaging AI",
+      "ownerSellerId": "SELLER-1006",
+      "type": "Expansion",
+      "stage": "Closed Won",
+      "amount": 785000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2026-03-13",
+      "closeDate": "2026-06-16",
+      "lastActivityDate": "2026-06-16",
+      "leadSource": "Existing customer",
+      "summary": "Customer Messaging AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24030",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-05-21",
+      "competitors": [
+        "Status quo"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-03-13",
+          "exitedDate": "2026-04-04"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-04",
+          "exitedDate": "2026-04-27"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-04-27",
+          "exitedDate": "2026-05-10"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-05-10",
+          "exitedDate": "2026-05-18"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-05-18",
+          "exitedDate": "2026-05-24"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-05-24",
+          "exitedDate": "2026-06-16"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2026-06-16",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-06-16",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24031",
+      "accountId": "ACC-10013",
+      "name": "Clinical Document Intelligence",
+      "ownerSellerId": "SELLER-1002",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 950000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-06-01",
+      "closeDate": "2027-01-29",
+      "lastActivityDate": "2026-11-06",
+      "leadSource": "Inbound",
+      "summary": "Document Intelligence for clinical note summarization and coding support, integrated with the electronic health record through FHIR.",
+      "nextStep": "Engineering review of summarization latency and FHIR write-back.",
+      "nextStepDate": "2026-11-20",
+      "solutionAreas": [
+        "Document Intelligence",
+        "Healthcare Integration",
+        "Services"
+      ],
+      "configurationId": "CFG-24031",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-01",
+          "exitedDate": "2026-06-15"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-15",
+          "exitedDate": "2026-07-06"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-07-06",
+          "exitedDate": "2026-08-24"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-08-24",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24032",
+      "accountId": "ACC-10017",
+      "name": "Predictive Maintenance Rollout",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 1080000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-06-17",
+      "closeDate": "2027-01-08",
+      "lastActivityDate": "2026-10-26",
+      "leadSource": "Outbound",
+      "summary": "Predictive Maintenance Rollout: Predictive Maintenance, Industrial Data Connectors, Implementation Services. 3-year term.",
+      "nextStep": "Solution design review with Julian Ashby.",
+      "nextStepDate": "2026-11-29",
+      "solutionAreas": [
+        "Predictive Maintenance",
+        "Industrial Data Integration",
+        "Services"
+      ],
+      "configurationId": "CFG-24032",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-17",
+          "exitedDate": "2026-07-24"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-24",
+          "exitedDate": "2026-08-08"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-08-08",
+          "exitedDate": "2026-10-18"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-10-18",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24033",
+      "accountId": "ACC-10017",
+      "name": "Vision Inspection Expansion",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Prospecting",
+      "amount": 260000,
+      "currency": "USD",
+      "probability": 10,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-10-03",
+      "closeDate": "2027-04-16",
+      "lastActivityDate": "2026-10-05",
+      "leadSource": "Existing customer",
+      "summary": "Vision Inspection Expansion: Vision Quality Inspection, Edge Inference Node, Implementation Services. 3-year term.",
+      "nextStep": "Introductory meeting with Bianca Corrigan.",
+      "nextStepDate": "2026-11-30",
+      "solutionAreas": [
+        "Vision Quality Inspection",
+        "Edge Computing",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-10-03",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24034",
+      "accountId": "ACC-10018",
+      "name": "Content Document Intelligence",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Qualification",
+      "amount": 380000,
+      "currency": "USD",
+      "probability": 20,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-14",
+      "closeDate": "2027-03-19",
+      "lastActivityDate": "2026-11-14",
+      "leadSource": "Outbound",
+      "summary": "Content Document Intelligence: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": "Qualification call to confirm scope and timeline with Tamsin Delacroix.",
+      "nextStepDate": "2026-11-17",
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-14",
+          "exitedDate": "2026-11-12"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-11-12",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24035",
+      "accountId": "ACC-10018",
+      "name": "Service Desk AI",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Prospecting",
+      "amount": 600000,
+      "currency": "USD",
+      "probability": 10,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-11",
+      "closeDate": "2027-05-09",
+      "lastActivityDate": "2026-09-13",
+      "leadSource": "Marketing event",
+      "summary": "Service Desk AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Introductory meeting with Tamsin Delacroix.",
+      "nextStepDate": "2026-11-22",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-11",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24036",
+      "accountId": "ACC-10019",
+      "name": "AI Model Training Capacity",
+      "ownerSellerId": "SELLER-1008",
+      "type": "Expansion",
+      "stage": "Negotiation",
+      "amount": 1818000,
+      "currency": "USD",
+      "probability": 80,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-04-02",
+      "closeDate": "2026-12-09",
+      "lastActivityDate": "2026-10-24",
+      "leadSource": "Outbound",
+      "summary": "AI Model Training Capacity: Managed GPU Capacity, Secure AI Landing Zone. 3-year term.",
+      "nextStep": "Contract terms call with Quentin Yamada.",
+      "nextStepDate": "2026-12-06",
+      "solutionAreas": [
+        "AI Infrastructure",
+        "AI Platform"
+      ],
+      "configurationId": "CFG-24036",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-06-29",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-04-02",
+          "exitedDate": "2026-04-30"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-30",
+          "exitedDate": "2026-06-17"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-17",
+          "exitedDate": "2026-06-20"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-06-20",
+          "exitedDate": "2026-06-26"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-06-26",
+          "exitedDate": "2026-10-20"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-10-20",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24037",
+      "accountId": "ACC-10020",
+      "name": "AI Model Training Capacity",
+      "ownerSellerId": "SELLER-1008",
+      "type": "New Business",
+      "stage": "Closed Won",
+      "amount": 1674000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2025-12-15",
+      "closeDate": "2026-03-09",
+      "lastActivityDate": "2026-03-09",
+      "leadSource": "Marketing event",
+      "summary": "AI Model Training Capacity: Managed GPU Capacity, Secure AI Landing Zone. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "AI Infrastructure",
+        "AI Platform"
+      ],
+      "configurationId": "CFG-24037",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-02-13",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2025-12-15",
+          "exitedDate": "2026-01-17"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-01-17",
+          "exitedDate": "2026-01-23"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-01-23",
+          "exitedDate": "2026-01-29"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-01-29",
+          "exitedDate": "2026-02-12"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-02-12",
+          "exitedDate": "2026-02-19"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-02-19",
+          "exitedDate": "2026-03-09"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2026-03-09",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-03-09",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24038",
+      "accountId": "ACC-10011",
+      "name": "Claims Triage AI",
+      "ownerSellerId": "SELLER-1001",
+      "type": "New Business",
+      "stage": "Proposal",
+      "amount": 1700000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-05-04",
+      "closeDate": "2026-12-18",
+      "lastActivityDate": "2026-11-03",
+      "leadSource": "Partner referral",
+      "summary": "AI Factory Platform and Document Intelligence for first-notice-of-loss triage and claims document extraction.",
+      "nextStep": "Security architecture follow-up on encryption key management.",
+      "nextStepDate": "2026-11-24",
+      "solutionAreas": [
+        "AI Platform",
+        "Document Intelligence",
+        "Security",
+        "Services"
+      ],
+      "configurationId": "CFG-24038",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "On Hold",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-09-21",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-04",
+          "exitedDate": "2026-05-15"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-05-15",
+          "exitedDate": "2026-06-08"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-08",
+          "exitedDate": "2026-07-20"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-07-20",
+          "exitedDate": "2026-09-21"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-09-21",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24039",
+      "accountId": "ACC-10021",
+      "name": "Service Desk AI",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Discovery",
+      "amount": 520000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-07-03",
+      "closeDate": "2027-03-07",
+      "lastActivityDate": "2026-11-10",
+      "leadSource": "Inbound",
+      "summary": "Service Desk AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Rosa Novak.",
+      "nextStepDate": "2026-11-20",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-07-03",
+          "exitedDate": "2026-07-28"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-28",
+          "exitedDate": "2026-11-06"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-11-06",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24040",
+      "accountId": "ACC-10021",
+      "name": "Content Document Intelligence",
+      "ownerSellerId": "SELLER-1004",
+      "type": "New Business",
+      "stage": "Closed Lost",
+      "amount": 410000,
+      "currency": "USD",
+      "probability": 0,
+      "forecastCategory": "Omitted",
+      "createdDate": "2026-03-31",
+      "closeDate": "2026-08-21",
+      "lastActivityDate": "2026-08-21",
+      "leadSource": "Marketing event",
+      "summary": "Content Document Intelligence: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-03-31",
+          "exitedDate": "2026-04-11"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-11",
+          "exitedDate": "2026-07-24"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-07-24",
+          "exitedDate": "2026-08-21"
+        },
+        {
+          "stage": "Closed Lost",
+          "enteredDate": "2026-08-21",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-08-21",
+      "closeReason": "Project cancelled"
+    },
+    {
+      "opportunityId": "OPP-24041",
+      "accountId": "ACC-10022",
+      "name": "Engagement Analytics Platform",
+      "ownerSellerId": "SELLER-1004",
+      "type": "Expansion",
+      "stage": "Proposal",
+      "amount": 250000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-06-06",
+      "closeDate": "2027-01-08",
+      "lastActivityDate": "2026-11-05",
+      "leadSource": "Inbound",
+      "summary": "Engagement Analytics Platform: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Yusuf Galloway.",
+      "nextStepDate": "2026-12-07",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24041",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-10-26",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-06",
+          "exitedDate": "2026-06-08"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-08",
+          "exitedDate": "2026-06-22"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-22",
+          "exitedDate": "2026-09-10"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-09-10",
+          "exitedDate": "2026-10-26"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-26",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24042",
+      "accountId": "ACC-10023",
+      "name": "Demand Forecasting Rollout",
+      "ownerSellerId": "SELLER-1003",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 720000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-05-26",
+      "closeDate": "2026-12-22",
+      "lastActivityDate": "2026-11-03",
+      "leadSource": "Outbound",
+      "summary": "Demand Forecasting and Analytics Lakehouse for seasonal toy demand planning across retail and e-commerce channels.",
+      "nextStep": "Solution design review with demand planning.",
+      "nextStepDate": "2026-11-25",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24042",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "In Preparation",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-05-26",
+          "exitedDate": "2026-06-05"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-05",
+          "exitedDate": "2026-06-22"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-22",
+          "exitedDate": "2026-07-27"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-07-27",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24043",
+      "accountId": "ACC-10022",
+      "name": "Content Document Intelligence",
+      "ownerSellerId": "SELLER-1004",
+      "type": "Expansion",
+      "stage": "Qualification",
+      "amount": 680000,
+      "currency": "USD",
+      "probability": 20,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-28",
+      "closeDate": "2027-04-10",
+      "lastActivityDate": "2026-10-26",
+      "leadSource": "Marketing event",
+      "summary": "Content Document Intelligence: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": "Qualification call to confirm scope and timeline with Yusuf Galloway.",
+      "nextStepDate": "2026-11-29",
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-28",
+          "exitedDate": "2026-10-22"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-10-22",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24044",
+      "accountId": "ACC-10023",
+      "name": "Demand Forecasting Program",
+      "ownerSellerId": "SELLER-1003",
+      "type": "New Business",
+      "stage": "Proposal",
+      "amount": 675000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-07-05",
+      "closeDate": "2026-12-27",
+      "lastActivityDate": "2026-11-10",
+      "leadSource": "Existing customer",
+      "summary": "Demand Forecasting Program: Demand Forecasting, Analytics Lakehouse, Implementation Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Umar Sorensen.",
+      "nextStepDate": "2026-11-19",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24044",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "In Review",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-10-29",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-07-05",
+          "exitedDate": "2026-07-08"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-08",
+          "exitedDate": "2026-09-19"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-09-19",
+          "exitedDate": "2026-09-27"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-09-27",
+          "exitedDate": "2026-10-29"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-29",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24045",
+      "accountId": "ACC-10024",
+      "name": "Customer Service AI Deployment",
+      "ownerSellerId": "SELLER-1003",
+      "type": "New Business",
+      "stage": "Prospecting",
+      "amount": 450000,
+      "currency": "USD",
+      "probability": 10,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-26",
+      "closeDate": "2027-03-31",
+      "lastActivityDate": "2026-09-28",
+      "leadSource": "Outbound",
+      "summary": "Customer Service AI Deployment: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Introductory meeting with Keira Iqbal.",
+      "nextStepDate": "2026-12-01",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-26",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24046",
+      "accountId": "ACC-10002",
+      "name": "Guest Service AI Assistant",
+      "ownerSellerId": "SELLER-1006",
+      "type": "New Business",
+      "stage": "Negotiation",
+      "amount": 720000,
+      "currency": "USD",
+      "probability": 80,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-06-08",
+      "closeDate": "2026-12-11",
+      "lastActivityDate": "2026-11-12",
+      "leadSource": "Inbound",
+      "summary": "Customer Service AI for guest messaging and booking support ahead of the winter season, with implementation services.",
+      "nextStep": "Order form signature.",
+      "nextStepDate": "2026-12-04",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24046",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-09-25",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-08",
+          "exitedDate": "2026-06-15"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-06-15",
+          "exitedDate": "2026-06-29"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-29",
+          "exitedDate": "2026-08-03"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-08-03",
+          "exitedDate": "2026-09-25"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-09-25",
+          "exitedDate": "2026-10-28"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-10-28",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24047",
+      "accountId": "ACC-10024",
+      "name": "Demand Forecasting Program",
+      "ownerSellerId": "SELLER-1003",
+      "type": "New Business",
+      "stage": "Discovery",
+      "amount": 650000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-08-11",
+      "closeDate": "2027-04-19",
+      "lastActivityDate": "2026-11-02",
+      "leadSource": "Existing customer",
+      "summary": "Demand Forecasting Program: Demand Forecasting, Analytics Lakehouse, Implementation Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Lena Galloway.",
+      "nextStepDate": "2026-11-22",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-08-11",
+          "exitedDate": "2026-08-29"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-08-29",
+          "exitedDate": "2026-10-16"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-10-16",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24048",
+      "accountId": "ACC-10025",
+      "name": "Patient Communications AI",
+      "ownerSellerId": "SELLER-1002",
+      "type": "Expansion",
+      "stage": "Closed Won",
+      "amount": 935000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2026-04-01",
+      "closeDate": "2026-08-26",
+      "lastActivityDate": "2026-08-26",
+      "leadSource": "Outbound",
+      "summary": "Patient Communications AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24048",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-07-14",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-04-01",
+          "exitedDate": "2026-04-28"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-28",
+          "exitedDate": "2026-06-01"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-06-01",
+          "exitedDate": "2026-07-08"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-07-08",
+          "exitedDate": "2026-07-14"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-07-14",
+          "exitedDate": "2026-08-14"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-08-14",
+          "exitedDate": "2026-08-26"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2026-08-26",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-08-26",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24049",
+      "accountId": "ACC-10026",
+      "name": "Plant Data Platform",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Qualification",
+      "amount": 470000,
+      "currency": "USD",
+      "probability": 20,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-27",
+      "closeDate": "2027-05-10",
+      "lastActivityDate": "2026-11-10",
+      "leadSource": "Marketing event",
+      "summary": "Plant Data Platform: Analytics Lakehouse, Industrial Data Connectors, Cloud Migration Services. 3-year term.",
+      "nextStep": "Qualification call to confirm scope and timeline with Quentin Oyelaran.",
+      "nextStepDate": "2026-11-20",
+      "solutionAreas": [
+        "Data Platform",
+        "Industrial Data Integration",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "Status quo"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-27",
+          "exitedDate": "2026-11-09"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-11-09",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24050",
+      "accountId": "ACC-10026",
+      "name": "Predictive Maintenance Rollout",
+      "ownerSellerId": "SELLER-1007",
+      "type": "New Business",
+      "stage": "Proposal",
+      "amount": 760000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-06-30",
+      "closeDate": "2027-01-27",
+      "lastActivityDate": "2026-11-04",
+      "leadSource": "Inbound",
+      "summary": "Predictive Maintenance Rollout: Predictive Maintenance, Industrial Data Connectors, Implementation Services. 3-year term.",
+      "nextStep": "Proposal review meeting with Quentin Oyelaran.",
+      "nextStepDate": "2026-11-18",
+      "solutionAreas": [
+        "Predictive Maintenance",
+        "Industrial Data Integration",
+        "Services"
+      ],
+      "configurationId": "CFG-24050",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-10-21",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-06-30",
+          "exitedDate": "2026-07-08"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-08",
+          "exitedDate": "2026-07-25"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-07-25",
+          "exitedDate": "2026-09-08"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-09-08",
+          "exitedDate": "2026-10-20"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-10-20",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24051",
+      "accountId": "ACC-10019",
+      "name": "Developer Analytics Platform",
+      "ownerSellerId": "SELLER-1008",
+      "type": "New Business",
+      "stage": "Proposal",
+      "amount": 560000,
+      "currency": "USD",
+      "probability": 60,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-02-09",
+      "closeDate": "2026-11-30",
+      "lastActivityDate": "2026-08-12",
+      "leadSource": "Inbound",
+      "summary": "Analytics Lakehouse and Managed GPU Capacity for engineering productivity analytics and code model experimentation.",
+      "nextStep": "Follow up on proposal.",
+      "nextStepDate": "2026-08-26",
+      "solutionAreas": [
+        "Data Platform",
+        "AI Infrastructure"
+      ],
+      "configurationId": "CFG-24051",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Under Customer Review",
+      "proposalDeliveredDate": "2026-04-24",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-02-09",
+          "exitedDate": "2026-02-16"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-02-16",
+          "exitedDate": "2026-03-02"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-03-02",
+          "exitedDate": "2026-03-23"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-03-23",
+          "exitedDate": "2026-04-20"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-04-20",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24052",
+      "accountId": "ACC-10027",
+      "name": "Shipping Document Automation",
+      "ownerSellerId": "SELLER-1006",
+      "type": "New Business",
+      "stage": "Closed Lost",
+      "amount": 325000,
+      "currency": "USD",
+      "probability": 0,
+      "forecastCategory": "Omitted",
+      "createdDate": "2026-01-24",
+      "closeDate": "2026-04-20",
+      "lastActivityDate": "2026-04-20",
+      "leadSource": "Existing customer",
+      "summary": "Shipping Document Automation: Document Intelligence, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Document Intelligence",
+        "Services"
+      ],
+      "configurationId": "CFG-24052",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Declined",
+      "proposalDeliveredDate": "2026-02-17",
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-01-24",
+          "exitedDate": "2026-01-31"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-01-31",
+          "exitedDate": "2026-02-06"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-02-06",
+          "exitedDate": "2026-02-10"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-02-10",
+          "exitedDate": "2026-02-17"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-02-17",
+          "exitedDate": "2026-03-17"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-03-17",
+          "exitedDate": "2026-04-20"
+        },
+        {
+          "stage": "Closed Lost",
+          "enteredDate": "2026-04-20",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-04-20",
+      "closeReason": "Budget not approved"
+    },
+    {
+      "opportunityId": "OPP-24053",
+      "accountId": "ACC-10027",
+      "name": "Customer Messaging AI",
+      "ownerSellerId": "SELLER-1006",
+      "type": "New Business",
+      "stage": "Closed Won",
+      "amount": 530000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2026-04-03",
+      "closeDate": "2026-07-10",
+      "lastActivityDate": "2026-07-10",
+      "leadSource": "Partner referral",
+      "summary": "Customer Messaging AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": "CFG-24053",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Required",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-06-18",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-04-03",
+          "exitedDate": "2026-05-04"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-05-04",
+          "exitedDate": "2026-05-14"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-14",
+          "exitedDate": "2026-06-02"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-06-02",
+          "exitedDate": "2026-06-16"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-06-16",
+          "exitedDate": "2026-06-22"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-06-22",
+          "exitedDate": "2026-07-10"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2026-07-10",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-07-10",
+      "closeReason": "Selected Contoso"
+    },
+    {
+      "opportunityId": "OPP-24054",
+      "accountId": "ACC-10020",
+      "name": "AI Customer Insights",
+      "ownerSellerId": "SELLER-1008",
+      "type": "New Business",
+      "stage": "Discovery",
+      "amount": 890000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-04-27",
+      "closeDate": "2026-12-31",
+      "lastActivityDate": "2026-11-04",
+      "leadSource": "Marketing event",
+      "summary": "Analytics Lakehouse and Customer Service AI for customer churn insights and support analytics.",
+      "nextStep": "Additional demonstration for the customer experience team.",
+      "nextStepDate": "2026-11-23",
+      "solutionAreas": [
+        "Data Platform",
+        "Customer Service AI"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-04-27",
+          "exitedDate": "2026-05-04"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-05-04",
+          "exitedDate": "2026-05-11"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-11",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24055",
+      "accountId": "ACC-10028",
+      "name": "Retail Analytics Modernization",
+      "ownerSellerId": "SELLER-1003",
+      "type": "Expansion",
+      "stage": "Closed Lost",
+      "amount": 430000,
+      "currency": "USD",
+      "probability": 0,
+      "forecastCategory": "Omitted",
+      "createdDate": "2026-02-23",
+      "closeDate": "2026-06-14",
+      "lastActivityDate": "2026-06-14",
+      "leadSource": "Inbound",
+      "summary": "Retail Analytics Modernization: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24055",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-02-23",
+          "exitedDate": "2026-04-07"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-04-07",
+          "exitedDate": "2026-04-11"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-04-11",
+          "exitedDate": "2026-05-07"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-05-07",
+          "exitedDate": "2026-06-14"
+        },
+        {
+          "stage": "Closed Lost",
+          "enteredDate": "2026-06-14",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-06-14",
+      "closeReason": "No decision"
+    },
+    {
+      "opportunityId": "OPP-24056",
+      "accountId": "ACC-10028",
+      "name": "Demand Forecasting Program",
+      "ownerSellerId": "SELLER-1003",
+      "type": "Expansion",
+      "stage": "Negotiation",
+      "amount": 620000,
+      "currency": "USD",
+      "probability": 80,
+      "forecastCategory": "Commit",
+      "createdDate": "2026-03-18",
+      "closeDate": "2026-12-11",
+      "lastActivityDate": "2026-10-14",
+      "leadSource": "Existing customer",
+      "summary": "Demand Forecasting Program: Demand Forecasting, Analytics Lakehouse, Implementation Services. 3-year term.",
+      "nextStep": "Contract terms call with Hollis Castellano.",
+      "nextStepDate": "2026-11-17",
+      "solutionAreas": [
+        "Demand Forecasting",
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": "CFG-24056",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-09-28",
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-03-18",
+          "exitedDate": "2026-03-30"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-03-30",
+          "exitedDate": "2026-05-07"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-05-07",
+          "exitedDate": "2026-05-13"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-05-13",
+          "exitedDate": "2026-09-27"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-09-27",
+          "exitedDate": "2026-10-14"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-10-14",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24057",
+      "accountId": "ACC-10029",
+      "name": "Contact Center AI",
+      "ownerSellerId": "SELLER-1001",
+      "type": "New Business",
+      "stage": "Prospecting",
+      "amount": 980000,
+      "currency": "USD",
+      "probability": 10,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-22",
+      "closeDate": "2027-02-01",
+      "lastActivityDate": "2026-09-25",
+      "leadSource": "Marketing event",
+      "summary": "Contact Center AI: Customer Service AI, Implementation Services. 3-year term.",
+      "nextStep": "Introductory meeting with Joanna Kaplan.",
+      "nextStepDate": "2026-11-29",
+      "solutionAreas": [
+        "Customer Service AI",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [
+        "In-house build"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-22",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24058",
+      "accountId": "ACC-10025",
+      "name": "Research Data Platform",
+      "ownerSellerId": "SELLER-1002",
+      "type": "New Business",
+      "stage": "Solution Design",
+      "amount": 1070000,
+      "currency": "USD",
+      "probability": 40,
+      "forecastCategory": "Best Case",
+      "createdDate": "2026-07-13",
+      "closeDate": "2026-12-18",
+      "lastActivityDate": "2026-11-09",
+      "leadSource": "Outbound",
+      "summary": "Analytics Lakehouse, Managed GPU Capacity and Secure AI Landing Zone for genomics research data and model training.",
+      "nextStep": "Solution design workshop with research computing.",
+      "nextStepDate": "2026-11-30",
+      "solutionAreas": [
+        "Data Platform",
+        "AI Infrastructure",
+        "Security"
+      ],
+      "configurationId": "CFG-24058",
+      "technicalEvaluationStatus": "In Progress",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-07-13",
+          "exitedDate": "2026-07-20"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-07-20",
+          "exitedDate": "2026-08-03"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-08-03",
+          "exitedDate": "2026-09-21"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-09-21",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24059",
+      "accountId": "ACC-10030",
+      "name": "Network Analytics Platform",
+      "ownerSellerId": "SELLER-1005",
+      "type": "New Business",
+      "stage": "Discovery",
+      "amount": 460000,
+      "currency": "USD",
+      "probability": 30,
+      "forecastCategory": "Pipeline",
+      "createdDate": "2026-09-03",
+      "closeDate": "2027-02-02",
+      "lastActivityDate": "2026-11-15",
+      "leadSource": "Marketing event",
+      "summary": "Network Analytics Platform: Analytics Lakehouse, Cloud Migration Services. 3-year term.",
+      "nextStep": "Discovery workshop follow-up with Gideon Delacroix.",
+      "nextStepDate": "2026-11-25",
+      "solutionAreas": [
+        "Data Platform",
+        "Services"
+      ],
+      "configurationId": null,
+      "technicalEvaluationStatus": "Not Started",
+      "securityReviewStatus": "Not Started",
+      "proposalStatus": "Not Started",
+      "proposalDeliveredDate": null,
+      "competitors": [],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-09-03",
+          "exitedDate": "2026-10-31"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-10-31",
+          "exitedDate": "2026-11-04"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-11-04",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": null,
+      "closeReason": null
+    },
+    {
+      "opportunityId": "OPP-24060",
+      "accountId": "ACC-10030",
+      "name": "Field Asset Predictive Maintenance",
+      "ownerSellerId": "SELLER-1005",
+      "type": "New Business",
+      "stage": "Closed Won",
+      "amount": 800000,
+      "currency": "USD",
+      "probability": 100,
+      "forecastCategory": "Closed",
+      "createdDate": "2026-01-26",
+      "closeDate": "2026-05-21",
+      "lastActivityDate": "2026-05-21",
+      "leadSource": "Partner referral",
+      "summary": "Field Asset Predictive Maintenance: Predictive Maintenance, Industrial Data Connectors, Implementation Services. 3-year term.",
+      "nextStep": null,
+      "nextStepDate": null,
+      "solutionAreas": [
+        "Predictive Maintenance",
+        "Industrial Data Integration",
+        "Services"
+      ],
+      "configurationId": "CFG-24060",
+      "technicalEvaluationStatus": "Completed",
+      "securityReviewStatus": "Approved",
+      "proposalStatus": "Accepted",
+      "proposalDeliveredDate": "2026-04-03",
+      "competitors": [
+        "Competing vendor (name not disclosed)"
+      ],
+      "stageHistory": [
+        {
+          "stage": "Prospecting",
+          "enteredDate": "2026-01-26",
+          "exitedDate": "2026-01-29"
+        },
+        {
+          "stage": "Qualification",
+          "enteredDate": "2026-01-29",
+          "exitedDate": "2026-02-12"
+        },
+        {
+          "stage": "Discovery",
+          "enteredDate": "2026-02-12",
+          "exitedDate": "2026-02-15"
+        },
+        {
+          "stage": "Solution Design",
+          "enteredDate": "2026-02-15",
+          "exitedDate": "2026-04-02"
+        },
+        {
+          "stage": "Proposal",
+          "enteredDate": "2026-04-02",
+          "exitedDate": "2026-05-16"
+        },
+        {
+          "stage": "Negotiation",
+          "enteredDate": "2026-05-16",
+          "exitedDate": "2026-05-21"
+        },
+        {
+          "stage": "Closed Won",
+          "enteredDate": "2026-05-21",
+          "exitedDate": null
+        }
+      ],
+      "closedDate": "2026-05-21",
+      "closeReason": "Selected Contoso"
+    }
+  ]
+}

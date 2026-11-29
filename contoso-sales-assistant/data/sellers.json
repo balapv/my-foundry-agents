@@ -1,0 +1,85 @@
+{
+  "recordsAsOf": "2026-11-16T17:00:00Z",
+  "sellers": [
+    {
+      "sellerId": "SELLER-1001",
+      "fullName": "Marisol Reyes",
+      "title": "Strategic Account Director",
+      "industryFocus": "Financial Services and Insurance",
+      "salesRegion": "North America - East",
+      "salesManager": "Helen Park",
+      "email": "marisol.reyes@contoso.example.com",
+      "startDate": "2017-03-06"
+    },
+    {
+      "sellerId": "SELLER-1002",
+      "fullName": "Devon Clarke",
+      "title": "Enterprise Account Executive",
+      "industryFocus": "Healthcare and Life Sciences",
+      "salesRegion": "North America - Central",
+      "salesManager": "Gabriel Stone",
+      "email": "devon.clarke@contoso.example.com",
+      "startDate": "2020-09-14"
+    },
+    {
+      "sellerId": "SELLER-1003",
+      "fullName": "Hana Sato",
+      "title": "Enterprise Account Executive",
+      "industryFocus": "Retail and Consumer Goods",
+      "salesRegion": "North America - Central",
+      "salesManager": "Gabriel Stone",
+      "email": "hana.sato@contoso.example.com",
+      "startDate": "2021-01-11"
+    },
+    {
+      "sellerId": "SELLER-1004",
+      "fullName": "Owen Fitzgerald",
+      "title": "Account Executive",
+      "industryFocus": "Media, Education and Professional Services",
+      "salesRegion": "North America - East",
+      "salesManager": "Helen Park",
+      "email": "owen.fitzgerald@contoso.example.com",
+      "startDate": "2023-05-22"
+    },
+    {
+      "sellerId": "SELLER-1005",
+      "fullName": "Leila Haddad",
+      "title": "Enterprise Account Executive",
+      "industryFocus": "Energy, Utilities and Telecommunications",
+      "salesRegion": "North America - West",
+      "salesManager": "Victor Lindqvist",
+      "email": "leila.haddad@contoso.example.com",
+      "startDate": "2019-07-08"
+    },
+    {
+      "sellerId": "SELLER-1006",
+      "fullName": "Marcus Bell",
+      "title": "Account Executive",
+      "industryFocus": "Logistics, Distribution and Hospitality",
+      "salesRegion": "North America - West",
+      "salesManager": "Victor Lindqvist",
+      "email": "marcus.bell@contoso.example.com",
+      "startDate": "2022-02-28"
+    },
+    {
+      "sellerId": "SELLER-1007",
+      "fullName": "Avery Patel",
+      "title": "Enterprise Account Executive",
+      "industryFocus": "Manufacturing and Industrial",
+      "salesRegion": "North America - Central",
+      "salesManager": "Gabriel Stone",
+      "email": "avery.patel@contoso.example.com",
+      "startDate": "2018-10-01"
+    },
+    {
+      "sellerId": "SELLER-1008",
+      "fullName": "Nina Kowalski",
+      "title": "Senior Account Executive",
+      "industryFocus": "Technology and Software",
+      "salesRegion": "North America - West",
+      "salesManager": "Victor Lindqvist",
+      "email": "nina.kowalski@contoso.example.com",
+      "startDate": "2019-04-15"
+    }
+  ]
+}
