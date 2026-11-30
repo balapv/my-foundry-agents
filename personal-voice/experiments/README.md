@@ -85,4 +85,19 @@ The texts were three short lines (T01–T03) and two paragraphs (P01 opening, P0
 
 All variants kept good likeness to the speaker.
 
-**Decision:** Claims production uses `MAI-Voice-2.1` with neutral synthesis, and no `express-as` or `styledegree`. Neutral won both long-form tests and two of the three short-form ones. Expressive styling helped only the opening line, and its behavior with Personal Voice isn't documented well enough to rely on. This preference applies to this Personal Voice and this demo narration only. The default base model for new narration is still `MAI-Voice-2`. See [`../productions/contoso-claims.md`](../productions/contoso-claims.md).
+**Decision:** Claims production uses `MAI-Voice-2.1` with neutral synthesis, and no `express-as` or `styledegree`. Neutral won both long-form tests and two of the three short-form ones. Expressive styling helped only the opening line, and its behavior with Personal Voice isn't documented well enough to rely on. This preference applies to this Personal Voice and this demo narration only. The default base model for new narration is still `MAI-Voice-2`. This produced the approved neutral v3, which the upbeat test below later superseded.
+
+### Claims upbeat (`happiness`) test
+
+**Question:** does a restrained amount of upbeat energy make the approved neutral `MAI-Voice-2.1` narration sound more like a presenter who is genuinely excited to show the product, without sounding like an advert?
+
+**Method:** three Claims passages in their production wording were synthesized with the same speaker profile. U01 was the opening, U02 the reasoning payoff, and U03 the closing. Each had three variants:
+- **A:** `MAI-Voice-2.1` neutral;
+- **B:** `MAI-Voice-2.1` `happiness`, `styledegree` 0.4;
+- **C:** `MAI-Voice-2.1` `happiness`, `styledegree` 0.8.
+
+Every variant was synthesized at 1.00x, with no duration matching and no post-processing.
+
+**Result (human listening):** U01 C > B > A, U02 C > B > A, U03 C > A > B.
+
+**Decision:** a full `happiness` 0.8 narration (v4) was generated. Two lines were shortened to fit their windows. In a full-length comparison, v4 was clearly preferred over v3, and it became the approved Claims production. The style's behavior with Personal Voice remains undocumented. It is validated by listening for this voice and use case only. See [`../productions/contoso-claims.md`](../productions/contoso-claims.md).

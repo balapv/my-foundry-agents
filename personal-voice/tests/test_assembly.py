@@ -696,3 +696,12 @@ def test_assembly_rejects_artifacts_from_a_different_base_model(project, tools):
     detail = next(c for c in result.checks if c.name == "Accepted WAVs use the READY Personal Voice configuration").detail
     assert "MAI-Voice-2" in detail and "DragonLatestNeural" in detail
     assert do_assemble(project, tools, expected_base_model="MAI-Voice-2").status == READY
+
+
+def test_assembly_requires_the_requested_expressive_style(project, tools):
+    _, _, out = project  # neutral artifacts
+    happy = {"style": "happiness", "styledegree": 0.8}
+    result = do_assemble(project, tools, expected_style=happy)
+    assert_failed_before_assembly(result, out, "Accepted WAVs use the READY Personal Voice configuration")
+    detail = next(c for c in result.checks if c.name == "Accepted WAVs use the READY Personal Voice configuration").detail
+    assert "neutral style" in detail and "happiness 0.8 was requested" in detail

@@ -34,8 +34,10 @@ from .artifacts import (
     SSML_LANG,
     ArtifactIndex,
     ArtifactRecord,
+    describe_style,
     report_voice_matches_profile,
     sha256_file,
+    style_fields,
 )
 from .ffmpeg import (
     SETUP_HELP,
@@ -267,6 +269,7 @@ def _check_clips(
     expected_profile: str | None,
     checks: list[Check],
     expected_base_model: str | None = None,
+    expected_style: dict | None = None,
 ) -> list[ClipInput] | None:
     index, warning = ArtifactIndex.load(out_dir)
     if warning or not index.path.exists():
@@ -284,6 +287,7 @@ def _check_clips(
         "base_model": voice.get("base_model"),
         "lang": SSML_LANG,
         "output_format": OUTPUT_FORMAT_NAME,
+        **style_fields(voice.get("style"), voice.get("styledegree")),
     }
     report_outputs = {seg.get("id"): seg.get("output") for seg in report.get("segments") or []}
 
@@ -293,6 +297,12 @@ def _check_clips(
         fingerprint.append(
             f"the READY narration was synthesized with {voice.get('base_model')}, but this manifest resolves to "
             f"{expected_base_model}; re-run the batch (or pin voice.base_model) instead of reusing it"
+        )
+    wanted_style = describe_style(expected_style or {})
+    if describe_style(voice) != wanted_style:
+        fingerprint.append(
+            f"the READY narration was synthesized with {describe_style(voice)} style, but {wanted_style} was "
+            "requested; pass the matching --style/--style-degree or use the matching --out-dir"
         )
     for seg in manifest.narration:
         record = index.records.get(seg.id)
@@ -360,7 +370,7 @@ def _check_clips(
             "Accepted WAVs use the READY Personal Voice configuration",
             not fingerprint,
             "; ".join(fingerprint)
-            or f"base model {expected_voice['base_model']}, {OUTPUT_FORMAT_NAME}"
+            or f"base model {expected_voice['base_model']}, {describe_style(voice)} synthesis, {OUTPUT_FORMAT_NAME}"
             + ("" if expected_profile else " (speaker profile env var not set; compared with the report only)"),
         )
     )
@@ -722,6 +732,7 @@ def _segment_rows(
             row.update(
                 window_seconds=seg.max_duration_seconds,
                 model=clip.record.voice.get("base_model") if clip else None,
+                style=describe_style(clip.record.voice) if clip else None,
                 clip_seconds=round(clip.duration, 3) if clip else None,
                 audio_duration=round(clip.duration, 3) if clip else None,
                 speech_duration=round(sp.speech_duration, 3) if sp else None,
@@ -937,6 +948,7 @@ def assemble(
     ffmpeg: str | Path | None = None,
     expected_speaker_profile: str | None = None,
     expected_base_model: str | None = None,
+    expected_style: dict | None = None,
     audio_bitrate: str = DEFAULT_AUDIO_BITRATE,
     fade_ms: float = 5,
     debug: bool = False,
@@ -971,7 +983,9 @@ def assemble(
     log("Pre-assembly validation")
     report = _check_synthesis_report(manifest, out_dir, pre)
     clips = (
-        _check_clips(manifest, report, out_dir, expected_speaker_profile, pre, expected_base_model) if report else None
+        _check_clips(manifest, report, out_dir, expected_speaker_profile, pre, expected_base_model, expected_style)
+        if report
+        else None
     )
     source = _check_source(manifest, video, backend, pre)
     ctx["source"] = source

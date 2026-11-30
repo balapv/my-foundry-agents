@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 
-from .artifacts import speaker_profile_digest
+from .artifacts import describe_style, speaker_profile_digest, style_fields
 from .audio import SPEECH_FRAME_MS, SPEECH_THRESHOLD_DBFS
 from .batch import (
     BatchResult,
@@ -121,6 +121,15 @@ def build_report(result: BatchResult, config: VoiceConfig | None = None) -> dict
                 # The profile ID is never written to reports; accepted-artifacts.json keeps it for reuse.
                 "speaker_profile": "configured",
                 "speaker_profile_sha256": speaker_profile_digest(config.speaker_profile_id),
+                **style_fields(config.style, config.style_degree),
+                **(
+                    {
+                        "expressive_status": "EXPERIMENTAL: mstts:express-as with Personal Voice is accepted by the "
+                        "service but not documented as supported; synthesis success does not prove the style was applied."
+                    }
+                    if config.style
+                    else {}
+                ),
             }
             if config
             else None
@@ -182,7 +191,10 @@ def render_markdown(report: dict) -> str:
     if report["manifest"]:
         lines.append(f"- Manifest: `{report['manifest']}`")
     if report["voice"]:
-        lines.append(f"- Voice: Personal Voice, base model `{report['voice']['base_model']}`")
+        voice = report["voice"]
+        lines.append(f"- Voice: Personal Voice, base model `{voice['base_model']}`, {describe_style(voice)} synthesis")
+        if voice.get("expressive_status"):
+            lines.append(f"- {voice['expressive_status']}")
     lines += [
         f"- Policy: window is a maximum; natural rate 1.00x, speed-up up to {policy['preferred_max_rate']:.2f}x, "
         f"allowed overrun {policy['allowed_overrun_seconds']:.2f}s, max {policy['max_attempts']} attempts per segment",

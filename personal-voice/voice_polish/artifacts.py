@@ -8,9 +8,10 @@ with the text and voice settings that produced it and its SHA-256.
 An artifact is reused only when all of these still hold:
 
 * the narration text is identical;
-* the voice fingerprint (base model, speaker profile, language, output format) is identical, so
-  an artifact made with one base model (e.g. DragonLatestNeural) is never reused for a manifest
-  that resolves to another (e.g. MAI-Voice-2);
+* the voice fingerprint (base model, speaker profile, language, output format, and any experimental
+  expressive style/styledegree) is identical, so an artifact made with one base model (e.g.
+  DragonLatestNeural) is never reused for a manifest that resolves to another (e.g. MAI-Voice-2),
+  and neutral and styled artifacts are never interchanged;
 * the WAV exists and its SHA-256 matches the record;
 * its spoken content still ends within the segment's current window (+ tolerance); trailing
   service padding after the last word does not count (see ``audio.analyze_speech``);
@@ -41,14 +42,33 @@ SSML_LANG = "en-US"
 _ADOPT_DURATION_MATCH_SECONDS = 0.002
 
 
-def voice_fingerprint(config: VoiceConfig) -> dict[str, str]:
-    """The synthesis settings that determine what an accepted WAV sounds like."""
-    return {
+def voice_fingerprint(config: VoiceConfig) -> dict:
+    """The synthesis settings that determine what an accepted WAV sounds like.
+
+    An expressive style (experimental) adds ``style``/``styledegree``; neutral fingerprints keep
+    their original keys, so neutral and styled artifacts never match each other.
+    """
+    fingerprint = {
         "base_model": config.base_model,
         "speaker_profile_id": config.speaker_profile_id.lower(),
         "lang": SSML_LANG,
         "output_format": OUTPUT_FORMAT_NAME,
     }
+    fingerprint.update(style_fields(config.style, config.style_degree))
+    return fingerprint
+
+
+def style_fields(style: str | None, style_degree: float | None) -> dict:
+    """Fingerprint/report keys for an expressive style; empty for neutral synthesis."""
+    return {"style": style, "styledegree": style_degree} if style else {}
+
+
+def describe_style(fields: dict) -> str:
+    style = fields.get("style")
+    if not style:
+        return "neutral"
+    degree = fields.get("styledegree")
+    return style if degree is None else f"{style} {degree:g}"
 
 
 def speaker_profile_digest(profile_id: str) -> str:
@@ -188,6 +208,12 @@ class ArtifactIndex:
             old, new = record.voice.get("base_model"), voice.get("base_model")
             if old != new:
                 return None, f"base model changed ({old} -> {new}); an artifact is only reused for the model that made it"
+            old_style, new_style = describe_style(record.voice), describe_style(voice)
+            if old_style != new_style:
+                return None, (
+                    f"expressive style changed ({old_style} -> {new_style}); "
+                    "an artifact is only reused for the style that made it"
+                )
             return None, "voice configuration changed"
         wav = self.out_dir / record.file
         if not wav.is_file():
@@ -219,6 +245,10 @@ def adopt_from_report(out_dir: Path, voice: dict, report_name: str) -> ArtifactI
     reported_voice = report.get("voice") or {}
     if reported_voice.get("base_model") != voice["base_model"] or not report_voice_matches_profile(
         reported_voice, voice["speaker_profile_id"]
+    ):
+        return None
+    if style_fields(reported_voice.get("style"), reported_voice.get("styledegree")) != style_fields(
+        voice.get("style"), voice.get("styledegree")
     ):
         return None
 

@@ -43,7 +43,14 @@ def synthesize_to_wav(
     """
     output_path = Path(output_path)
     try:
-        ssml = build_personal_voice_ssml(text, config.speaker_profile_id, config.base_model, rate=rate)
+        ssml = build_personal_voice_ssml(
+            text,
+            config.speaker_profile_id,
+            config.base_model,
+            rate=rate,
+            style=config.style,
+            style_degree=config.style_degree,
+        )
     except ValueError as exc:
         raise SynthesisError(str(exc)) from exc
 

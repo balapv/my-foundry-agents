@@ -246,6 +246,20 @@ def test_rate_ssml_keeps_prosody_inside_the_personal_voice_embedding():
         build_personal_voice_ssml("Hi", PROFILE_ID, "DragonLatestNeural", rate=2.5)
 
 
+def test_style_ssml_wraps_prosody_in_express_as_inside_the_embedding():
+    ssml = build_personal_voice_ssml("Hi", PROFILE_ID, "MAI-Voice-2.1", rate=1.05, style="happiness", style_degree=0.8)
+    expected = '<mstts:express-as style="happiness" styledegree="0.8"><prosody rate="1.05">Hi</prosody></mstts:express-as>'
+    assert expected in ssml
+    assert ssml.index("speakerProfileId") < ssml.index(expected) < ssml.index("</mstts:ttsembedding>")
+    assert "express-as" not in build_personal_voice_ssml("Hi", PROFILE_ID, "MAI-Voice-2.1")
+
+
+@pytest.mark.parametrize(("style", "degree"), [(None, 0.8), ("happiness", 2.5), ("happy joy", None)])
+def test_invalid_style_settings_are_rejected(style, degree):
+    with pytest.raises(ConfigError):
+        load_config(VALID_ENV, style=style, style_degree=degree)
+
+
 def test_invalid_speaker_profile_fails_matching_without_fallback(tmp_path):
     canceled = SimpleNamespace(
         reason=speechsdk.ResultReason.Canceled,

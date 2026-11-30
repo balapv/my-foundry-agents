@@ -661,6 +661,40 @@ def test_dragon_artifact_is_never_reused_for_mai_voice_2(tmp_path):
     assert reuse is None and "base model changed (MAI-Voice-2 -> DragonLatestNeural)" in why
 
 
+def test_neutral_and_styled_artifacts_are_never_interchanged(tmp_path):
+    assert voice_fingerprint(CONFIG) == VOICE  # neutral fingerprints keep their original keys
+    happy_config = dataclasses.replace(CONFIG, style="happiness", style_degree=0.8)
+    happy = voice_fingerprint(happy_config)
+    assert happy == {**VOICE, "style": "happiness", "styledegree": 0.8}
+    run_tracked(mixed_manifest(), FakeVoice(ACCEPTABLE), tmp_path)  # neutral
+
+    log: list[str] = []
+    second = run_tracked(mixed_manifest(), FakeVoice(ACCEPTABLE), tmp_path, voice=happy, log=log.append)
+    assert second.reused_count == 0
+    assert sum("expressive style changed (neutral -> happiness 0.8)" in line for line in log) == 3
+
+    index = ArtifactIndex.load(tmp_path)[0]
+    assert index.check_reuse("VO-01", FIT, happy, 4.0, 0.25, RateLimits())[0] is not None
+    other_degree = {**happy, "styledegree": 0.4}
+    reuse, why = index.check_reuse("VO-01", FIT, other_degree, 4.0, 0.25, RateLimits())
+    assert reuse is None and "happiness 0.8 -> happiness 0.4" in why
+    reuse, why = index.check_reuse("VO-01", FIT, VOICE, 4.0, 0.25, RateLimits())
+    assert reuse is None and "happiness 0.8 -> neutral" in why
+
+    report = build_report(second, happy_config)
+    assert report["voice"]["style"] == "happiness" and report["voice"]["styledegree"] == 0.8
+    assert "EXPERIMENTAL" in report["voice"]["expressive_status"]
+    assert "style" not in build_report(second, CONFIG)["voice"]
+
+
+def test_styled_report_is_not_adopted_for_neutral_synthesis(tmp_path):
+    happy_config = dataclasses.replace(CONFIG, style="happiness", style_degree=0.8)
+    result = run_batch(mixed_manifest(), FakeVoice(ACCEPTABLE), tmp_path)
+    write_reports(result, happy_config)
+    assert adopt_from_report(tmp_path, VOICE, JSON_REPORT) is None
+    assert adopt_from_report(tmp_path, voice_fingerprint(happy_config), JSON_REPORT) is not None
+
+
 def test_reused_artifact_reports_the_model_it_was_made_with(tmp_path):
     dragon_config = dataclasses.replace(CONFIG, base_model="DragonLatestNeural")
     dragon = voice_fingerprint(dragon_config)
@@ -827,3 +861,24 @@ def test_manifest_rejects_a_non_personal_voice_base_model():
         parse_manifest(data)
     assert parse_manifest({**data, "voice": {"base_model": "MAI-Voice-2"}}).base_model == "MAI-Voice-2"
     assert parse_manifest(manifest_data(narration("A", "00:00:00", 4, FIT))).base_model is None
+
+
+def test_manifest_style_pin_drives_batch_and_rejects_conflicting_flags(cli_env, monkeypatch, tmp_path):
+    base = manifest_data(narration("A", "00:00:00", 4, FIT))
+    for bad in ({"style_degree": 0.8}, {"style": "happiness", "style_degree": 3}, {"style": "happiness", "style_degree": "0.8"}):
+        with pytest.raises(ManifestError, match="(?i)style"):
+            parse_manifest({**base, "voice": bad})
+    assert parse_manifest(base).style is None
+
+    seen = []
+    monkeypatch.setattr(cli, "_make_synthesize", lambda config: seen.append(config) or FakeVoice({FIT: 3.0}))
+    path = write_manifest(tmp_path, {**base, "voice": {"style": "happiness", "style_degree": 0.8}})
+    out = tmp_path / "out"
+    assert cli.main(["batch", str(path), "--out-dir", str(out)]) == cli.EXIT_OK
+    assert (seen[-1].style, seen[-1].style_degree) == ("happiness", 0.8)
+    voice = json.loads((out / JSON_REPORT).read_text(encoding="utf-8"))["voice"]
+    assert voice["style"] == "happiness" and voice["styledegree"] == 0.8
+
+    calls = len(seen)
+    assert cli.main(["batch", str(path), "--out-dir", str(out), "--style-degree", "0.4", "--style", "happiness"]) == cli.EXIT_CONFIG
+    assert len(seen) == calls  # rejected before any synthesis

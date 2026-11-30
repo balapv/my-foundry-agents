@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .config import is_personal_voice_base_model
+from .config import ConfigError, is_personal_voice_base_model, validate_style
 
 NARRATION = "narration"
 PRESERVE = "preserve"
@@ -22,7 +22,7 @@ _TIMESTAMP = re.compile(r"^(\d{1,2}):([0-5]\d):([0-5]\d)(?:\.(\d{1,3}))?$")
 _SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 _TOP_LEVEL_KEYS = {"project", "voice", "segments", "notes", "output_video"}
-_VOICE_KEYS = {"speaker_profile_id_env", "base_model"}
+_VOICE_KEYS = {"speaker_profile_id_env", "base_model", "style", "style_degree"}
 _NARRATION_KEYS = {"id", "type", "start", "max_duration", "text", "required_concepts", "notes"}
 _PRESERVE_KEYS = {"id", "type", "start", "end", "preserve_original_audio", "notes"}
 
@@ -98,6 +98,9 @@ class Manifest:
     output_video: str | None = None  # file name of the assembled video (Phase 4)
     # Pinned Personal Voice base model; None means "use the configured/default model".
     base_model: str | None = None
+    # Pinned mstts:express-as style; None means neutral synthesis. EXPERIMENTAL with Personal Voice.
+    style: str | None = None
+    style_degree: float | None = None
 
     @property
     def narration(self) -> list[NarrationSegment]:
@@ -212,6 +215,7 @@ def parse_manifest(data: object, source: Path | None = None) -> Manifest:
 
     profile_env = None
     base_model = None
+    style = style_degree = None
     voice = data.get("voice", {})
     if not isinstance(voice, dict):
         errors.append("voice must be an object")
@@ -229,6 +233,14 @@ def parse_manifest(data: object, source: Path | None = None) -> Manifest:
                 "(e.g. MAI-Voice-2, DragonLatestNeural)"
             )
             base_model = None
+        raw_degree = voice.get("style_degree")
+        if raw_degree is not None and (isinstance(raw_degree, bool) or not isinstance(raw_degree, (int, float))):
+            errors.append("voice.style_degree must be a number")
+        else:
+            try:
+                style, style_degree = validate_style(voice.get("style"), raw_degree)
+            except ConfigError as exc:
+                errors.append(f"voice: {exc}")
 
     output_video = data.get("output_video")
     if output_video is not None and (
@@ -275,7 +287,14 @@ def parse_manifest(data: object, source: Path | None = None) -> Manifest:
     if errors:
         raise ManifestError(errors)
     return Manifest(
-        project, tuple(segments), profile_env.strip() if profile_env else None, source, output_video, base_model
+        project,
+        tuple(segments),
+        profile_env.strip() if profile_env else None,
+        source,
+        output_video,
+        base_model,
+        style,
+        style_degree,
     )
 
 

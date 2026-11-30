@@ -33,7 +33,19 @@ The base model is part of every accepted artifact's identity, so a WAV made with
 
 `manifests/contoso-air-tight.json` pins `MAI-Voice-2`. It is the tighter Contoso Air edit, and its final video was approved; [`productions/contoso-air-tight.md`](productions/contoso-air-tight.md) is its production record with the artifact fingerprints.
 
-`manifests/contoso-claims.json` pins `MAI-Voice-2.1` with neutral synthesis (no `mstts:express-as` or `styledegree`). Its final video was approved; [`productions/contoso-claims.md`](productions/contoso-claims.md) is its production record. Its accepted artifacts are in `output\contoso-claims-mai21\`, so pass `--out-dir output\contoso-claims-mai21` to `batch` and `assemble` for this manifest. The default stays `MAI-Voice-2`. `MAI-Voice-2.1` is the preferred choice only for this Personal Voice and this demo narration, based on the listening tests in [`experiments/README.md`](experiments/README.md).
+`manifests/contoso-claims.json` pins `MAI-Voice-2.1` with the `happiness` style at `styledegree` 0.8 (`voice.style`, `voice.style_degree`), and uses conversational spoken-language narration. Its final v4 video was approved; [`productions/contoso-claims.md`](productions/contoso-claims.md) is its production record. Its accepted artifacts are in `output\contoso-claims-mai21-happiness08\`, so pass `--out-dir output\contoso-claims-mai21-happiness08` to `batch` and `assemble` for this manifest. The earlier neutral v3 stays in `output\contoso-claims-mai21\`.
+
+This configuration is preferred only for this Personal Voice and this product-demo narration, based on the listening tests in [`experiments/README.md`](experiments/README.md). The default stays `MAI-Voice-2` with neutral synthesis. Expressive style with Personal Voice was validated by human listening for this workflow, not by documentation (see [Expressive style](#expressive-style-experimental)).
+
+### Expressive style (experimental)
+
+`voice.style` and `voice.style_degree` in a manifest, or `--style` and `--style-degree` on `batch` and `assemble`, wrap the narration in `mstts:express-as` inside the Personal Voice embedding. Microsoft documents MAI-Voice-2.1 styles such as `happiness` for prebuilt voices, and doesn't establish that they're supported with a Personal Voice speaker profile. The service accepts the markup, but a successful synthesis doesn't prove the style was applied, so judge the result by listening.
+
+For the Contoso Claims demo, human listening clearly preferred `happiness` at 0.8 over neutral synthesis. That's experimental validation for this voice and use case, not a general compatibility claim.
+
+- A style is part of every accepted artifact's identity. Neutral and styled WAVs, or WAVs with different style degrees, are never reused for each other.
+- A manifest's style pin applies to both `batch` and `assemble`. CLI flags that conflict with the pin are rejected. Matching flags are allowed.
+- Keep each style configuration in its own `--out-dir`.
 
 ### Speech duration vs. WAV duration
 
@@ -267,6 +279,7 @@ output\<project>\attempts\<ID>\...        # only with --debug
 | `--hard-max-rate` | `1.15` | Absolute ceiling `--max-rate` may not exceed. |
 | `--debug` | off | Keep every attempt WAV. |
 | `--regenerate` | off | Re-synthesize every segment instead of reusing accepted audio. |
+| `--style`, `--style-degree` | the manifest's `voice.style`, otherwise neutral | **EXPERIMENTAL.** Wraps the text in `mstts:express-as` (for example `--style happiness --style-degree 0.8`). The service accepts this with Personal Voice, but support isn't documented, and a successful synthesis doesn't prove the style was applied. The style is part of the artifact fingerprint, so neutral and styled WAVs are never reused for each other. Use a separate `--out-dir`. Without a manifest pin, pass the same options to `assemble`. Options that conflict with a manifest pin are rejected. See [Expressive style](#expressive-style-experimental). |
 
 #### Manifest format
 
@@ -293,7 +306,7 @@ output\<project>\attempts\<ID>\...        # only with --debug
 - Timestamps are `HH:MM:SS` or `HH:MM:SS.mmm`.
 - `voice.speaker_profile_id_env` (optional) names the environment variable holding the speaker profile ID. The ID itself never goes in the manifest.
 - `voice.base_model` (optional) pins the Personal Voice base model, such as `MAI-Voice-2` or `DragonLatestNeural`. Without it, `PERSONAL_VOICE_BASE_MODEL` or the default `MAI-Voice-2` is used (see [Base model](#base-model)).
-
+- `voice.style` and `voice.style_degree` (optional, **experimental**) pin an `mstts:express-as` style, such as `"style": "happiness", "style_degree": 0.8`. `style_degree` needs a `style` and must be a number from 0.01 to 2. Without a pin, synthesis is neutral unless `--style` is passed (see [Expressive style](#expressive-style-experimental)).
 Validation reports every problem at once and rejects: unknown or missing fields, unsupported segment types, IDs that aren't safe filenames, duplicate IDs (case-insensitive), malformed timestamps, zero, negative or non-numeric windows, a preserve `end` not after `start`, empty narration text, overlapping narration segments, and narration overlapping a preserve segment. Segments that only touch (one ends exactly where the next starts) are allowed.
 
 #### Segment and overall statuses

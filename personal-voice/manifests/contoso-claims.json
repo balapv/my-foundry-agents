@@ -1,10 +1,12 @@
 {
   "project": "contoso-claims",
-  "output_video": "ContosoClaimsAgent_PersonalVoice_MAI21_v3.mp4",
-  "notes": "Contoso Claims Agent demo. Source video: Clipchamp\\Contoso Claims Agent\\Exports\\Contoso Claims Agent.mp4 (269.633 s, h264 1920x1080 30 fps, AAC 48 kHz stereo). Timing source of truth: Contoso Claims Agent.srt.txt. The entire video is presenter narration: there are no PRESERVE segments, so all original audio is replaced and silence remains wherever there is no generated narration. Each narration start is its first SRT cue start (except CL-04B and CL-06D, which split a merged cue at the presenter's speech onset); each max_duration runs to the next narration start and the closing runs to the video end. Windows are maxima, not durations to fill. APPROVED (final): synthesized with MAI-Voice-2.1, neutral (no express-as or styledegree), into output\\contoso-claims-mai21 (pass --out-dir output\\contoso-claims-mai21 to batch and assemble). Production record: productions/contoso-claims.md.",
+  "output_video": "ContosoClaimsAgent_PersonalVoice_MAI21_Happiness08_v4.mp4",
+  "notes": "Contoso Claims Agent demo. Source video: Clipchamp\\Contoso Claims Agent\\Exports\\Contoso Claims Agent.mp4 (269.633 s, h264 1920x1080 30 fps, AAC 48 kHz stereo). Timing source of truth: Contoso Claims Agent.srt.txt. The entire video is presenter narration: there are no PRESERVE segments, so all original audio is replaced and silence remains wherever there is no generated narration. Each narration start is its first SRT cue start (except CL-04B and CL-06D, which split a merged cue at the presenter's speech onset); each max_duration runs to the next narration start and the closing runs to the video end. Windows are maxima, not durations to fill. APPROVED (final, v4): synthesized with MAI-Voice-2.1 and the pinned voice.style happiness at style_degree 0.8 (EXPERIMENTAL with Personal Voice: validated by human listening for this demo, not a documented compatibility guarantee) into output\\contoso-claims-mai21-happiness08 (pass --out-dir output\\contoso-claims-mai21-happiness08 to batch and assemble). Supersedes the neutral v3 (output\\contoso-claims-mai21). Production record: productions/contoso-claims.md.",
   "voice": {
     "speaker_profile_id_env": "PERSONAL_VOICE_SPEAKER_PROFILE_ID",
-    "base_model": "MAI-Voice-2.1"
+    "base_model": "MAI-Voice-2.1",
+    "style": "happiness",
+    "style_degree": 0.8
   },
   "segments": [
     {
@@ -22,11 +24,11 @@
       "id": "CL-01B",
       "start": "00:00:10.096",
       "max_duration": 4.88,
-      "text": "And before they can decide what really needs attention, they have to make sense of all of it.",
+      "text": "Before deciding what needs attention, they have to make sense of all that evidence.",
       "required_concepts": [
         "reconcile evidence before deciding"
       ],
-      "notes": "SRT cue 3. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile). Editorial pass 2: conversational wording adopted from the expressiveness experiment."
+      "notes": "SRT cue 3. Editorial pass 1: shortened after batch 1 (diagnostic batch, retiring profile). Editorial pass 2: conversational wording adopted from the expressiveness experiment. Editorial pass 3 (happiness 0.8 v4): shortened to fit the slower expressive delivery."
     },
     {
       "id": "CL-01C",
@@ -130,7 +132,7 @@
       "id": "CL-04A",
       "start": "00:01:27.824",
       "max_duration": 14.206,
-      "text": "What's important is that we're not stuffing everything into a single prompt. Structured claim facts come from business systems. Claims guidance comes through file search. Documents and photographs provide the case evidence.",
+      "text": "What's important? We're not putting everything into one prompt. Claim facts come from business systems. Guidance comes through file search. Documents and photos provide the evidence.",
       "required_concepts": [
         "not a single prompt",
         "business systems",
@@ -139,7 +141,7 @@
         "photographs",
         "case evidence"
       ],
-      "notes": "SRT cues 17-18 and the start of cue 19 ('case evidence')."
+      "notes": "SRT cues 17-18 and the start of cue 19 ('case evidence'). Editorial pass 3 (happiness 0.8 v4): shortened to fit the slower expressive delivery, keeping the conversational question opener."
     },
     {
       "id": "CL-04B",

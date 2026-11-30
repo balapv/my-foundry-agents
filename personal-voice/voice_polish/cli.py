@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from .artifacts import ArtifactIndex, adopt_from_report, voice_fingerprint
+from .artifacts import ArtifactIndex, adopt_from_report, describe_style, style_fields, voice_fingerprint
 from .assembly import DEFAULT_AUDIO_BITRATE, READY, REVIEW_STATUS, assemble, default_output_path
 from .audio import AudioError, analyze_speech, wav_duration_seconds
 from .batch import DEFAULT_BATCH_MAX_ATTEMPTS, DEFAULT_BATCH_TOLERANCE, OverallStatus, SegmentStatus, run_batch
@@ -20,6 +20,7 @@ from .config import (
     load_config,
     load_dotenv_file,
     resolve_base_model,
+    validate_style,
 )
 from .ffmpeg import ENV_FFMPEG
 from .manifest import Manifest, ManifestError, load_manifest
@@ -252,7 +253,37 @@ def _batch_parser() -> argparse.ArgumentParser:
         help="Re-synthesize every segment instead of reusing previously accepted audio whose text and voice "
         "are unchanged.",
     )
+    _add_style_arguments(p)
     return p
+
+
+def _add_style_arguments(p: argparse.ArgumentParser) -> None:
+    p.add_argument(
+        "--style",
+        default=None,
+        help="EXPERIMENTAL mstts:express-as style (e.g. happiness). Not documented for Personal Voice; "
+        "defaults to the manifest's voice.style, else neutral synthesis. Part of the artifact fingerprint, "
+        "so use a separate --out-dir.",
+    )
+    p.add_argument("--style-degree", type=float, default=None, help="EXPERIMENTAL styledegree (0.01-2) for --style.")
+
+
+def _style_label(style: str | None, style_degree: float | None) -> str:
+    return describe_style(style_fields(style, style_degree)) + (" (EXPERIMENTAL)" if style else "")
+
+
+def _resolve_style(manifest: Manifest, cli_style: str | None, cli_degree: float | None) -> tuple[str | None, float | None, str]:
+    """Style from --style/--style-degree or the manifest pin; a conflicting override is a ConfigError."""
+    pinned = (manifest.style, manifest.style_degree)
+    if cli_style is None and cli_degree is None:
+        return (*pinned, "pinned by the manifest" if manifest.style else "default")
+    requested = validate_style(cli_style, cli_degree)
+    if manifest.style and requested != pinned:
+        raise ConfigError(
+            f"The manifest pins style {_style_label(*pinned)}, but {_style_label(*requested)} was requested. "
+            "Edit voice.style/voice.style_degree in the manifest (or use a copy) to change it."
+        )
+    return (*requested, "pinned by the manifest" if manifest.style else "from --style")
 
 
 def _model_source_label(source: str) -> str:
@@ -295,7 +326,8 @@ def _run_batch_command(argv: list[str]) -> int:
     load_dotenv_file(PROJECT_DIR / ".env")
     try:
         environ = _batch_environ(manifest)
-        config = load_config(environ, base_model=manifest.base_model)
+        style, style_degree, style_source = _resolve_style(manifest, args.style, args.style_degree)
+        config = load_config(environ, base_model=manifest.base_model, style=style, style_degree=style_degree)
     except ConfigError as exc:
         print(f"CONFIG ERROR: {exc}", file=sys.stderr)
         return EXIT_CONFIG
@@ -305,6 +337,7 @@ def _run_batch_command(argv: list[str]) -> int:
     print(f"Personal Voice batch synthesis: {manifest.project}")
     print(f"  Manifest:        {args.manifest}")
     print(f"  Base model:      {config.base_model} ({_model_source_label(model_source)})")
+    print(f"  Style:           {_style_label(config.style, config.style_degree)} ({style_source})")
     print(f"  Speaker profile: {_profile_label(manifest.speaker_profile_id_env)}")
     print(
         f"  Segments:        {len(manifest.narration)} narration, {len(manifest.preserve)} preserve-original"
@@ -384,6 +417,7 @@ def _assemble_parser() -> argparse.ArgumentParser:
     p.add_argument("--ffmpeg", default=None, help=f"ffmpeg executable or its folder (else ${ENV_FFMPEG}, else PATH).")
     p.add_argument("--audio-bitrate", default=DEFAULT_AUDIO_BITRATE, help="AAC bitrate for the new audio track.")
     p.add_argument("--debug", action="store_true", help="Keep the temporary folder with intermediate audio.")
+    _add_style_arguments(p)
     return p
 
 
@@ -394,6 +428,11 @@ def _run_assemble_command(argv: list[str]) -> int:
     except ManifestError as exc:
         print(f"MANIFEST ERROR: {exc}", file=sys.stderr)
         return EXIT_CONFIG
+    try:
+        style, style_degree, style_source = _resolve_style(manifest, args.style, args.style_degree)
+    except ConfigError as exc:
+        print(f"CONFIG ERROR: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
 
     load_dotenv_file(PROJECT_DIR / ".env")
     profile = os.environ.get(manifest.speaker_profile_id_env or ENV_SPEAKER_PROFILE_ID, "").strip() or None
@@ -403,6 +442,7 @@ def _run_assemble_command(argv: list[str]) -> int:
     print(f"Assembling {manifest.project}")
     print(f"  Manifest:      {args.manifest}")
     print(f"  Base model:    {model} ({_model_source_label(model_source)})")
+    print(f"  Style:         {_style_label(style, style_degree)} ({style_source})")
     print(f"  Source video:  {args.video}")
     print(f"  Narration:     {out_dir}")
     print(f"  Output video:  {output}")
@@ -415,6 +455,7 @@ def _run_assemble_command(argv: list[str]) -> int:
         ffmpeg=args.ffmpeg,
         expected_speaker_profile=profile,
         expected_base_model=model,
+        expected_style=style_fields(style, style_degree) or None,
         audio_bitrate=args.audio_bitrate,
         debug=args.debug,
         log=print,
