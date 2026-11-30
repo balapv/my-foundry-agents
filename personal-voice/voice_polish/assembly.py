@@ -24,7 +24,7 @@ import wave
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Sequence
 
 import numpy as np
 
@@ -86,20 +86,30 @@ CLIP_WARNING_DBFS = -0.1
 # Accepted narration format by Azure output format name.
 _WAV_FORMATS = {"Riff24Khz16BitMonoPcm": (24000, 2, 1)}
 
-MANUAL_REVIEW = [
-    "Opening narration",
-    "Transition into the preserved original audio (start of each preserve region)",
-    "Customer/agent conversation (preserved original audio)",
-    "Transition out of the preserved original audio back to Personal Voice",
-    "Trace walkthrough",
-    "UI-to-SDK transition",
-    "Closing narration",
-    "Overall volume consistency",
-    "Absence of clicks, pops or audio leakage",
-    "Whether the final result feels natural",
-]
-
 Log = Callable[[str], None]
+
+
+def manual_review_items(manifest: Manifest, warnings: Sequence[str] = ()) -> list[str]:
+    """Listening checklist for a READY assembly, derived from this manifest rather than from one demo."""
+    narration = manifest.narration
+    items = [f"Opening narration ({narration[0].id})"] if narration else []
+    for p in manifest.preserve:
+        span = f"{format_timestamp(p.start_ms)}-{format_timestamp(p.end_ms)}"
+        items += [
+            f"Transition into preserved original audio {p.id} ({span})",
+            f"Preserved original audio {p.id}",
+            f"Transition out of {p.id} back to Personal Voice",
+        ]
+    if len(narration) > 1:
+        items.append(f"Closing narration ({narration[-1].id})")
+    if warnings:
+        items.append("Every segment named in Warnings")
+    return items + [
+        "Narration pacing: no segment sounds rushed",
+        "Overall volume consistency",
+        "Absence of clicks, pops or audio leakage",
+        "Whether the final result feels natural",
+    ]
 
 
 @dataclass
@@ -803,7 +813,7 @@ def build_assembly_report(ctx: dict) -> dict:
         },
         "warnings": ctx.get("warnings", []),
         "errors": ctx.get("errors", []),
-        "manual_review": MANUAL_REVIEW if status == READY else [],
+        "manual_review": manual_review_items(ctx["manifest"], ctx.get("warnings", [])) if status == READY else [],
         "temporary_directory": str(ctx["tmp"]) if ctx.get("debug") and ctx.get("tmp") else None,
     }
     return report

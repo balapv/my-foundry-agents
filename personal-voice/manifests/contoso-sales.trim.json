@@ -1,0 +1,93 @@
+{
+  "project": "contoso-sales",
+  "description": "Approved final Contoso Sales video (trimmed v2): five conservative cuts of clearly dead/static time from the human-reviewed untrimmed narrated review v1. Narration is not moved, stretched, slowed or regenerated. Production record: productions/contoso-sales.md.",
+  "status": "approved",
+  "input_role": "untrimmed narrated review v1 (output of `python -m voice_polish assemble --manifest manifests/contoso-sales.json`)",
+  "input_video": "output/contoso-sales/ContosoSalesAgent_PersonalVoice_MAI21_Happiness08_v1.mp4",
+  "output_video": "output/contoso-sales/ContosoSalesAgent_PersonalVoice_MAI21_Happiness08_trimmed_v2.mp4",
+  "assembly_report": "output/contoso-sales/assembly-report.json",
+  "fps": 30,
+  "expected_input_duration": 387.433,
+  "expected_output_duration": 343.833,
+  "retained_pause_policy": "Each cut keeps a short natural pause: about 1 s inside dead pauses, about 1.5 s total on the architecture-slide hold, and about 2 s after the final spoken word. A cut must retain at least 0.5 s between the previous speech end and the next speech start (or the end of the video).",
+  "validation_policy": [
+    "Cuts are snapped to whole frames; video and audio are cut at the same frame boundaries.",
+    "A cut may not touch any placed narration clip (including service-added padding) or any protected range.",
+    "Removed audio must be digitally silent in the input.",
+    "Expected input and output durations above must match within half a frame.",
+    "Output frame count, resolution, pixel format and frame rate must match the plan; timestamps must be contiguous constant frame rate.",
+    "Every output frame must match its intended retained input frame (PSNR >= 35 dB).",
+    "Every narration clip must be found within 1 ms of its shifted time with correlation >= 0.9.",
+    "Retained gaps between narration must stay silent.",
+    "The input video must be byte-identical before and after; the output is written only after validation passes.",
+    "Visible jumps at a join above 1% of pixels are warnings for human review, not failures."
+  ],
+  "cuts": [
+    {
+      "id": "cut-1",
+      "retained_pause_intent": "about 1 s natural pause",
+      "original_range": [39.94, 43.46],
+      "remove_start": 40.100,
+      "remove_end": 42.433,
+      "reason": "Early static pause on the Foundry agent configuration (SA-02B -> SA-02C)",
+      "note": "Join lands on the 42.433 s frame where the cursor hover moves to sales_operations, just before narration about the Sales Operations API; the frames on both sides of the join are otherwise identical."
+    },
+    {
+      "id": "cut-2",
+      "retained_pause_intent": "about 1 s natural pause",
+      "original_range": [131.09, 134.15],
+      "remove_start": 131.600,
+      "remove_end": 133.633,
+      "reason": "Static pause in the key-insight response (SA-05B -> SA-05C)",
+      "note": "Only the taskbar clock changes in this gap."
+    },
+    {
+      "id": "cut-3",
+      "retained_pause_intent": "about 1 s before the transition to Traces",
+      "original_range": [295.91, 304.85],
+      "remove_start": 296.067,
+      "remove_end": 303.633,
+      "reason": "Publish menu held open with only small hover/cursor changes (SA-09B -> SA-09C)",
+      "note": "Keeps 0.967 s before the cut to Traces at 304.600 s; the transition itself is retained. The join shows a small menu-hover/cursor jump."
+    },
+    {
+      "id": "cut-4",
+      "retained_pause_intent": "about 1.5 s natural hold on the architecture slide",
+      "original_range": [345.81, 369.87],
+      "remove_start": 346.567,
+      "remove_end": 369.100,
+      "reason": "Long hold on the static architecture slide (SA-10A -> SA-10B)",
+      "note": "Changes inside the hold at 356.1 (clock), 358.1, 359.1, 361.1 and 369.1 s are cursor/re-render only; the slide content does not change. Keeps 0.754 s after SA-10A and 0.765 s before SA-10B (1.519 s total)."
+    },
+    {
+      "id": "cut-5",
+      "retained_pause_intent": "about 2 s hold after the final spoken word",
+      "original_range": [376.29, 387.433],
+      "remove_start": 378.300,
+      "remove_end": 387.433,
+      "reason": "Static final hold after the last narration (SA-10B -> end)",
+      "note": "Keeps a 2.015 s hold after the final spoken word."
+    }
+  ],
+  "protected": [
+    {"start": 77.0, "end": 81.0, "reason": "Prompt 1 submitted / agent processing"},
+    {"start": 108.6, "end": 117.7, "reason": "Agent processing and response appearing"},
+    {"start": 163.0, "end": 170.0, "reason": "Response rendering"},
+    {"start": 215.0, "end": 221.0, "reason": "Response rendering"},
+    {"start": 262.0, "end": 269.0, "reason": "Response rendering"},
+    {"start": 180.05, "end": 182.09, "reason": "Small static pause; human review: acceptable, keep"},
+    {"start": 193.90, "end": 195.96, "reason": "Small static pause; human review: acceptable, keep"},
+    {"start": 255.22, "end": 257.88, "reason": "Small static pause; human review: acceptable, keep"},
+    {"start": 277.93, "end": 280.24, "reason": "Small static pause; human review: acceptable, keep"},
+    {"start": 304.5, "end": 304.7, "reason": "Transition to Traces"}
+  ],
+  "checkpoints": [
+    {"label": "Seller question: What should I focus on to move this deal forward?", "segments": ["SA-03B"]},
+    {"label": "Key insight: operations acceptance is the immediate risk", "segments": ["SA-05A", "SA-05B"]},
+    {"label": "Why aren't you telling me to focus on pricing?", "segments": ["SA-05F"]},
+    {"label": "Meeting-preparation questions", "segments": ["SA-07A", "SA-07C"]},
+    {"label": "Successful-meeting outcome", "segments": ["SA-08A", "SA-08B"]},
+    {"label": "Publishing / observability section", "segments": ["SA-09A", "SA-09C", "SA-09D"]},
+    {"label": "Final CRM-versus-agent takeaway", "segments": ["SA-10B"]}
+  ]
+}

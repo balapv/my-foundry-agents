@@ -1,0 +1,452 @@
+{
+  "project": "contoso-sales",
+  "output_video": "ContosoSalesAgent_PersonalVoice_MAI21_Happiness08_v1.mp4",
+  "notes": "Contoso Sales Agent demo. Source video: Clipchamp\\Contoso Sales Agent\\Exports\\Contoso Sales Agent.mp4 (387.433 s, h264 Main 1920x1080 30 fps, AAC LC 48 kHz stereo). Timing and visual-sequence source of truth: Contoso Sales Agent.srt.txt. The entire video is presenter narration: there are no PRESERVE segments, so all original audio is replaced and silence remains wherever there is no generated narration. The source is intentionally verbose: the polished narration is expected to finish well before many windows, and the unused time stays silent (a later pass may trim stationary video). Each narration start is its first SRT cue start (except SA-02E and SA-05D, which split a merged cue at the presenter's speech onset); each max_duration runs to the next narration start and the closing runs to the video end. Windows are maxima, not durations to fill. Visual sequence: title slide 0-23.0 s; Foundry agent configuration 23.0-63.5 s; Microsoft Copilot chat 63.5-280.1 s (prompt 1 sent 79.3 s, response 114.4-117.2 s; prompt 2 158.5 s, response 164.8-168.5 s; prompt 3 211.9 s, response 215.1-219.9 s; prompt 4 261.9 s, response 264.9-268.0 s); Foundry agent with Publish menu 280.1-304.6 s; Foundry traces 304.6-311.5 s; trace detail 311.5-327.2 s; architecture slide 327.2 s-end. Voice: MAI-Voice-2.1 with the pinned voice.style happiness at style_degree 0.8, the configuration approved for Contoso Claims v4 (EXPERIMENTAL with Personal Voice: validated by human listening for this use case, not a documented compatibility guarantee). APPROVED (final): the 37 segments were accepted in the first synthesis batch into output\\contoso-sales; assembly produces the untrimmed narrated review named in output_video (v1), and the approved final video is the trimmed v2 (ContosoSalesAgent_PersonalVoice_MAI21_Happiness08_trimmed_v2.mp4, 343.833 s) made from v1 with the cut list manifests/contoso-sales.trim.json (python -m voice_polish trim --cut-list manifests/contoso-sales.trim.json). Production record: productions/contoso-sales.md.",
+  "voice": {
+    "speaker_profile_id_env": "PERSONAL_VOICE_SPEAKER_PROFILE_ID",
+    "base_model": "MAI-Voice-2.1",
+    "style": "happiness",
+    "style_degree": 0.8
+  },
+  "segments": [
+    {
+      "id": "SA-01A",
+      "start": "00:00:00.010",
+      "max_duration": 3.08,
+      "text": "On paper, this looks like a healthy deal.",
+      "required_concepts": [
+        "deal looks healthy on paper"
+      ],
+      "notes": "SRT cue 1. Title slide."
+    },
+    {
+      "id": "SA-01B",
+      "start": "00:00:03.090",
+      "max_duration": 11.541,
+      "text": "It's a $2.4 million opportunity in the proposal stage. The technical evaluation is complete, the proposal is with the customer, and the opportunity is forecast as best case.",
+      "required_concepts": [
+        "$2.4 million opportunity",
+        "proposal stage",
+        "technical evaluation complete",
+        "proposal with the customer",
+        "best case"
+      ],
+      "notes": "SRT cues 2-3. Title slide."
+    },
+    {
+      "id": "SA-01C",
+      "start": "00:00:14.631",
+      "max_duration": 5.12,
+      "text": "The CRM next step focuses on pricing and the path to contract.",
+      "required_concepts": [
+        "CRM next step pricing",
+        "path to contract"
+      ],
+      "notes": "SRT cue 4. Title slide."
+    },
+    {
+      "id": "SA-01D",
+      "start": "00:00:19.751",
+      "max_duration": 3.96,
+      "text": "But is that really where the seller should focus tomorrow?",
+      "required_concepts": [
+        "question whether pricing is actually the priority"
+      ],
+      "notes": "SRT cue 5. The screen cuts to Foundry at 23.0 s; the window runs to the next narration start (23.711 s)."
+    },
+    {
+      "id": "SA-02A",
+      "start": "00:00:23.711",
+      "max_duration": 7.68,
+      "text": "I built this as a prompt agent in Microsoft Foundry, with Foundry managing the runtime and orchestration.",
+      "required_concepts": [
+        "prompt agent",
+        "Microsoft Foundry",
+        "Foundry-managed runtime and orchestration"
+      ],
+      "notes": "SRT cues 6-7. Foundry agent configuration."
+    },
+    {
+      "id": "SA-02B",
+      "start": "00:00:31.391",
+      "max_duration": 12.05,
+      "text": "I provided the instructions, grounded reusable seller guidance through file search, and connected the agent to the Sales Operations API.",
+      "required_concepts": [
+        "instructions",
+        "reusable seller guidance",
+        "file search",
+        "Sales Operations API"
+      ],
+      "notes": "SRT cues 8-9. Foundry agent configuration."
+    },
+    {
+      "id": "SA-02C",
+      "start": "00:00:43.441",
+      "max_duration": 7.201,
+      "text": "That API provides account, opportunity, stakeholder, activity, and deal-specific evidence.",
+      "required_concepts": [
+        "account",
+        "opportunity",
+        "stakeholder",
+        "activity",
+        "deal-specific evidence"
+      ],
+      "notes": "SRT cue 10 (plus the trailing 'account' of cue 9). Foundry agent configuration."
+    },
+    {
+      "id": "SA-02D",
+      "start": "00:00:50.642",
+      "max_duration": 7.3,
+      "text": "The agent brings those sources together to determine what matters most and what the seller should do next.",
+      "required_concepts": [
+        "sources brought together",
+        "what matters most",
+        "what the seller should do next"
+      ],
+      "notes": "First half of SRT cue 11. Foundry agent configuration."
+    },
+    {
+      "id": "SA-02E",
+      "start": "00:00:57.942",
+      "max_duration": 6.303,
+      "text": "I can configure the agent visually in Foundry or manage the same agent through code.",
+      "required_concepts": [
+        "visual configuration in Foundry",
+        "manage through code"
+      ],
+      "notes": "Second half of SRT cue 11; start is the presenter's speech onset after 'should do next' (source pause 57.29-57.94 s). The screen cuts to Microsoft Copilot at 63.5 s."
+    },
+    {
+      "id": "SA-03A",
+      "start": "00:01:04.245",
+      "max_duration": 7.116,
+      "text": "But sellers don't need to come to Foundry. I publish the same agent into Microsoft Copilot and Teams.",
+      "required_concepts": [
+        "sellers don't need to use Foundry directly",
+        "same agent published",
+        "Microsoft Copilot",
+        "Teams"
+      ],
+      "notes": "SRT cues 12-13 (cue 13 is cut off mid-sentence in the source). Microsoft Copilot, empty Contoso Sales Assistant chat."
+    },
+    {
+      "id": "SA-03B",
+      "start": "00:01:11.361",
+      "max_duration": 9.201,
+      "text": "Let's ask: I'm meeting NorthStar tomorrow. What should I focus on to move this deal forward?",
+      "required_concepts": [
+        "meeting NorthStar tomorrow",
+        "what to focus on to move the deal forward"
+      ],
+      "notes": "SRT cues 14-15. Prompt appears in the input at 73.0 s and is sent at 78.2-79.3 s."
+    },
+    {
+      "id": "SA-04A",
+      "start": "00:01:20.562",
+      "max_duration": 8.25,
+      "text": "Notice that I'm not asking for an opportunity summary. I'm asking the agent to decide what matters most right now.",
+      "required_concepts": [
+        "not opportunity summary",
+        "decide what matters now"
+      ],
+      "notes": "SRT cues 16-18. Agent working (79.3-114.4 s)."
+    },
+    {
+      "id": "SA-04B",
+      "start": "00:01:28.812",
+      "max_duration": 12.08,
+      "text": "It can retrieve the opportunity, stakeholders, sales activities, and evidence associated with this specific deal. It can also consult reusable seller and deployment guidance.",
+      "required_concepts": [
+        "opportunity",
+        "stakeholders",
+        "sales activities",
+        "deal-specific evidence",
+        "seller and deployment guidance"
+      ],
+      "notes": "SRT cues 19-20. Agent working."
+    },
+    {
+      "id": "SA-04C",
+      "start": "00:01:40.892",
+      "max_duration": 16.804,
+      "text": "Then it compares the competing signals: pricing, technical fit, security, sponsorship, and operational readiness.",
+      "required_concepts": [
+        "competing signals",
+        "pricing",
+        "technical fit",
+        "security",
+        "sponsorship",
+        "operational readiness"
+      ],
+      "notes": "SRT cues 21-22 (cue 22's 'prioritize the one best supported by the evidence' is not in the editorial target). Agent working until 114.4 s; the response renders 114.4-117.2 s inside this window."
+    },
+    {
+      "id": "SA-05A",
+      "start": "00:01:57.696",
+      "max_duration": 2.08,
+      "text": "Here's the key insight.",
+      "required_concepts": [
+        "key insight"
+      ],
+      "notes": "SRT cue 23. Response 'Primary focus' visible."
+    },
+    {
+      "id": "SA-05B",
+      "start": "00:01:59.776",
+      "max_duration": 14.36,
+      "text": "The CRM says the deal is in proposal, and its recorded next step points toward pricing. But the agent finds stronger evidence that operations acceptance is the immediate risk.",
+      "required_concepts": [
+        "CRM points toward pricing",
+        "operations acceptance is stronger immediate risk"
+      ],
+      "notes": "SRT cue 24."
+    },
+    {
+      "id": "SA-05C",
+      "start": "00:02:14.136",
+      "max_duration": 7.837,
+      "text": "The technical evaluation has already succeeded. Procurement requested a pricing breakdown, and that breakdown was delivered.",
+      "required_concepts": [
+        "technical evaluation succeeded",
+        "pricing breakdown delivered"
+      ],
+      "notes": "SRT cue 25 and the first half of cue 26."
+    },
+    {
+      "id": "SA-05D",
+      "start": "00:02:21.973",
+      "max_duration": 10.484,
+      "text": "Meanwhile, operations has repeatedly raised unresolved concerns about production continuity, MES ownership, rollout, and rollback.",
+      "required_concepts": [
+        "operations concerns repeated and unresolved",
+        "production continuity",
+        "MES ownership",
+        "rollout and rollback"
+      ],
+      "notes": "Second half of SRT cue 26; start is the presenter's speech onset after 'it was delivered' (source pause 141.42-141.97 s)."
+    },
+    {
+      "id": "SA-05E",
+      "start": "00:02:32.457",
+      "max_duration": 6.054,
+      "text": "And Morgan Chen, the vice president of Plant Operations, isn't even invited to tomorrow's meeting.",
+      "required_concepts": [
+        "Morgan Chen",
+        "vice president of Plant Operations",
+        "not invited"
+      ],
+      "notes": "SRT cue 27."
+    },
+    {
+      "id": "SA-05F",
+      "start": "00:02:38.511",
+      "max_duration": 11.174,
+      "text": "So let's challenge the recommendation: Why aren't you telling me to focus on pricing?",
+      "required_concepts": [
+        "challenge the recommendation",
+        "why not focus on pricing"
+      ],
+      "notes": "SRT cue 28. Prompt sent at 158.5 s; the response renders 164.8-168.5 s inside this window."
+    },
+    {
+      "id": "SA-06A",
+      "start": "00:02:49.685",
+      "max_duration": 12.401,
+      "text": "This is where the agent becomes useful, rather than simply informative. It isn't parroting the CRM next-step field. It's comparing competing explanations for the deal risk.",
+      "required_concepts": [
+        "useful rather than informative",
+        "not parroting CRM",
+        "competing explanations"
+      ],
+      "notes": "SRT cues 29-31. Pricing response visible."
+    },
+    {
+      "id": "SA-06B",
+      "start": "00:03:02.086",
+      "max_duration": 13.87,
+      "text": "Pricing has come up. Procurement asked for payment options, but the requested breakdown was delivered. There is no recorded price objection, budget ceiling, required discount, or pricing hold.",
+      "required_concepts": [
+        "pricing has come up",
+        "breakdown delivered",
+        "no recorded price objection",
+        "no budget ceiling",
+        "no required discount",
+        "no pricing hold"
+      ],
+      "notes": "SRT cues 32-34."
+    },
+    {
+      "id": "SA-06C",
+      "start": "00:03:15.956",
+      "max_duration": 8.16,
+      "text": "Operations, on the other hand, has raised specific concerns repeatedly, and those concerns remain unresolved.",
+      "required_concepts": [
+        "operations concerns repeated and unresolved"
+      ],
+      "notes": "SRT cue 35."
+    },
+    {
+      "id": "SA-06D",
+      "start": "00:03:24.116",
+      "max_duration": 7.75,
+      "text": "Pricing may matter later. But based on the evidence available now, it isn't the strongest immediate signal.",
+      "required_concepts": [
+        "pricing may matter later",
+        "not the strongest immediate signal"
+      ],
+      "notes": "SRT cue 36."
+    },
+    {
+      "id": "SA-07A",
+      "start": "00:03:31.866",
+      "max_duration": 9.24,
+      "text": "So what should the seller ask Morgan tomorrow?",
+      "required_concepts": [
+        "what to ask Morgan tomorrow"
+      ],
+      "notes": "SRT cue 37. Prompt sent at 211.9 s; the response renders 215.1-219.9 s inside this window."
+    },
+    {
+      "id": "SA-07B",
+      "start": "00:03:41.106",
+      "max_duration": 10.68,
+      "text": "The agent turns its insight into meeting preparation. These aren't generic discovery questions. They're grounded in issues NorthStar has actually raised:",
+      "required_concepts": [
+        "meeting preparation",
+        "grounded questions",
+        "not generic discovery questions",
+        "issues NorthStar actually raised"
+      ],
+      "notes": "SRT cues 38-40."
+    },
+    {
+      "id": "SA-07C",
+      "start": "00:03:51.786",
+      "max_duration": 16.17,
+      "text": "What level of production interruption is acceptable during deployment? Who owns MES integration, and what must be ready before deployment? What rollback and operational-acceptance criteria must be met before the plan goes live?",
+      "required_concepts": [
+        "production interruption",
+        "MES integration ownership",
+        "deployment readiness",
+        "rollback criteria",
+        "operational acceptance"
+      ],
+      "notes": "SRT cues 41-43. The three grounded questions are one on-screen list, so they share one window."
+    },
+    {
+      "id": "SA-07D",
+      "start": "00:04:07.956",
+      "max_duration": 9.921,
+      "text": "The seller now knows who matters, what needs to be resolved, and which questions could move the opportunity forward.",
+      "required_concepts": [
+        "who matters",
+        "what needs to be resolved",
+        "questions that move the opportunity forward"
+      ],
+      "notes": "SRT cue 44."
+    },
+    {
+      "id": "SA-08A",
+      "start": "00:04:17.877",
+      "max_duration": 11.219,
+      "text": "Finally, let's ask: What outcome should I get from this meeting?",
+      "required_concepts": [
+        "what outcome to get from this meeting"
+      ],
+      "notes": "SRT cue 45. Prompt sent at 261.9 s; the response renders 264.9-268.0 s inside this window."
+    },
+    {
+      "id": "SA-08B",
+      "start": "00:04:29.096",
+      "max_duration": 11.146,
+      "text": "The agent defines what success should look like: agreed acceptance criteria, named owners, and a dated path to operations approval.",
+      "required_concepts": [
+        "acceptance criteria",
+        "named owners",
+        "dated path to operations approval"
+      ],
+      "notes": "SRT cue 46. The screen cuts to Foundry at 280.1 s."
+    },
+    {
+      "id": "SA-09A",
+      "start": "00:04:40.242",
+      "max_duration": 6.64,
+      "text": "Here's another important part of the demo. The seller never needed to come to Foundry.",
+      "required_concepts": [
+        "seller never needed Foundry"
+      ],
+      "notes": "SRT cues 47-48. Foundry agent with the Publish menu."
+    },
+    {
+      "id": "SA-09B",
+      "start": "00:04:46.882",
+      "max_duration": 17.966,
+      "text": "Foundry is where I build, ground, evaluate, manage, and publish the agent. Sellers use that same agent through Microsoft Copilot or Teams.",
+      "required_concepts": [
+        "build, ground, evaluate, manage, and publish in Foundry",
+        "same agent in Microsoft Copilot or Teams"
+      ],
+      "notes": "SRT cues 49-51. Foundry agent with the Publish menu."
+    },
+    {
+      "id": "SA-09C",
+      "start": "00:05:04.848",
+      "max_duration": 6.32,
+      "text": "And because it remains a Foundry-managed agent, the published interactions remain observable.",
+      "required_concepts": [
+        "Foundry-managed agent",
+        "published interactions observable"
+      ],
+      "notes": "SRT cue 52. Foundry traces list appears at 304.6 s."
+    },
+    {
+      "id": "SA-09D",
+      "start": "00:05:11.168",
+      "max_duration": 7.2,
+      "text": "For every interaction, I can see which business systems the agent called and which enterprise guidance shaped its recommendation.",
+      "required_concepts": [
+        "business systems called",
+        "enterprise guidance used",
+        "recommendation",
+        "observability"
+      ],
+      "notes": "SRT cue 53. Trace detail appears at 311.5 s."
+    },
+    {
+      "id": "SA-09E",
+      "start": "00:05:18.368",
+      "max_duration": 9.017,
+      "text": "So even when the seller uses the agent from Microsoft Copilot, I can continue to manage and understand it from Foundry.",
+      "required_concepts": [
+        "used from Microsoft Copilot",
+        "managed and understood from Foundry"
+      ],
+      "notes": "SRT cues 54-55. The architecture slide appears at 327.2 s."
+    },
+    {
+      "id": "SA-10A",
+      "start": "00:05:27.385",
+      "max_duration": 42.47,
+      "text": "This is the Foundry pattern we're demonstrating. Build the agent visually or through code. Ground it in enterprise knowledge. Connect it to business systems. Then publish the same managed agent into the experiences where users already work.",
+      "required_concepts": [
+        "Foundry pattern",
+        "build visually or through code",
+        "enterprise knowledge",
+        "business systems",
+        "publish into user experiences"
+      ],
+      "notes": "Window covers SRT cues 56-62 (architecture slide). Content condenses cues 56-57 and 61 with the summary from cues 65-66, which the editorial target places before the CRM contrast; the repeated architecture walkthrough in cues 58-62 is dropped."
+    },
+    {
+      "id": "SA-10B",
+      "start": "00:06:09.855",
+      "max_duration": 17.578,
+      "text": "The CRM told us where the deal is. The agent helped us understand what actually matters next.",
+      "required_concepts": [
+        "CRM tells where deal is",
+        "agent identifies what matters next"
+      ],
+      "notes": "SRT cues 63-64; window runs to the video end (cues 65-66 are folded into SA-10A)."
+    }
+  ]
+}

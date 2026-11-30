@@ -38,6 +38,7 @@ from .matching import (
 from .report import JSON_REPORT, write_reports
 from .synthesis import SynthesisError, create_synthesizer, synthesize_to_wav
 from .timing import DEFAULT_TOLERANCE_SECONDS, compare_duration
+from .trim import DEFAULT_CRF, DEFAULT_PRESET, TrimError, load_cut_list, trim
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
@@ -480,12 +481,79 @@ def _run_assemble_command(argv: list[str]) -> int:
     return EXIT_OK if result.status == READY else EXIT_FAILED
 
 
+def _trim_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="python -m voice_polish trim",
+        description="Remove frame-aligned dead/static intervals from an assembled review video (non-destructive). "
+        "Video and audio are cut at the same frame boundaries; the retained frames are re-encoded once. Cuts may "
+        "never touch a placed narration clip or a protected range. Never synthesizes or edits the input.",
+    )
+    p.add_argument("--cut-list", type=Path, required=True, help="Cut-list JSON (paths inside are relative to the project folder).")
+    p.add_argument("--out-dir", type=Path, default=None, help="Folder for trim-report.json/.md (default: the output video's folder).")
+    p.add_argument("--ffmpeg", default=None, help=f"ffmpeg executable or its folder (else ${ENV_FFMPEG}, else PATH).")
+    p.add_argument("--crf", type=int, default=DEFAULT_CRF, help="libx264 CRF for the re-encoded video.")
+    p.add_argument("--preset", default=DEFAULT_PRESET, help="libx264 preset.")
+    p.add_argument("--audio-bitrate", default=DEFAULT_AUDIO_BITRATE, help="AAC bitrate for the trimmed audio track.")
+    p.add_argument("--debug", action="store_true", help="Keep the temporary folder.")
+    return p
+
+
+def _run_trim_command(argv: list[str]) -> int:
+    args = _trim_parser().parse_args(argv)
+    try:
+        cut_list = load_cut_list(args.cut_list)
+    except TrimError as exc:
+        print(f"CUT LIST ERROR: {exc}", file=sys.stderr)
+        return EXIT_CONFIG
+
+    def resolve(value: str) -> Path:
+        path = Path(value)
+        return path if path.is_absolute() else PROJECT_DIR / path
+
+    input_video, output = resolve(cut_list.input_video), resolve(cut_list.output_video)
+    out_dir = args.out_dir or output.parent
+    print(f"Trimming {cut_list.project}")
+    print(f"  Cut list:      {args.cut_list}")
+    print(f"  Input video:   {input_video}")
+    print(f"  Output video:  {output}")
+    result = trim(
+        cut_list,
+        input_video=input_video,
+        output=output,
+        assembly_report=resolve(cut_list.assembly_report),
+        out_dir=out_dir,
+        ffmpeg=args.ffmpeg,
+        crf=args.crf,
+        preset=args.preset,
+        audio_bitrate=args.audio_bitrate,
+        debug=args.debug,
+        log=lambda m: print(f"  {m}"),
+    )
+    report = result.report
+    s = report["summary"]
+    print(f"Status:          {result.status}" + (f" ({REVIEW_STATUS})" if result.status == READY else ""))
+    for check in report["validation"]:
+        print(f"  {'PASS' if check['passed'] else 'FAIL'}: {check['name']}" + (f" — {check['detail']}" if check["detail"] else ""))
+    for warning in report["warnings"]:
+        print(f"  WARNING: {warning}")
+    for error in report["errors"]:
+        print(f"  ERROR: {error}", file=sys.stderr)
+    if result.output:
+        print(f"  Output:        {result.output}")
+        print(f"  Duration:      {s['input_duration']}s -> {s['output_duration']}s (removed {s['removed_seconds']}s)")
+    print(f"  Report:        {result.md_report}")
+    print(f"  Report (JSON): {result.json_report}")
+    return EXIT_OK if result.status == READY else EXIT_FAILED
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv and argv[0] == "batch":
         return _run_batch_command(argv[1:])
     if argv and argv[0] == "assemble":
         return _run_assemble_command(argv[1:])
+    if argv and argv[0] == "trim":
+        return _run_trim_command(argv[1:])
     args = _parser().parse_args(argv)
     if args.target is not None and args.target_duration is not None:
         print("ERROR: use either --target (measure only) or --target-duration (matching), not both.", file=sys.stderr)

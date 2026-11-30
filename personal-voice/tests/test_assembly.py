@@ -31,6 +31,7 @@ from voice_polish.assembly import (
     _validate_video,
     assemble,
     default_output_path,
+    manual_review_items,
     write_float_wav,
 )
 from voice_polish.batch import run_batch
@@ -78,6 +79,19 @@ def small_manifest():
 
 
 # --- timeline (no FFmpeg) -----------------------------------------------------------------------
+
+
+def test_manual_review_checklist_follows_the_manifest():
+    with_preserve = manual_review_items(small_manifest())
+    assert with_preserve[0] == "Opening narration (N1)" and "Closing narration (N2)" in with_preserve
+    assert "Transition into preserved original audio P1 (00:00:02.000-00:00:04.000)" in with_preserve
+    narration_only = manual_review_items(
+        parse_manifest(manifest_data(narration("N1", "00:00:00.500", 1.5), narration("N2", "00:00:02.000", 1.5))),
+        ["N2 peaks at 0 dBFS"],
+    )
+    assert not any("preserve" in item.lower() for item in narration_only)
+    assert "Every segment named in Warnings" in narration_only
+    assert not any("SDK" in item or "Trace" in item for item in with_preserve + narration_only)
 
 
 def test_ms_to_samples_is_exact():

@@ -6,8 +6,11 @@ Synthesizes narration with **your Azure Speech Personal Voice** and saves it as 
 - **Phase 2 — duration matching:** fit narration into an available speaking window. Narration that fits keeps its natural rate, with the rest of the window left as silence. Longer narration is sped up by at most 1.10×; anything needing more speed is reported as needing a rewrite.
 - **Phase 3 — batch:** read a JSON narration manifest, synthesize every narration segment with the Phase 2 policy, and write one WAV per segment plus a JSON and Markdown QC report.
 - **Phase 4 — assemble:** build the final video from the original MP4 and the accepted Phase 3 WAVs. The video stream is copied unchanged. The new audio track has the Personal Voice narration at each segment start, the original audio inside preserve segments, and silence everywhere else.
+- **Trim (optional, after human review):** remove clearly dead or static time from a reviewed narrated video, cutting video and audio together, from a cut-list manifest. Narration is never moved, stretched or regenerated.
 
-The tool doesn't rewrite scripts, read SRT files, edit visuals, or normalize loudness.
+The tool doesn't rewrite scripts, read SRT files, or normalize loudness. Apart from removing whole frames in a reviewed trim, it doesn't edit visuals.
+
+Typical workflow: synthesize (`batch`) → assemble an untrimmed narrated review (`assemble`) → human review → optionally `trim` → human review of the trimmed video → record the approved production in `productions/`.
 
 ## How it works
 
@@ -35,6 +38,7 @@ The base model is part of every accepted artifact's identity, so a WAV made with
 
 `manifests/contoso-claims.json` pins `MAI-Voice-2.1` with the `happiness` style at `styledegree` 0.8 (`voice.style`, `voice.style_degree`), and uses conversational spoken-language narration. Its final v4 video was approved; [`productions/contoso-claims.md`](productions/contoso-claims.md) is its production record. Its accepted artifacts are in `output\contoso-claims-mai21-happiness08\`, so pass `--out-dir output\contoso-claims-mai21-happiness08` to `batch` and `assemble` for this manifest. The earlier neutral v3 stays in `output\contoso-claims-mai21\`.
 
+`manifests/contoso-sales.json` uses the same Claims configuration: `MAI-Voice-2.1`, `happiness` at 0.8, and conversational narration. It has 37 segments and no preserve regions, and its accepted artifacts are in the default `output\contoso-sales\`. The approved final video is a trimmed version of its narrated review, made from the cut list in `manifests/contoso-sales.trim.json` (see [Trim after review](#trim-after-review)). [`productions/contoso-sales.md`](productions/contoso-sales.md) is its production record.
 This configuration is preferred only for this Personal Voice and this product-demo narration, based on the listening tests in [`experiments/README.md`](experiments/README.md). The default stays `MAI-Voice-2` with neutral synthesis. Expressive style with Personal Voice was validated by human listening for this workflow, not by documentation (see [Expressive style](#expressive-style-experimental)).
 
 ### Expressive style (experimental)
@@ -160,6 +164,65 @@ Outputs in `--out-dir`:
 A `READY` assembly is reported as `TECHNICALLY_READY_FOR_REVIEW`. Technical checks can't judge how it sounds, so listen to it using the manual-review checklist in the report before treating it as final.
 
 Exit codes: `0` READY, `1` FAILED, `2` invalid manifest.
+
+### Trim after review
+
+Trimming is a separate, non-destructive post-assembly step. Run it only after a human has reviewed the untrimmed narrated video, because only a viewer can judge which static stretches hurt pacing and which waits show real agent behavior.
+
+```powershell
+.venv\Scripts\python.exe -m voice_polish trim --cut-list manifests\contoso-sales.trim.json
+```
+
+| Option | Default |
+|---|---|
+| `--out-dir` | The output video's folder. `trim-report.json` and `trim-report.md` are written here. |
+| `--ffmpeg` | `VOICE_POLISH_FFMPEG`, else `PATH` |
+| `--crf`, `--preset` | `16`, `slow` (libx264) |
+| `--audio-bitrate` | `192k` AAC |
+| `--debug` | Keep the temporary folder |
+
+**Cut list.** A JSON file, tracked in `manifests/`. All its paths are relative to `personal-voice/`; don't put machine-specific absolute paths in it.
+
+| Field | Meaning |
+|---|---|
+| `project` | The project name |
+| `input_video`, `assembly_report` | The reviewed narrated MP4 and its READY assembly report. The assembly report supplies every placed narration clip. |
+| `output_video` | A new file. It must differ from the input; the input is never modified. |
+| `fps` | The input's constant frame rate |
+| `cuts[]` | `id`, `original_range` (the reviewed candidate range), `remove_start` and `remove_end` (the exact frame-aligned interval removed, in input seconds), `reason`. Optional: `retained_pause_intent`, `note`. |
+| `protected[]` | `start`, `end`, `reason`: ranges that must never be removed, such as agent-processing waits, responses appearing, or a meaningful transition |
+| `expected_input_duration`, `expected_output_duration` | Optional. Checked to within half a frame. |
+| `checkpoints[]`, `description`, `status`, `retained_pause_policy`, `validation_policy` | Optional, descriptive |
+
+**Planning.** Each cut is snapped to whole frames. The plan fails before anything is written if a cut:
+- overlaps another cut;
+- touches any placed narration clip, including its service padding;
+- touches a protected range;
+- leaves less than 0.5 s of pause between speech;
+- removes audio that isn't digitally silent.
+
+**Timestamp shifting.** Each cut removes `n` frames, so everything after it moves earlier by `n ÷ fps` seconds. The shift accumulates across cuts. Each narration clip keeps its offset relative to the video under it: new start = original start − the total length of all cuts before it. The report maps every segment's original start to its new start.
+
+**Why re-encode.** Stream copy can only cut at keyframes, and screen recordings often have keyframes several seconds apart. A copied cut would land at the wrong frame or leave timestamp gaps. So the retained frames are re-encoded once instead:
+- H.264 Main, CRF 16, yuv420p, constant frame rate, BT.709, with timestamps regenerated as N ÷ fps;
+- audio cut at the same frame boundaries (sample-exact) and re-encoded as AAC.
+
+Validation compares every output frame with its intended input frame (PSNR), so a fidelity loss or a frame-mapping error fails the trim.
+
+**Validation.** The output is written to a temporary file and replaces the target only if every check passes. The checks cover:
+- stream layout, frame count, resolution, pixel format and frame rate;
+- video and audio duration, and the expected durations;
+- contiguous timestamps, with no gaps, duplicates or drift;
+- per-frame PSNR of at least 35 dB;
+- every narration clip found within 1 ms of its shifted time and intact (correlation of at least 0.9);
+- retained gaps still silent;
+- the input file byte-identical before and after.
+
+Joins where more than 1% of pixels change are reported as warnings for human review. The report also lists each cut's new join timestamp and the review checkpoints, so you can inspect every transition.
+
+Exit codes: `0` READY (`TECHNICALLY_READY_FOR_REVIEW`), `1` FAILED, `2` invalid cut list.
+
+Example: `manifests/contoso-sales.trim.json` and [`productions/contoso-sales.md`](productions/contoso-sales.md). Five cuts removed 43.6 s of static time. The cut list protects the real agent-processing waits.
 
 ### Duration matching (Phase 2)
 
@@ -405,7 +468,15 @@ The offline tests cover:
 - Duration matching with fake voices: accepting short narration at 1.0× with unused window, speech that fits while WAV padding exceeds the window, a real spoken overrun, never slowing down, conservative speed-up, the 1.10× quality limit and `REWRITE_REQUIRED`, rate planning, nondeterministic durations, failure to converge, max attempts, an invalid speaker profile, and keeping a previous output.
 - Manifest parsing and validation, batch processing (all accepted, mixed, failed and stopped, existing-WAV preservation, cleanup), rewrite diagnostics, required concepts in reports, JSON and Markdown reports, overall statuses, and the `batch` command, including an offline run of the full Contoso Air manifest, plus accepted-audio reuse (unchanged reuse, regeneration on text, voice, file, window or rate-limit changes, `--regenerate`, adoption from a previous report, and keeping the old artifact when regeneration is rejected).
 - CLI modes and exit codes.
-- Video assembly (`tests\test_assembly.py`): timeline calculation, narration placement, padded WAVs (padding into free time, trimmed only at the next segment or the video end, rejection of a real spoken overrun, a READY end-to-end assembly with padded WAVs that leaves the preserve region untouched), base-model mismatch, preserve copying, silence, boundary fades, no presenter leakage, FFmpeg argument lists and error handling, and duration and video-property validation. End-to-end tests build a 6-second synthetic MP4 and fake Phase 3 artifacts. They cover READY and non-READY batches, a missing video, a missing or changed WAV, missing FFmpeg, temporary-file cleanup, existing-output safety, reports, and READY and FAILED statuses. These tests are skipped when FFmpeg isn't available.
+- Video assembly (`tests\test_assembly.py`): timeline calculation, narration placement, padded WAVs (padding into free time, trimmed only at the next segment or the video end, rejection of a real spoken overrun, a READY end-to-end assembly with padded WAVs that leaves the preserve region untouched), base-model mismatch, preserve copying, silence, boundary fades, no presenter leakage, FFmpeg argument lists and error handling, and duration and video-property validation. End-to-end tests build a 6-second synthetic MP4 and fake Phase 3 artifacts. They cover READY and non-READY batches, a missing video, a missing or changed WAV, missing FFmpeg, temporary-file cleanup, existing-output safety, reports, and READY and FAILED statuses. These tests are skipped when FFmpeg isn't available. The tests also check that the manual-review checklist follows the manifest.
+- Trimming (`tests\test_trim.py`):
+  - cut-list parsing and rejection of invalid cut lists, including missing reasons and ranges, and unaligned, overlapping or out-of-range cuts;
+  - planning failures: cuts into narration or protected ranges, and too little retained pause;
+  - cumulative timestamp shifting and the narration mapping;
+  - expected-duration enforcement and failure reports;
+  - an end-to-end trim of a narrated MP4 assembled from fake Phase 3 artifacts. A silent gap is removed, and the test checks the frame count, the shifted narration times, the reports, and that the input is unchanged. A cut into narration or a protected range fails without writing an output.
+
+  The end-to-end trim tests are skipped when FFmpeg isn't available.
 
 The live tests synthesize the baseline sentence and three Contoso Air demo cases (4 s, 10 s, and 12 s windows) with your Personal Voice. The duration-matching outputs and attempt files are kept in `output\live\` so you can listen to them.
 
