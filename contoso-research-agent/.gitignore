@@ -1,0 +1,23 @@
+# Local configuration and secrets - never commit
+.env
+.env.*
+!.env.example
+.foundry-state.json
+*.foundry-state.json
+
+# Live bake-off artifacts (contain conversation/response/vector-store IDs and raw web output)
+evaluation/results/
+evaluation/raw/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

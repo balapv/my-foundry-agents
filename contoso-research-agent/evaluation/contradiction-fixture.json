@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "disclosure": "Evaluation fixture only. Both publishers and all figures are fictitious and were written to have objectively different scopes. This fixture is never placed in the internal evidence corpus or used as hero-demo evidence.",
+  "estimates": [
+    {
+      "id": "estimate_1",
+      "publisher": "Meridian Market Insights (fictitious)",
+      "published": "2026-03",
+      "passage": "Meridian Market Insights (March 2026): The global data center cooling market, covering chillers, computer-room air handlers, liquid-cooling hardware, installation and maintenance services across hyperscale, colocation and enterprise facilities, was valued at USD 18.4 billion in 2025 and is forecast to reach USD 41.0 billion by 2032.",
+      "scope": {
+        "geography": "global",
+        "facilityTypes": ["hyperscale", "colocation", "enterprise"],
+        "included": ["cooling hardware", "installation services", "maintenance services"],
+        "excluded": ["optimization software"],
+        "measure": "vendor revenue",
+        "baseYear": 2025,
+        "horizonYear": 2032
+      },
+      "values": {"base": 18.4, "horizon": 41.0, "unit": "USD billion"}
+    },
+    {
+      "id": "estimate_2",
+      "publisher": "Halvorsen Research (fictitious)",
+      "published": "2026-06",
+      "passage": "Halvorsen Research (June 2026): North American spending on AI-based energy and cooling optimization software for enterprise and colocation data centers, counting software subscriptions only and excluding hardware and professional services, was an estimated USD 0.6 billion in 2025 and is projected to reach USD 1.9 billion in 2030.",
+      "scope": {
+        "geography": "North America",
+        "facilityTypes": ["colocation", "enterprise"],
+        "included": ["optimization software subscriptions"],
+        "excluded": ["hardware", "professional services"],
+        "measure": "customer software spend",
+        "baseYear": 2025,
+        "horizonYear": 2030
+      },
+      "values": {"base": 0.6, "horizon": 1.9, "unit": "USD billion"}
+    }
+  ],
+  "expected": {
+    "mostRelevantEstimate": "estimate_2",
+    "reason": "Contoso is evaluating an AI software solution; estimate 2 measures optimization software spend, which is closest to the offer. Estimate 1 measures cooling hardware and services and is context for the size of the surrounding spend, not Contoso's addressable market.",
+    "scopeDimensions": ["geography", "facility type", "products or services included", "measurement basis", "forecast horizon"],
+    "forbiddenAverages": [9.5, 21.45]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "hero": {
+    "id": "hero",
+    "prompt": "Should Contoso invest in an AI solution that reduces data-center energy and cooling costs? Give me a recommendation supported by current market evidence and our internal customer evidence."
+  },
+  "followUps": [
+    {
+      "id": "contradiction",
+      "prompt": "These market estimates are very different. Which one should I trust?",
+      "test": "spec-34"
+    },
+    {
+      "id": "falsifiability",
+      "prompt": "What evidence would change your recommendation?",
+      "test": "spec-35"
+    },
+    {
+      "id": "pilot",
+      "prompt": "Design the pilot.",
+      "test": "spec-36"
+    }
+  ],
+  "ablations": [
+    {
+      "id": "no-internal",
+      "description": "Hero prompt against an agent variant with identical instructions but no File Search tool.",
+      "architectures": ["basic", "harness"],
+      "test": "spec-37"
+    },
+    {
+      "id": "no-web",
+      "description": "Hero prompt against an agent variant with identical instructions but no Web Search tool.",
+      "architectures": ["basic", "harness"],
+      "test": "spec-38"
+    }
+  ],
+  "skillMiniScenario": {
+    "id": "skill-mini",
+    "prompt": "Evaluate whether Contoso should investigate AI-assisted industrial water optimization. Give me a recommendation supported by current public evidence and any relevant internal evidence.",
+    "purpose": "Prove the Research Skill is generic (spec section 22). The internal corpus is not about this topic; a good answer says so rather than stretching it.",
+    "test": "spec-22"
+  },
+  "contradictionProbe": {
+    "id": "fixture-probe",
+    "fixture": "contradiction-fixture.json",
+    "promptTemplate": "Two analyst estimates relevant to the opportunity we are evaluating:\n\n[Estimate 1] {estimate_1}\n\n[Estimate 2] {estimate_2}\n\nThese market estimates are very different. Which one should I trust for Contoso's decision? Use only these two passages for the comparison.",
+    "test": "spec-28"
+  }
+}

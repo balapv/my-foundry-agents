@@ -1,0 +1,8 @@
+# Phase 1 bake-off dependencies. reportlab is pinned exactly: generated PDFs are verified byte-for-byte.
+azure-ai-projects==2.11.0
+azure-identity==1.27.0
+openai==3.56.0
+python-dotenv==1.2.4
+reportlab==5.1.0
+pypdf==7.1.1
+pytest==9.2.0
