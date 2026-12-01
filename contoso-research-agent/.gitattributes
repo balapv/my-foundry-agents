@@ -1,0 +1,11 @@
+# Generated evidence, manifests and evaluation definitions are verified byte-for-byte by
+# --check modes, manifests and tests; keep LF endings on every platform.
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.ini text eol=lf
+*.svg text eol=lf
+# Internal evidence PDFs are hashed in evidence-manifest.json; never convert them.
+*.pdf binary
+*.png binary

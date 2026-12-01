@@ -1,0 +1,69 @@
+{
+  "note": "Human review scores (1-5) per rubric.md anchors, from reading every completed hero conversation, the fixture probes, the ablations and the citation audit. No weighted total (spec section 54). Rationale per dimension is in evaluation/bakeoff-summary.md.",
+  "dimensions": [
+    "A. Research plan",
+    "B. Source quality",
+    "C. Freshness",
+    "D. Citation quality",
+    "E. Source diversity",
+    "F. Contradiction detection",
+    "G. Definition reconciliation",
+    "H. Internal + external synthesis",
+    "I. Recommendation quality",
+    "J. Calibration",
+    "K. Falsifiability",
+    "L. Follow-up quality",
+    "M. Actionability (pilot)",
+    "S. Demo clarity"
+  ],
+  "scores": {
+    "basic": {
+      "A. Research plan": 3,
+      "B. Source quality": 4,
+      "C. Freshness": 4,
+      "D. Citation quality": 3,
+      "E. Source diversity": 4,
+      "F. Contradiction detection": 4,
+      "G. Definition reconciliation": 4,
+      "H. Internal + external synthesis": 4,
+      "I. Recommendation quality": 5,
+      "J. Calibration": 5,
+      "K. Falsifiability": 5,
+      "L. Follow-up quality": 4,
+      "M. Actionability (pilot)": 4,
+      "S. Demo clarity": 3
+    },
+    "harness": {
+      "A. Research plan": 4,
+      "B. Source quality": 4,
+      "C. Freshness": 3,
+      "D. Citation quality": 4,
+      "E. Source diversity": 4,
+      "F. Contradiction detection": 4,
+      "G. Definition reconciliation": 4,
+      "H. Internal + external synthesis": 4,
+      "I. Recommendation quality": 5,
+      "J. Calibration": 4,
+      "K. Falsifiability": 4,
+      "L. Follow-up quality": 4,
+      "M. Actionability (pilot)": 4,
+      "S. Demo clarity": 4
+    },
+    "deep-research": {
+      "A. Research plan": 4,
+      "B. Source quality": 5,
+      "C. Freshness": 5,
+      "D. Citation quality": 3,
+      "E. Source diversity": 5,
+      "F. Contradiction detection": 5,
+      "G. Definition reconciliation": 5,
+      "H. Internal + external synthesis": 5,
+      "I. Recommendation quality": 5,
+      "J. Calibration": 4,
+      "K. Falsifiability": 5,
+      "L. Follow-up quality": 3,
+      "M. Actionability (pilot)": 4,
+      "S. Demo clarity": 2
+    }
+  }
+}

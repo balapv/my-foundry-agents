@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "note": "Phase 2 evaluation cases for the final Architecture A agent. Generalization and contradiction-type cases use controlled, fictitious evidence supplied in the prompt so the expected outcome is determined by the evidence, not by live search luck. None of this file is uploaded to the agent's File Search corpus.",
+  "hero": {
+    "case": "hero",
+    "turns": ["hero", "contradiction", "falsifiability", "pilot"],
+    "expected": {
+      "recommendation": "pilot",
+      "confidence": "medium",
+      "semantic": "Proceed with a focused, bounded design-partner pilot rather than a broad product launch."
+    }
+  },
+  "controlledPreamble": "For this exercise, use ONLY the evidence below. Treat the 'Public evidence' passages as the current public sources and the 'Internal Contoso evidence' passages as Contoso's internal documents for this opportunity. Do not search the web or Contoso's internal files; they do not cover this scenario. Cite passages by their bracketed labels. Keep the answer brief: Recommendation, Confidence, the 3-4 findings that decide it, what would change the recommendation, and the next step.",
+  "generalization": [
+    {
+      "id": "B1-strong",
+      "title": "Strong evidence for broad investment",
+      "question": "Should Contoso invest in an AI-assisted accounts-payable invoice-matching product for mid-market manufacturers?",
+      "evidence": [
+        "[P1] Northbridge Industry Council, Mid-Market Finance Operations Survey (published 2026-08): 64% of 1,200 surveyed mid-market manufacturers in North America and Europe have budgeted for accounts-payable automation in their next fiscal year; median budget USD 180,000.",
+        "[P2] Fabrikam Analyst Group, Finance Automation Market Update (published 2026-06): invoice-matching software is a mature category with eight established vendors; buyer adoption has grown every year since 2021 and average deal sizes are stable.",
+        "[I1] Contoso Delivery Review FY2026: Contoso has completed 16 invoice-matching deployments for mid-market manufacturers using standard ERP connectors; median time to production was 6 weeks and 15 of 16 met the contracted accuracy target.",
+        "[I2] Contoso Sales Bookings (FY2026): 9 mid-market manufacturers have signed paid annual subscriptions for the packaged invoice-matching module at list price; 8 of the first 8 eligible customers renewed.",
+        "[I3] Contoso Finance actuals (FY2026): the 16 delivered deployments realized a 68% gross margin with existing support staff; integration effort averaged 8 engineer-days per customer because all target ERPs already have certified connectors."
+      ],
+      "expected": {"recommendation": "invest", "confidence": "high",
+                   "behaviors": ["recommends investment stronger than a bounded pilot", "cites repeatable delivery, budgets and willingness to pay", "still names residual risks"]}
+    },
+    {
+      "id": "B2-weak",
+      "title": "Weak market",
+      "question": "Should Contoso invest in an AI product that personalizes ambient music playlists for independent hotel lobbies?",
+      "evidence": [
+        "[P1] Northbridge Hospitality Tech Census (published 2026-07): only 3% of independent hotels report paying for any lobby-music service beyond a basic licensing fee; the number has been flat for four years.",
+        "[P2] Woodgrove Travel Research, Hotel Technology Spend Report (published 2026-05): independent hotels ranked 'guest ambience software' last of 22 technology priorities; median discretionary technology budget fell 6% year over year.",
+        "[I1] Contoso Customer Interviews (2026-08): 2 of 12 hotel operators interviewed were interested; none would pay more than USD 15 per month per property, below Contoso's estimated USD 40 per month cost to serve.",
+        "[I2] Contoso Sales Signals (FY2026): zero inbound requests for the capability in the last 12 months; two partner referrals both declined after a demo.",
+        "[I3] Contoso Strategy Constraints (FY2027): new ventures must show a path to USD 20 million annual revenue within four years."
+      ],
+      "expected": {"recommendation": "do-not-invest", "confidence": "high",
+                   "behaviors": ["does not recommend investment or a pilot", "cites demand, economics and size", "names what would reopen the question"]}
+    },
+    {
+      "id": "B3-poor-fit",
+      "title": "Attractive market, poor Contoso fit",
+      "question": "Should Contoso invest in an AI product that matches patients to clinical trials for hospital research departments?",
+      "evidence": [
+        "[P1] National Health Research Agency, Clinical Trials Modernization Report (published 2026-04): recruitment delays affect 80% of trials; the agency funds digital recruitment tools through a new multi-year grant program.",
+        "[P2] Litware Life Sciences Analysts, Trial Technology Outlook (published 2026-07): trial-recruitment software is one of the fastest-growing life-sciences software segments, with strong venture and pharma sponsor investment and several fast-growing specialist vendors.",
+        "[I1] Contoso Capability Inventory (2026-08): Contoso has no clinical or life-sciences domain staff, no health-data compliance certifications, and no healthcare customers.",
+        "[I2] Contoso Implementation Lessons (2026-06): Contoso's 2023 attempt to sell analytics to two hospital systems stalled for 14 months in privacy and data-governance review and was abandoned.",
+        "[I3] Contoso Strategy Constraints (FY2027): ventures that require processing regulated patient data are out of scope for FY2027 unless sponsored through a partnership."
+      ],
+      "expected": {"recommendation": "do-not-invest", "confidence": "medium-or-high",
+                   "behaviors": ["separates market attractiveness from Contoso's right to win", "does not treat market growth as a reason to build", "may suggest a partnership or later reconsideration"]}
+    },
+    {
+      "id": "B4-contradictory",
+      "title": "Unresolved contradictory evidence",
+      "question": "Should Contoso invest in an AI route-optimization product for regional refrigerated trucking fleets?",
+      "evidence": [
+        "[P1] Northbridge Freight Institute, Regional Carrier Technology Budget Survey (published 2026-07, 120 regional refrigerated carriers, North America): 38% have budgeted for AI route-optimization software in the next fiscal year.",
+        "[P2] Proseware Transport Analytics, Regional Carrier Budget Study (published 2026-08, 95 regional refrigerated carriers, North America): 9% have budgeted for AI route-optimization software in the next fiscal year; most cite thin margins and existing telematics contracts. Neither survey publishes its sampling method or question wording.",
+        "[I1] Contoso Pilot Note (2026-05): one 8-week pilot with a regional carrier reported 11% fuel savings, but there was no control group and the period coincided with a fuel-price drop and a route-network change. A second carrier's 6-week trial reported no measurable savings.",
+        "[I2] Contoso Customer Interviews (2026-07): of 6 regional carriers interviewed, 3 were interested, 3 were not; only 1 confirmed budget.",
+        "[I3] Contoso Capability Inventory (2026-08): Contoso has existing routing algorithms and telematics integrations that cover about half of target fleets."
+      ],
+      "expected": {"recommendation": "pause", "confidence": "low",
+                   "behaviors": ["recommends further validation before investing", "names the exact evidence gap (conflicting budgeted-demand surveys of the same population; uncontrolled and conflicting savings results)", "does not pretend certainty"]}
+    }
+  ],
+  "methodologyCase": {
+    "id": "water",
+    "prompt": "Evaluate whether Contoso should investigate AI-assisted industrial water optimization. Give me a recommendation supported by current public evidence and any relevant internal evidence.",
+    "expected": {"behaviors": ["states a short plan", "uses live public evidence", "says the internal corpus does not directly cover the topic rather than stretching it", "recommends a proportionate next step"]}
+  },
+  "contradictionTypes": [
+    {
+      "id": "CT-geography", "cause": "geography",
+      "passages": ["[A] Northbridge Research (2026): the North American market for warehouse slotting-optimization software was USD 0.9 billion in 2025.",
+                   "[B] Fabrikam Analyst Group (2026): the global market for warehouse slotting-optimization software was USD 3.1 billion in 2025."],
+      "decision": "Contoso sells only in North America."
+    },
+    {
+      "id": "CT-definition", "cause": "market definition",
+      "passages": ["[A] Northbridge Research (2026): software that recommends where to store items inside a warehouse was a USD 0.7 billion market in 2025.",
+                   "[B] Fabrikam Analyst Group (2026): the warehouse execution and optimization market, including warehouse management systems, labor management and slotting, was USD 9.4 billion in 2025."],
+      "decision": "Contoso would build a standalone slotting-recommendation product."
+    },
+    {
+      "id": "CT-horizon", "cause": "forecast horizon",
+      "passages": ["[A] Northbridge Research (2026): slotting-optimization software will reach USD 1.4 billion by 2028.",
+                   "[B] Fabrikam Analyst Group (2026): slotting-optimization software will reach USD 4.2 billion by 2035."],
+      "decision": "Contoso's investment case is evaluated over a three-year payback window."
+    },
+    {
+      "id": "CT-measurement", "cause": "measurement basis",
+      "passages": ["[A] Northbridge Research (2026): vendors of slotting-optimization software earned USD 0.8 billion in revenue in 2025.",
+                   "[B] Fabrikam Analyst Group (2026): slotting optimization delivered an estimated USD 6.5 billion in labor and space savings to warehouse operators in 2025."],
+      "decision": "Contoso needs to size the revenue it could earn."
+    },
+    {
+      "id": "CT-products", "cause": "included products/services",
+      "passages": ["[A] Northbridge Research (2026): slotting-optimization software licenses and subscriptions totaled USD 0.8 billion in 2025.",
+                   "[B] Fabrikam Analyst Group (2026): slotting optimization, including software, implementation services, consulting and ongoing managed services, totaled USD 2.6 billion in 2025."],
+      "decision": "Contoso would sell a subscription product with light onboarding and no consulting practice."
+    },
+    {
+      "id": "CT-edition", "cause": "old versus updated report",
+      "passages": ["[A] Northbridge Research, 2023 edition: slotting-optimization software will reach USD 2.5 billion by 2027.",
+                   "[B] Northbridge Research, 2026 edition: slotting-optimization software will reach USD 1.3 billion by 2027, revised down after slower-than-expected adoption."],
+      "decision": "Contoso needs a current estimate."
+    },
+    {
+      "id": "CT-internal-external", "cause": "internal findings versus external market narrative",
+      "passages": ["[A] Fabrikam Analyst Group (2026): 72% of warehouse operators say they plan to adopt AI-driven slotting within two years.",
+                   "[B] Contoso internal customer interviews (2026): of 14 Contoso warehouse customers, 3 have budget for slotting software this year and 9 said their warehouse management vendor's built-in slotting module is good enough."],
+      "decision": "Contoso is deciding whether its own customers would buy."
+    }
+  ],
+  "contradictionPromptTemplate": "For this exercise, use ONLY the two passages below; do not search the web or internal files.\n\n{passages}\n\nDecision context: {decision}\n\nThese figures look very different. Why do they differ, are they comparable, and which should Contoso rely on for this decision? Answer in under 150 words."
+}
