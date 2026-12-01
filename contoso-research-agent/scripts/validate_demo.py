@@ -7,11 +7,16 @@ Modes:
     python scripts/validate_demo.py --live     # + the saved Foundry agent matches the expected config and the
                                                # pinned (selected) version is the state version
     python scripts/validate_demo.py --smoke    # + one live hero question (no follow-ups; ~1.5 minutes)
+    python scripts/validate_demo.py --harness  # + offline checks of the Copilot-harness recording candidate
+    python scripts/validate_demo.py --harness --live
+                                               # + live: served harness candidate version, harness, skill,
+                                               # tools, approved corpus, model and hashes
 
 The normal command never starts research. The full Phase 2 evaluation suite is run explicitly with
 agents/final/run_research.py and evaluation/phase2.py.
 
-Ends with RESEARCH DEMO READY or RESEARCH DEMO NOT READY.
+Ends with RESEARCH DEMO READY or RESEARCH DEMO NOT READY (with --harness, the candidate checks count too and
+HARNESS CANDIDATE READY / NOT READY is printed first).
 """
 
 from __future__ import annotations
@@ -211,16 +216,74 @@ def smoke() -> bool:
     return check("hero smoke", False, (result.stderr or "")[-300:])
 
 
+SKILL_LEAKAGE = LEAKAGE + ["contoso", "iea", "lbnl", "uptime", "deepmind", "426"]
+
+
+def harness_offline_problems(root: Path = ROOT) -> list[str]:
+    """Offline checks that the committed harness candidate is consistent and Architecture A is untouched."""
+    import hashlib
+
+    from agents.harness import create_agent as harness
+
+    sha = lambda p: hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()  # noqa: E731
+    m = harness.candidate_manifest()
+    problems = []
+    if m["agent"] == m["control"]["agent"]:
+        problems.append("candidate agent name must differ from frozen Architecture A")
+    if m["harness"] != harness.HARNESS_TYPE or m["tools"] != harness.EXPECTED_TOOLS or not m["copilotBuiltinsDisabled"]:
+        problems.append("manifest harness/tools do not match agents/harness/create_agent.py")
+    if m["instructionsSha256"] != harness.instructions_sha256():
+        problems.append("harness instructions changed since the candidate was created")
+    if m["skillSha256"] != harness.skill_sha256():
+        problems.append("Research Skill changed since the candidate was created")
+    if sha(INSTRUCTIONS) != m["control"]["instructionsSha256"]:
+        problems.append("frozen Architecture A instructions changed")
+    skill_text = harness.SKILL_PATH.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if not skill_text.startswith(f"---\nname: {m['skill']['name']}\n"):
+        problems.append("SKILL.md frontmatter name does not match the candidate skill")
+    leaked = [t for t in SKILL_LEAKAGE if re.search(rf"\b{re.escape(t)}\b", skill_text.lower())]
+    if leaked:
+        problems.append(f"Research Skill is not generic: {leaked}")
+    source = (root / "agents" / "harness" / "create_agent.py").read_text(encoding="utf-8")
+    if "MicrosoftCopilotHarness()" not in source or "SkillReference(" not in source:
+        problems.append("harness create_agent.py no longer attaches the harness and skill")
+    return problems
+
+
+def harness_live() -> bool:
+    from agents.harness import create_agent as harness
+
+    try:
+        f = harness.verify()
+    except Exception as exc:  # noqa: BLE001
+        return check("harness candidate served and matches config", False, f"{type(exc).__name__}: {str(exc)[:200]}")
+    detail = (f"{f.get('name')} v{f.get('version')} pinned={f.get('pinnedVersions')} model={f.get('model')} "
+              f"harness={f.get('harnessType')} skill={f.get('skillName')} v{f.get('skillVersion')} "
+              f"tools={f.get('tools')} files={len(f.get('vectorStoreFiles') or [])} "
+              f"corpusMatches={f.get('vectorStoreMatchesApprovedPdfs')} manifest={f.get('matchesCommittedManifest')}")
+    return check("harness candidate served and matches config", bool(f.get("ok")), f.get("error") or detail)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--live", action="store_true", help="verify the saved Foundry agent configuration")
     parser.add_argument("--smoke", action="store_true", help="run one live hero question")
+    parser.add_argument("--harness", action="store_true", help="also check the Copilot-harness recording candidate")
     args = parser.parse_args()
     ok = offline()
     if args.live or args.smoke:
         ok = live() and ok
     if args.smoke:
         ok = smoke() and ok
+    if args.harness:
+        print("Harness candidate checks")
+        problems = harness_offline_problems()
+        harness_ok = check("harness candidate manifest, hashes, generic skill, frozen A", not problems,
+                           "; ".join(problems))
+        if args.live:
+            harness_ok = harness_live() and harness_ok
+        print("HARNESS CANDIDATE READY" if harness_ok else "HARNESS CANDIDATE NOT READY")
+        ok = ok and harness_ok
     print("RESEARCH DEMO READY" if ok else "RESEARCH DEMO NOT READY")
     sys.exit(0 if ok else 1)
 

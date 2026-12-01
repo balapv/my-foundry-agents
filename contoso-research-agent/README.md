@@ -102,7 +102,7 @@ it is not developed further in Phase 2. C remains a benchmark only and is not pa
 | | Architecture | Where |
 |---|---|---|
 | A | Basic Foundry prompt agent + Web Search + File Search (**selected**; Phase 1 version) | `agents/basic/`, final: `agents/final/` |
-| B | Prompt agent + Microsoft Copilot harness + Web Search + Research Skill + File Search | `agents/harness/`, `skills/research/` (not selected; potential future variant) |
+| B | Prompt agent + Microsoft Copilot harness + Web Search + Research Skill + File Search | `agents/harness/`, `skills/research/` (not selected in the bake-off; potential future variant; see the promotion candidate below) |
 | C | Direct deep-research benchmark: Responses API, background mode, high reasoning, Web Search + File Search | `benchmarks/deep_research.py` (benchmark only) |
 
 The classic Deep Research tool is not used. Its `o3-deep-research` model is retired; Architecture C uses the
@@ -110,6 +110,26 @@ current guidance of running deep research on the GA Responses API with the lates
 
 Each architecture keeps its own create/run code so that what it actually requires stays visible. Only plumbing
 (environment, vector-store upload, response parsing, result files) is shared in `agents/common.py`.
+
+## Copilot harness recording candidate (promotion pass)
+
+Architecture A (v4, tag `research-agent-v1`) remains the frozen, validated baseline and fallback. A separate
+promotion pass evaluates whether Architecture B can become the **recorded** demo architecture as a deliberate
+product-demonstration choice; it does not change the bake-off result. The candidate is a new version of the
+harness agent only. Its committed identity (agent, version, model, harness, tools, skill, hashes; no runtime
+IDs) is `agents/harness/candidate.json`; previous B instructions and skill are kept in `history/` folders.
+The candidate uses its own vector store built from the six approved PDFs. The Phase 1 B variants keep their
+original store and are history only. Results and the A-vs-B comparison are in
+`evaluation/harness-promotion.md`. The demo package in `demo/` still describes Architecture A.
+
+```powershell
+.venv\Scripts\python.exe agents\harness\create_agent.py --candidate   # new version of the main harness agent
+.venv\Scripts\python.exe agents\harness\create_agent.py --pin         # after validation only
+.venv\Scripts\python.exe agents\harness\create_agent.py --verify      # live: served candidate matches config
+.venv\Scripts\python.exe agents\harness\run_research.py --label promo-hero-1 --candidate
+.venv\Scripts\python.exe scripts\validate_demo.py --harness           # offline candidate checks
+.venv\Scripts\python.exe scripts\validate_demo.py --harness --live    # + live A and candidate verification
+```
 
 ## Layout
 

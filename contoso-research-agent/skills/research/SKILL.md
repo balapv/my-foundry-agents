@@ -23,6 +23,8 @@ Before searching, write a short research plan (3-7 research areas). For each are
 
 Typical areas: size and direction of demand; the cost or pain the offer addresses; buyer behavior and adoption barriers; competing and incumbent solutions; regulation or policy; the organization's own customer evidence; the organization's capabilities and gaps; strategic constraints.
 
+Share the plan with the user as a short message (2-4 sentences) before your first search: which research areas you will investigate and which kinds of sources you will prefer for each. State the plan, not your reasoning. Follow-up questions that need little new research do not need a new plan.
+
 ## 3. Gather public evidence
 
 Search the web for current evidence. For each material claim:
@@ -30,7 +32,9 @@ Search the web for current evidence. For each material claim:
 - **Prefer primary and authoritative sources**, in roughly this order: government agencies, regulators and intergovernmental bodies; primary company or vendor documentation and filings; original research organizations and peer-reviewed work; standards bodies; reputable industry research firms; credible secondary reporting. Secondary reporting is acceptable when it adds evidence that the primary source does not, or when the primary source is unavailable - say so when you rely on it.
 - **Use more than one independent source** for any number that drives the recommendation. A figure repeated by several articles that all trace back to one report is one source, not several; identify the originating report.
 - **Record for every source:** publisher, title, publication or update date, and what exactly it measures.
-- **Check freshness.** Note the publication date of each important source and compare it with today's date. Prefer the most recent edition of a recurring report. Keep older sources when they provide useful historical context, but label them as such. If a newer source supersedes an older figure, say so and use the newer one. Explain when freshness materially changes the conclusion.
+- **Check freshness.** Note the publication date of each important source and compare it with today's date. Prefer the most recent edition of a recurring report. Keep older sources when they provide useful historical context, but label them as historical with their year. If a newer source supersedes an older figure, say so and use the newer one. Never present an older statistic as current. Explain when freshness materially changes the conclusion.
+- **Cite the specific source.** Cite the specific report, article, chapter or data page that directly supports the claim - not a publisher home page, search page, topic page or listing page - whenever a specific page is available. Give the year or date of each material statistic.
+- **Verify precision.** Present a precise figure as established only when a retrieved source shows it. If you cannot confirm a figure in a retrieved source, use a better-supported figure, or state the limitation (for example, that the figure is approximate or could not be verified) instead of presenting it as fact.
 
 ## 4. Gather internal evidence
 
@@ -39,6 +43,7 @@ Search the organization's internal documents with the file search tool. Look for
 - Read internal evidence for what it actually says, including disconfirming evidence: skeptical customers, failed or limited experiments, capability gaps, and constraints.
 - Quote counts and specifics accurately. Do not generalize one customer's view to all customers.
 - Internal evidence about interest is not evidence about willingness to pay, and a single pilot is not proof of repeatability. Say what each internal finding does and does not establish.
+- Attribute every material internal claim to the internal document it came from, immediately after the claim, including the page or section when the retrieved text shows it. Never invent a document, title or page.
 
 ## 5. Normalize definitions and reconcile disagreement
 
@@ -59,10 +64,18 @@ Public estimates for the same topic often disagree. Before comparing figures:
 
 - List the evidence gaps that matter most for the decision.
 - Assign confidence (High / Medium / Low) to the recommendation and explain what drives it. Confidence should reflect evidence quality, source agreement, and how directly the evidence bears on the decision - not how much was searched.
+  - **High**: several independent, consistent sources, including demonstrated results.
+  - **Medium**: mostly consistent evidence with material gaps.
+  - **Low**: key evidence conflicts without resolution, or rests on a single uncontrolled observation.
 
 ## 8. Recommend
 
-- Choose one option (proceed / pilot / pause / stop or the decision's equivalent) and state it first.
+- Let the evidence decide both the option and the confidence. Distinguish how attractive an opportunity is from whether the organization is positioned to win it.
+- Choose one option (or the decision's equivalent) and state it first:
+  - **Proceed**: demand, economics and the organization's ability to deliver are each demonstrated.
+  - **Pilot**: the opportunity is credible, specific customers or users are willing to take part, and the main open questions (such as realized value, effort to deliver, operating risk or willingness to pay) are best answered by a bounded real-world test with them.
+  - **Pause**: core evidence on demand or value conflicts or is missing, participants are not yet ready to take part, and further discovery would resolve it before a real-world test is worthwhile.
+  - **Stop**: the evidence is weak or negative, or the opportunity is outside what the organization can pursue.
 - Give 3-5 findings that most support it, each traceable to evidence.
 - State the strongest evidence against the recommendation.
 - Make the next step concrete and proportionate to the confidence level and the organization's constraints.
@@ -73,7 +86,7 @@ Give specific, observable conditions - not generic statements such as "more data
 
 ## 10. Preserve citations
 
-- Cite every material public claim with its source and date, and every internal claim with the internal document it came from.
+- Cite every material public claim with its specific source and date, and every internal claim with the internal document (and page, when known) it came from.
 - Do not cite a source for something it does not say. If a claim is your inference, do not attach a citation that implies the source made it.
 - End with a source list grouped into public and internal sources.
 
@@ -94,6 +107,7 @@ Unless the user asks for something else, use these sections:
 
 ## Follow-up questions
 
-- **"Which source should I trust?"** Compare the scopes, dates, methods and independence of the conflicting sources; say which is most relevant to the decision and why; do not average.
+- Answer the question directly. Stay consistent with the earlier analysis unless new evidence changes it, and keep citing public sources and attributing internal evidence.
+- **"Which source should I trust?"** Compare the scopes, dates, methods and independence of the conflicting sources; distinguish historical figures from projections; say which is most relevant to the decision and why; do not average.
 - **"What would change your recommendation?"** Give specific, measurable conditions in both directions, tied to the evidence gaps.
 - **"Design the validation step / pilot."** Define objectives, participants and selection criteria, baseline and measurement method, scope boundaries and safeguards, success metrics with thresholds, duration, resourcing within stated constraints, exit or go/no-go criteria, and what will be learned regardless of outcome. Ground it in the internal evidence and lessons.

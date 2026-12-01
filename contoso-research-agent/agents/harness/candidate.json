@@ -1,0 +1,19 @@
+{
+  "status": "recording candidate (promotion pass; not yet the recorded demo architecture)",
+  "agent": "contoso-research-harness",
+  "version": "2",
+  "model": "gpt-6.1-sol",
+  "harness": "microsoft_copilot_preview",
+  "tools": ["web_search", "file_search", "microsoft_copilot_toolset_preview"],
+  "copilotBuiltinsDisabled": true,
+  "skill": {"name": "strategy-research", "version": "2"},
+  "instructionsSha256": "bb1afdd065c575ea7ce1cd415f121b195b58f395c8d12d873c5032fda9a479b0",
+  "skillSha256": "6023f3bad79edc386f019b10ee3a930dab04923026ff1ea755f2b3f7c9b25f80",
+  "control": {
+    "architecture": "A",
+    "agent": "contoso-research-agent",
+    "version": "4",
+    "instructionsSha256": "3c0a932c3155e33c87ebcc782d70edcfc68414a75f8c99832fe8ef496ab8c79d",
+    "tag": "research-agent-v1"
+  }
+}
