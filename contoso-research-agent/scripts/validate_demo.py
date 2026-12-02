@@ -1,4 +1,8 @@
-"""Readiness check for the Contoso Research demo (final Architecture A agent).
+"""Readiness check for the Contoso Research demo.
+
+The recorded demo uses the Copilot-harness agent (Architecture B, `contoso-research-harness`); the
+Architecture A agent (`contoso-research-agent`) remains the validated baseline and fallback, and the default
+agent checks below still cover it.
 
 Modes:
     python scripts/validate_demo.py            # offline (default): evidence, manifest, instructions, corpus,
@@ -38,7 +42,10 @@ LEAKAGE = ["data center", "data-center", "datacenter", "cooling", "energy", "bre
            "design-partner", "market estimates are very different"]
 OUTCOMES = {"invest", "pilot", "pause", "do-not-invest"}
 DEMO_FILES = ["demo/demo-script.md", "demo/slides.md", "demo/recording-checklist.md", "demo/source-preflight.md",
-              "demo/fallback-transcript.md", "demo/assets/architecture.svg", "demo/assets/architecture.png"]
+              "demo/fallback-transcript.md", "demo/fallback-transcript-architecture-a.md", "demo/capture-list.md",
+              "demo/assets/architecture.svg", "demo/assets/architecture.png"]
+HARNESS_AGENT = "contoso-research-harness"
+RAW_SOURCE_MARKER = re.compile(r"hsrc_|【source:")
 DEMO_PROMPTS = [
     "Should Contoso invest in an AI solution that reduces data-center energy and cooling costs? Give me a "
     "recommendation supported by current market evidence and our internal customer evidence.",
@@ -70,7 +77,8 @@ def demo_package_problems(root: Path = ROOT) -> list[str]:
 
     script = read("demo/demo-script.md")
     problems += [f"demo script missing prompt: {p[:40]}" for p in DEMO_PROMPTS if p not in script]
-    for marker in ["~90 seconds later", "same research session", "ahead of the recording", "What not to say"]:
+    for marker in ["~2½ minutes later", "same research session", "ahead of the recording", "What not to say",
+                   HARNESS_AGENT, "strategy-research"]:
         if marker not in script:
             problems.append(f"demo script missing '{marker}'")
 
@@ -92,6 +100,19 @@ def demo_package_problems(root: Path = ROOT) -> list[str]:
             problems.append(f"{name} contains a response/conversation/vector-store ID, GUID or full hash")
     if re.search(r"\b9 of 11\b", fallback):
         problems.append("fallback transcript contains the stale '9 of 11' count")
+    if HARNESS_AGENT not in fallback:
+        problems.append(f"primary fallback transcript must be the {HARNESS_AGENT} run")
+    if RAW_SOURCE_MARKER.search(fallback):
+        problems.append("fallback transcript contains raw harness source markers")
+    fallback_a = read("demo/fallback-transcript-architecture-a.md")
+    if FALLBACK_LABEL not in fallback_a or "Architecture A" not in fallback_a:
+        problems.append("Architecture A fallback must stay labelled as the Architecture A validated previous run")
+    if HARNESS_AGENT not in read("demo/recording-checklist.md"):
+        problems.append(f"recording checklist must select {HARNESS_AGENT}")
+    slide2 = slides.split("## Slide 2", 1)[-1]
+    for label in ["strategy-research", "Copilot harness", "Web Search", "File Search", "Product leader decides"]:
+        if label not in slide2:
+            problems.append(f"slide 2 missing '{label}'")
 
     try:
         svg = ET.parse(root / "demo/assets/architecture.svg").getroot()
@@ -100,14 +121,15 @@ def demo_package_problems(root: Path = ROOT) -> list[str]:
     except ET.ParseError as exc:
         problems.append(f"architecture.svg does not parse: {exc}")
     svg_text = read("demo/assets/architecture.svg")
-    for label in ["Web Search", "File Search", "Product leader decides"]:
+    for label in ["Copilot harness", "strategy-research", "Research Skill", "Web Search", "File Search",
+                  "Product leader decides"]:
         if label not in svg_text:
             problems.append(f"architecture.svg missing '{label}'")
-    if re.search(r"harness|deep research", svg_text, re.I):
-        problems.append("architecture.svg must show Architecture A only")
+    if re.search(r"deep research|Architecture [AB]\b", svg_text, re.I):
+        problems.append("architecture.svg must show the final harness architecture only")
     if png_size(root / "demo/assets/architecture.png") != (1600, 900):
         problems.append("architecture.png must be a 1600x900 PNG")
-    for shot in sorted((root / "demo/assets").glob("*.png")):
+    for shot in sorted((root / "demo/assets").rglob("*.png")):
         if png_size(shot) is None:
             problems.append(f"{shot.name} is not a valid PNG")
     return problems
