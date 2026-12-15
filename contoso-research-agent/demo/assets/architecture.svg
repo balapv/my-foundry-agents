@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <title>Contoso Research Agent architecture</title>
-  <desc>A basic Microsoft Foundry prompt agent combines current public evidence from Web Search with internal Contoso evidence from File Search, plans, searches, compares, reconciles and recommends, and returns decision-ready research to a product leader who makes the decision.</desc>
+  <desc>A Microsoft Foundry research agent running on the Copilot harness loads the reusable strategy-research Research Skill (the research method), gathers current public evidence with Web Search and internal Contoso evidence with File Search, plans, searches, compares, reconciles and recommends, and returns decision-ready research to a product leader who makes the decision.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#5b6b7f"/>
@@ -8,57 +8,70 @@
   </defs>
   <rect width="1600" height="900" fill="#ffffff"/>
 
-  <text x="800" y="70" text-anchor="middle" font-size="40" font-weight="600" fill="#1b2a3a">Research is more than collecting sources.</text>
-  <text x="800" y="110" text-anchor="middle" font-size="20" fill="#5b6b7f">Contoso Research Agent · basic Microsoft Foundry prompt agent · no custom orchestration</text>
+  <text x="800" y="62" text-anchor="middle" font-size="40" font-weight="600" fill="#1b2a3a">Research is more than collecting sources.</text>
+  <text x="800" y="100" text-anchor="middle" font-size="20" fill="#5b6b7f">Reusable research method + current public evidence + internal Contoso evidence</text>
 
   <g>
-    <rect x="170" y="150" width="480" height="130" rx="14" fill="#eef5fc" stroke="#0f6cbd" stroke-width="2"/>
-    <text x="410" y="198" text-anchor="middle" font-size="26" font-weight="600" fill="#0f3e6b">Current public evidence</text>
-    <text x="410" y="236" text-anchor="middle" font-size="22" fill="#0f6cbd">Web Search</text>
-    <text x="410" y="264" text-anchor="middle" font-size="17" fill="#5b6b7f">Live, dated, cited public sources</text>
+    <rect x="110" y="140" width="420" height="146" rx="14" fill="#fdf4ff" stroke="#8a3ffc" stroke-width="2"/>
+    <text x="320" y="170" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="1.5" fill="#8a3ffc">THE METHOD</text>
+    <text x="320" y="204" text-anchor="middle" font-size="25" font-weight="600" fill="#4a1d8a">Reusable research method</text>
+    <text x="320" y="240" text-anchor="middle" font-size="21" fill="#6b2fd1">strategy-research · Research Skill</text>
+    <text x="320" y="270" text-anchor="middle" font-size="16" fill="#5b6b7f">How to plan, weigh, reconcile and decide</text>
   </g>
   <g>
-    <rect x="950" y="150" width="480" height="130" rx="14" fill="#f1f8f1" stroke="#2e7d32" stroke-width="2"/>
-    <text x="1190" y="198" text-anchor="middle" font-size="26" font-weight="600" fill="#1b4d1e">Internal Contoso evidence</text>
-    <text x="1190" y="236" text-anchor="middle" font-size="22" fill="#2e7d32">File Search</text>
-    <text x="1190" y="264" text-anchor="middle" font-size="17" fill="#5b6b7f">Six synthetic internal documents, cited by page</text>
+    <rect x="590" y="140" width="420" height="146" rx="14" fill="#eef5fc" stroke="#0f6cbd" stroke-width="2"/>
+    <text x="800" y="170" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="1.5" fill="#0f6cbd">THE EVIDENCE</text>
+    <text x="800" y="204" text-anchor="middle" font-size="25" font-weight="600" fill="#0f3e6b">Current public evidence</text>
+    <text x="800" y="240" text-anchor="middle" font-size="21" fill="#0f6cbd">Web Search</text>
+    <text x="800" y="270" text-anchor="middle" font-size="16" fill="#5b6b7f">Live, dated, cited public sources</text>
+  </g>
+  <g>
+    <rect x="1070" y="140" width="420" height="146" rx="14" fill="#f1f8f1" stroke="#2e7d32" stroke-width="2"/>
+    <text x="1280" y="170" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="1.5" fill="#2e7d32">THE EVIDENCE</text>
+    <text x="1280" y="204" text-anchor="middle" font-size="25" font-weight="600" fill="#1b4d1e">Internal Contoso evidence</text>
+    <text x="1280" y="240" text-anchor="middle" font-size="21" fill="#2e7d32">File Search</text>
+    <text x="1280" y="270" text-anchor="middle" font-size="16" fill="#5b6b7f">Six synthetic internal documents, cited by page</text>
   </g>
 
-  <line x1="410" y1="282" x2="700" y2="352" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
-  <line x1="1190" y1="282" x2="900" y2="352" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="320" y1="288" x2="620" y2="346" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="800" y1="288" x2="800" y2="344" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="1280" y1="288" x2="980" y2="346" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
 
   <g>
-    <rect x="500" y="356" width="600" height="200" rx="16" fill="#f4f1fb" stroke="#5c2e91" stroke-width="2.5"/>
-    <text x="800" y="400" text-anchor="middle" font-size="28" font-weight="600" fill="#3b1d5e">Microsoft Foundry prompt agent</text>
-    <text x="800" y="432" text-anchor="middle" font-size="18" fill="#5b6b7f">Reasoning and synthesis</text>
+    <rect x="440" y="348" width="720" height="218" rx="16" fill="#f4f1fb" stroke="#5c2e91" stroke-width="2.5"/>
+    <text x="800" y="380" text-anchor="middle" font-size="19" fill="#5b6b7f">Microsoft Foundry</text>
+    <text x="800" y="414" text-anchor="middle" font-size="29" font-weight="600" fill="#3b1d5e">Copilot harness · Research Agent</text>
+    <text x="800" y="444" text-anchor="middle" font-size="17" fill="#5b6b7f">The harness runs the agent; the agent reasons over the evidence</text>
     <g font-size="19" fill="#3b1d5e" font-weight="600" text-anchor="middle">
-      <rect x="531" y="458" width="96" height="40" rx="20" fill="#ffffff" stroke="#b9a6d9"/>
-      <text x="579" y="485">Plan</text>
-      <rect x="639" y="458" width="104" height="40" rx="20" fill="#ffffff" stroke="#b9a6d9"/>
-      <text x="691" y="485">Search</text>
-      <rect x="755" y="458" width="120" height="40" rx="20" fill="#ffffff" stroke="#b9a6d9"/>
-      <text x="815" y="485">Compare</text>
-      <rect x="887" y="458" width="132" height="40" rx="20" fill="#ffffff" stroke="#b9a6d9"/>
-      <text x="953" y="485">Reconcile</text>
+      <rect x="470" y="466" width="90" height="42" rx="21" fill="#ffffff" stroke="#b9a6d9"/>
+      <text x="515" y="494">Plan</text>
+      <rect x="574" y="466" width="104" height="42" rx="21" fill="#ffffff" stroke="#b9a6d9"/>
+      <text x="626" y="494">Search</text>
+      <rect x="692" y="466" width="124" height="42" rx="21" fill="#ffffff" stroke="#b9a6d9"/>
+      <text x="754" y="494">Compare</text>
+      <rect x="830" y="466" width="140" height="42" rx="21" fill="#e6dcf5" stroke="#5c2e91" stroke-width="3"/>
+      <text x="900" y="494">Reconcile</text>
+      <rect x="984" y="466" width="146" height="42" rx="21" fill="#ffffff" stroke="#b9a6d9"/>
+      <text x="1057" y="494">Recommend</text>
     </g>
-    <rect x="716" y="508" width="168" height="36" rx="18" fill="#5c2e91"/>
-    <text x="800" y="532" text-anchor="middle" font-size="19" font-weight="600" fill="#ffffff">Recommend</text>
+    <text x="900" y="540" text-anchor="middle" font-size="15" font-style="italic" fill="#5c2e91">Explain why credible evidence disagrees</text>
   </g>
 
-  <line x1="800" y1="558" x2="800" y2="612" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="800" y1="568" x2="800" y2="614" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
 
   <g>
-    <rect x="560" y="616" width="480" height="70" rx="14" fill="#fff8ec" stroke="#b86e00" stroke-width="2"/>
+    <rect x="560" y="618" width="480" height="66" rx="14" fill="#fff8ec" stroke="#b86e00" stroke-width="2"/>
     <text x="800" y="660" text-anchor="middle" font-size="24" font-weight="600" fill="#6b4000">Decision-ready research</text>
   </g>
 
-  <line x1="800" y1="688" x2="800" y2="736" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="800" y1="686" x2="800" y2="728" stroke="#5b6b7f" stroke-width="3" marker-end="url(#arrow)"/>
 
   <g>
-    <rect x="560" y="740" width="480" height="78" rx="14" fill="#1b2a3a"/>
-    <text x="800" y="776" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">Product leader decides</text>
-    <text x="800" y="804" text-anchor="middle" font-size="16" fill="#c9d3de">Decision authority stays with people</text>
+    <rect x="560" y="732" width="480" height="76" rx="14" fill="#1b2a3a"/>
+    <text x="800" y="767" text-anchor="middle" font-size="24" font-weight="600" fill="#ffffff">Product leader decides</text>
+    <text x="800" y="795" text-anchor="middle" font-size="16" fill="#c9d3de">Decision authority stays with people</text>
   </g>
 
-  <text x="800" y="868" text-anchor="middle" font-size="22" font-weight="600" fill="#1b2a3a">Find the evidence. Explain the disagreement. Make the decision criteria explicit.</text>
+  <text x="800" y="852" text-anchor="middle" font-size="22" font-weight="600" fill="#1b2a3a">Find the evidence. Explain the disagreement. Make the decision criteria explicit.</text>
+  <text x="800" y="882" text-anchor="middle" font-size="16" fill="#5b6b7f">Research built for action.</text>
 </svg>

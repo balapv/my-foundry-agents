@@ -1,4 +1,4 @@
-"""Recorded-demo package checks and the v4 pin helper (offline)."""
+"""Recorded-demo package checks (Copilot-harness recording, Architecture A fallback) and the pin helper."""
 
 from __future__ import annotations
 
@@ -65,8 +65,29 @@ def test_fallback_must_be_labelled_and_free_of_private_ids(demo_copy):
 
 
 def test_script_requires_disclosed_time_jump(demo_copy):
-    _edit(demo_copy, "demo/demo-script.md", "~90 seconds later", "later", count=-1)
-    assert any("~90 seconds later" in p for p in validate_demo.demo_package_problems(demo_copy))
+    _edit(demo_copy, "demo/demo-script.md", "~2½ minutes later", "later", count=-1)
+    assert any("~2½ minutes later" in p for p in validate_demo.demo_package_problems(demo_copy))
+
+
+def test_architecture_visual_must_show_harness_and_skill_only(demo_copy):
+    _edit(demo_copy, "demo/assets/architecture.svg", "Copilot harness", "Prompt Agent", count=-1)
+    _edit(demo_copy, "demo/assets/architecture.svg", "Decision-ready research", "Architecture A")
+    problems = validate_demo.demo_package_problems(demo_copy)
+    assert any("missing 'Copilot harness'" in p for p in problems)
+    assert any("final harness architecture only" in p for p in problems)
+
+
+def test_primary_fallback_must_be_harness_run_without_raw_source_markers(demo_copy):
+    _edit(demo_copy, "demo/fallback-transcript.md", "## Turn 1", "\u3010source:hsrc_x\u3011\n\n## Turn 1")
+    _edit(demo_copy, "demo/fallback-transcript.md", validate_demo.HARNESS_AGENT, "contoso-research-agent", count=-1)
+    problems = validate_demo.demo_package_problems(demo_copy)
+    assert any("raw harness source markers" in p for p in problems)
+    assert any("must be the contoso-research-harness run" in p for p in problems)
+
+
+def test_architecture_a_fallback_stays_separate_and_labelled(demo_copy):
+    _edit(demo_copy, "demo/fallback-transcript-architecture-a.md", validate_demo.FALLBACK_LABEL, "Validated run")
+    assert any("Architecture A fallback" in p for p in validate_demo.demo_package_problems(demo_copy))
 
 
 def test_architecture_png_must_be_full_size_png(demo_copy):

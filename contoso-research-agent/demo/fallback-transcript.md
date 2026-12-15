@@ -1,32 +1,41 @@
-# Fallback transcript
+# Fallback transcript (recording architecture: Copilot harness)
 
 > **Validated previous run — not live.**
 > Use this transcript and the rendered screenshots in `assets/` only if a live recording take can't be
 > completed, or as the disclosed pre-run pilot-design answer. All internal Contoso evidence is synthetic.
+> The Architecture A baseline fallback is kept separately in
+> [`fallback-transcript-architecture-a.md`](fallback-transcript-architecture-a.md); do not show it while
+> narrating the harness architecture.
 
 | Item | Value |
 |---|---|
 | Surface | One sequential Foundry conversation against the saved agent (Responses API, agent endpoint) |
-| Agent | `contoso-research-agent`, version 4 (pinned at 100%), model `gpt-6.1-sol` |
-| Instructions hash | `3c0a932c3155` (SHA-256 prefix) |
-| Tools | Web Search + File Search (six synthetic internal PDFs). No Copilot harness, functions or code interpreter. |
-| Run | Recording-reference run `recording-reference-1`, 2026-12-01 UTC; all four turns completed, none replaced |
-| Latency (send to completed answer) | hero 73.0 s · contradiction 25.4 s · falsifiability 22.5 s · pilot 73.3 s |
+| Agent | `contoso-research-harness`, version 2 (pinned at 100%), model `gpt-6.1-sol` |
+| Harness | Microsoft Copilot harness (`microsoft_copilot_preview`); Copilot built-in tools disabled |
+| Research Skill | `strategy-research` v2, SHA-256 prefix `6023f3bad79e` |
+| Instructions hash | `bb1afdd065c5` (SHA-256 prefix) |
+| Tools | Web Search + File Search (six synthetic internal PDFs) + Copilot toolset (loads the Skill). No functions, code interpreter or subagents. |
+| Run | Validated harness run `promo-hero-1`, 2026-12-01 UTC; all four turns completed, none replaced |
+| Latency (send to completed answer) | hero 151.2 s · contradiction 25.5 s · falsifiability 27.5 s · pilot 90.1 s |
 | Source-quality preflight | Passed (see [`source-preflight.md`](source-preflight.md)) |
 
-Answers are reproduced verbatim. Headings inside answers are demoted two levels; the streamed research
-plan is shown separately from the answer body. Public citations are the links returned by Web Search.
+Answers are reproduced verbatim except that the harness's inline source markers are removed: in the Foundry
+playground they render as numbered, clickable citations (confirmed in the manual playground check), so the
+transcript keeps the answers' own source lists and links instead. Headings inside answers are demoted two
+levels; the research plan streamed before the first search is shown separately from the answer body.
 
-Rendered screenshots of this run (sanitized; not portal captures):
+Rendered screenshots of this run (sanitized; **not portal captures**; each is labelled as a validated
+previous run):
 
-1. `assets/01-foundry-agent.png`: the Foundry agent page. **Presenter capture**, with resource IDs cropped
-2. [`assets/02-research-plan.png`](assets/02-research-plan.png): the research plan and early tool activity
-3. [`assets/03-hero-recommendation.png`](assets/03-hero-recommendation.png): the completed recommendation
-4. [`assets/04-contradiction.png`](assets/04-contradiction.png): the contradiction reconciliation
-5. [`assets/05-falsifiability.png`](assets/05-falsifiability.png): what would change the recommendation
-6. [`assets/06-pilot-design.png`](assets/06-pilot-design.png): the pilot design
-7. `assets/07-trace.png`: Foundry Traces. **Presenter capture**, with IDs cropped
-8. [`assets/architecture.png`](assets/architecture.png): the architecture visual
+1. [`assets/02-research-plan.png`](assets/02-research-plan.png): the research plan, Skill load and early tool activity
+2. [`assets/03-hero-recommendation.png`](assets/03-hero-recommendation.png): the completed recommendation
+3. [`assets/04-contradiction.png`](assets/04-contradiction.png): the contradiction reconciliation
+4. [`assets/05-falsifiability.png`](assets/05-falsifiability.png): what would change the recommendation
+5. [`assets/06-pilot-design.png`](assets/06-pilot-design.png): the pilot design
+6. [`assets/architecture.png`](assets/architecture.png): the architecture visual
+
+Portal captures (agent configuration, Skill, citations, Traces) are presenter captures; see
+[`capture-list.md`](capture-list.md).
 
 ---
 
@@ -34,189 +43,196 @@ Rendered screenshots of this run (sanitized; not portal captures):
 
 **Prompt:** Should Contoso invest in an AI solution that reduces data-center energy and cooling costs? Give me a recommendation supported by current market evidence and our internal customer evidence.
 
-*Latency 73.0 s · tool activity: File Search → Web Search → Web Search → Web Search · open page → Web Search · open page*
+*Latency 151.2 s · activity: Skill · strategy-research → Web Search → File Search → Web Search → Web Search → Web Search → Web Search → Web Search → Web Search*
 
-**Research plan (streamed before any tool call):**
+**Research plan (streamed after the Skill loaded, before any search):**
 
-> I’ll assess demand and energy-cost pressures, evidence of AI cooling savings, and the competitive landscape using recent government, research, and vendor sources. I’ll also examine Contoso’s customer interviews, pilot results, delivery capabilities, and constraints to distinguish an attractive market from an opportunity we can win.
+> I’ll assess whether Contoso should fund a bounded pilot or a broader investment over the next 6–12 months. I’ll research energy demand and cooling economics using government and original research, competing solutions using vendor documentation, and customer demand, pilot results, delivery capabilities, and investment constraints using Contoso’s internal evidence.
 
 **Answer:**
 
 #### 1. Recommendation
 
-**Pilot—not a full product investment yet.** Fund a bounded, advisory-first solution for well-instrumented, customer-operated data centers, combining operator-approved cooling recommendations with verified savings reporting; do not fund autonomous control or broad commercialization until value, delivery economics, and willingness to pay are demonstrated.
+**Pilot — invest in a capped, advisory-first incubation, not a full product launch or autonomous cooling platform.** Over the next two quarters, test operator-approved cooling recommendations plus verified energy reporting at two independent customers. Target customer-operated enterprise data centers with usable telemetry and control over their cooling plants.
+
+The opportunity is credible; Contoso’s ability to deliver repeatable, profitable savings is not yet demonstrated.
 
 #### 2. Confidence
 
-**Medium.** Current public evidence supports a meaningful efficiency opportunity, and Contoso has specific customers willing to consider pilots. However, its only cooling pilot has an uncertain savings estimate, and repeatability and commercial economics remain unproven (Project Breeze Pilot Retrospective, pp. 1–2).
-
-*Assessment date: November 30, 2026. The supplied internal documents explicitly identify themselves as synthetic demo evidence; this recommendation treats them as the provided Contoso decision record, not independently verified customer activity (Customer Interviews, p. 1).*
+**Medium.** Independent public research supports growing energy demand, and internal evidence identifies willing pilot candidates. However, savings attribution, willingness to pay, integration costs, and operating safety remain unresolved. The supplied internal documents are explicitly marked **synthetic demo evidence**; this recommendation treats them as the provided Contoso decision record, not independently verified customer research.
 
 #### 3. Executive rationale
 
-1. **The underlying problem is growing.** The IEA’s April 2026 outlook estimates global data-center electricity consumption at **485 TWh in 2025**, rising to approximately **950 TWh in 2030**. This supports sustained efficiency pressure—not, by itself, a software revenue forecast. ([iea.org](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary))
-2. **The strongest initial fit is advisory, not autonomous.** Eight of eleven interviewed customers requested human-approved recommendations as the starting mode (Customer Interviews, p. 5). Public operator research also shows substantially greater acceptance of analytics than automated equipment changes.  ([datacenter.uptimeinstitute.com](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf))
-3. **Customer interest is real but not budget-qualified.** Seven customers would consider a conditional one-site pilot, but none committed to a multi-site rollout (Customer Interviews, p. 5). None of the 32 sales signals had an approved budget recorded (Sales and Customer Signals, p. 2).
-4. **Contoso has useful foundations, but its biggest gaps are operational.** Analytics, forecasting, and reporting exist; facility integration, standardized measurement, equipment-status awareness, and control safety are incomplete or absent (Capability Inventory, pp. 1–2).
-5. **A repeatability test fits the investment guardrails.** Incubation permits up to eight people for two quarters and requires measured value at two independent customers plus a tested pricing hypothesis before continued funding (Strategy Constraints, p. 1).
+1. **The underlying cost pressure is growing.** IEA’s November 2026 outlook projects global data-center electricity consumption reaching approximately **1,000 TWh in 2030** under its Stated Policies Scenario. Separately, Berkeley Lab’s December 2024 bottom-up U.S. study projects **325–580 TWh in 2028**, versus an estimated **176 TWh in 2023**. These independently support the direction of demand, not Contoso’s software revenue opportunity.
+2. **Customers want a cautious starting point.** Interview notes report medium/high interest from **10 of 11 customers**, **8 of 11** asking to start with human-approved recommendations, and **7** conditionally considering a single-site pilot. None committed to a multi-site rollout. (Customer Interviews, pp. 4–5.)
+3. **Contoso has a promising but inconclusive result.** Project Breeze estimated **8–14% cooling-energy reduction**, but used weak baselines and lacked independent measurement and verification. Its team considers the lower, weather-normalized estimate more defensible—not a validated commercial claim. (Project Breeze Pilot Retrospective, pp. 1–2.)
+4. **An advisory/reporting product fits better than autonomous control.** Contoso has production data, forecasting, inference, and sustainability-reporting foundations, but lacks standardized measurement, broad facility integrations, write-back, and a control safety case. (Capability Inventory, pp. 1–2.)
 
-#### 4. Public market evidence
+#### 4. Public evidence
 
-| Evidence and date | Decision implication |
+| Evidence and date | What it establishes—and does not |
 |---|---|
-| **IEA, April 16, 2026:** Data-center electricity demand grew **17% in 2025**; its updated central forecast approximately doubles consumption by 2030. ([iea.org](https://www.iea.org/reports/key-questions-on-energy-and-ai)) | A growing cost and capacity problem, but total electricity consumption is not the addressable market for Contoso software. |
-| **Berkeley Lab, December 2024—historical context:** Estimated U.S. consumption was **176 TWh in 2023**, with a **325–580 TWh scenario range for 2028**. ([eta-publications.lbl.gov](https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf)) | Independent support for U.S. demand pressure. These are historical estimates and scenarios, not observed 2026 consumption. |
-| **Uptime Institute, July 2026:** **71%** would permit adequately trained AI for sensor analytics/alarm prioritization; **31%** for cooling setpoints within predefined ranges; **16%** for automated mechanical/electrical configuration changes. ([datacenter.uptimeinstitute.com](https://datacenter.uptimeinstitute.com/rs/711-RIA-145/images/UptimeInstitute.GlobalDataCenterSurvey.2026.pdf)) | Supports a human-approved entry product and a cautious automation roadmap. |
-| **Uptime Institute, August 6, 2026:** Average annual PUE was **1.52**, versus **1.36** when capacity-weighted. ([intelligence.uptimeinstitute.com](https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers)) | Efficiency varies materially by facility. Qualify sites individually rather than promise a universal saving. |
-| **Current competition, February–March 2026:** The UAE energy ministry announced a Phaidra/Khazna efficiency pilot; Phaidra separately reported production validation and fleet expansion with CoreWeave for liquid-cooled AI infrastructure. ([moei.gov.ae](https://www.moei.gov.ae/en/media-center/news/4/2/2026/ministry-of-energy-and-infrastructure-khazna-agility-announce-pilot-to-implement-phaidra-ai)) | The category is active and competitive. The ministry announcement proves pilot activity, not savings; Phaidra’s deployment claims are vendor-reported. |
-| **Google DeepMind, July 2016—historical technical precedent:** Reported up to **40% lower cooling energy** at its own facilities. ([deepmind.google](https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/)) | Demonstrates technical possibility, not a transferable Contoso savings target or 40% reduction in the whole energy bill. |
+| **IEA, World Energy Outlook 2026, November 2026:** approximately 1,000 TWh of global data-center electricity consumption in 2030, STEPS. | A current scenario for physical electricity demand; not a forecast of spending on optimization software.  |
+| **Berkeley Lab, 2024 United States Data Center Energy Usage Report, December 2024:** 176 TWh estimated in 2023; 325–580 TWh projected in 2028. | Independent, equipment-based U.S. demand modeling. Older than the IEA outlook and geographically narrower; useful corroboration, not a current consumption measurement.  |
+| **Siemens, AI-Optimized Data Center Cooling, undated page retrieved for this assessment:** vendor reports average 40% cooling-energy savings across more than 500 installations. | Evidence of an established competing offering. The retrieved material does not establish independently audited, comparable savings for Contoso’s target sites.  |
+| **Phaidra, joint technical announcement, March 16, 2026:** liquid-cooling collaboration with CoreWeave, Applied Digital, and NVIDIA. | Evidence that competitors are advancing into AI infrastructure. The announcement does not disclose a cooling-energy savings percentage; improved thermal response must not be equated with verified energy savings.  |
 
-**My judgment:** The opportunity is attractive enough to test. Contoso’s more credible initial position is explained recommendations plus finance-grade measurement for owned enterprise facilities—not competing immediately in autonomous hyperscale liquid cooling.
+**Inference:** Contoso should compete initially on trustworthy measurement, operator workflow, integration, and reporting—not assume that adding AI creates a defensible advantage over established control vendors.
 
-#### 5. Internal Contoso evidence
+#### 5. Internal evidence
 
-##### Demand and customer selection
+**Demand is real, but purchase intent is unproven.** FY2026 recorded **32 signals across 21 accounts**, increasing from 4 in Q1 to 13 in Q4. Reporting accounted for 11 signals, optimization recommendations for 9, and autonomous control for only 2. No signal had an approved budget recorded. These are requests, not qualified revenue opportunities. (Sales and Customer Signals, pp. 1–2.)
 
-- **Northwind is an explicit pilot candidate:** willing to host at its newest site, requires engineer approval, and needs weather-normalized, load-adjusted savings evidence before rollout funding (Customer Interviews, p. 2).
-- **Relecloud is a strong second candidate:** good one-minute telemetry at its owned site, interest in recommendations and reporting, and a requirement for measurable savings within 90 days (Customer Interviews, p. 4).
-- **Fabrikam is useful for remediation and measurement development:** rich telemetry and interest in supervised control, but only after a safe advisory phase covering a full season (Customer Interviews, p. 2).
-- **Do not generalize across all customers:** Woodgrove lacks facility control; Tailspin lacks adequate metering; Litware already has an incumbent and requires comparative results (Customer Interviews, pp. 2–3).
+**There are specific design-partner candidates.** Northwind is willing to host an operator-approved pilot at its newest, BACnet-accessible site and requires weather-normalized savings attribution. Fabrikam has one-minute BMS/DCIM telemetry and wants savings reporting; supervised control would require a successful advisory phase lasting at least a full season. Relecloud is a possible reserve partner, but needs measurable savings within 90 days. (Customer Interviews, pp. 2, 4.)
 
-##### Results and delivery readiness
+**Delivery and safety are the critical weaknesses.** Breeze integration took **7 weeks versus 2 planned**. An accepted recommendation produced a near-miss because an offline CRAH unit’s status was not mapped; an operator intervened before a thermal limit was exceeded. Across five analytics engagements, mapping delayed integration by 2–4×, and second-site work often remained substantial. (Project Breeze Pilot Retrospective, pp. 1–2; Implementation Lessons, p. 1.)
 
-Project Breeze’s ten-week 2025 pilot produced **61% operator acceptance** and an estimated **8–14% cooling-energy reduction**, but had a short baseline, changing weather, approximately 9% higher IT load, incomplete cooling metering, and no independent measurement and verification. The team considered the lower estimate more defensible—not commercially validated (Project Breeze Pilot Retrospective, p. 1).
-
-Integration took **seven weeks versus two planned**, and an unmapped offline cooling unit caused an operator-caught near-miss (Project Breeze Pilot Retrospective, pp. 1–2).  Across five analytics engagements, point mapping took longer than model development, and different control vendors required substantial new integration work (Implementation Lessons, p. 1).
+**The accessible segment is narrower than general interest suggests.** Woodgrove cannot control its colocation providers’ cooling plants; Tailspin lacks adequate metering; Adatum prohibits external OT writes for at least two years; Litware already uses an incumbent and requires comparative evidence. (Customer Interviews, pp. 2–3.)
 
 #### 6. Source disagreement
 
-- **Energy forecasts are not directly conflicting:** Berkeley Lab measures the United States through 2028; the newer IEA outlook measures global consumption through 2030. Their geographies, base years, horizons, and methods differ; do not average them. Use IEA for the current global outlook and Berkeley Lab for historical U.S. context. ([eta-publications.lbl.gov](https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf))
-- **PUE averages differ because of weighting:** Uptime’s 1.52 facility average and 1.36 capacity-weighted average answer different questions. Neither establishes how much a particular customer can save. ([intelligence.uptimeinstitute.com](https://intelligence.uptimeinstitute.com/resource/growing-pue-advantage-larger-data-centers))
-- **Savings estimates differ in credibility and scope:** Google’s historical cooling result is not comparable to Contoso’s advisory pilot. Breeze’s 8–14% range reflects different baselines, with the weather-normalized low end more defensible (Project Breeze Pilot Retrospective, p. 1). Underwrite neither as a guaranteed customer outcome. ([deepmind.google](https://deepmind.google/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/))
+**Demand forecasts measure different scopes.** IEA’s figure is global consumption in 2030 under a policy scenario; Berkeley Lab’s range is U.S. consumption in 2028 from bottom-up equipment and cooling models. They are not conflicting market-size estimates and should not be averaged. Use the newer IEA outlook for global direction and Berkeley Lab for independent U.S. corroboration.
+
+**Savings percentages are also not interchangeable.** Siemens’ vendor-reported white-space optimization results and Breeze’s advisory chilled-water/air-handler experiment differ in equipment scope, operating mode, baseline, and measurement quality. Breeze’s 8–14% range itself reflects two baseline methods, not a statistical confidence interval. (Project Breeze Pilot Retrospective, p. 1.)
+
+Cooling-energy savings are not whole-facility savings. **Illustration, not forecast:** if cooling represents 20% of site electricity, a 10% cooling reduction yields approximately 2% total-site electricity savings before other effects. No retrieved evidence establishes Contoso’s addressable software market in dollars.
 
 #### 7. Risks and unknowns
 
-- **Safety:** Human approval did not eliminate the prior near-miss; equipment state and maintenance awareness must be prerequisites (Project Breeze Pilot Retrospective, p. 2).
-- **Attribution and persistence:** Multi-season savings and second-site transfer remain unproven (Project Breeze Pilot Retrospective, p. 2).
-- **Economics:** Pricing, delivery cost, and customer willingness to pay were not established (Project Breeze Pilot Retrospective, pp. 1–2).
-- **Access and execution:** OT reviews took four to ten weeks in prior engagements; the mechanical partner network is informal rather than contracted (Implementation Lessons, p. 1; Capability Inventory, p. 2).
+**The strongest evidence against investing is Breeze’s combination of uncertain savings, a safety near-miss, and unexpectedly long integration—not lack of interest.** It demonstrated neither seasonal persistence nor second-site repeatability, pricing, or delivery economics. (Project Breeze Pilot Retrospective, pp. 1–2.)
 
-#### 8. What would change my recommendation
+The remaining decision-critical gaps are attributable net savings, customer-approved pricing, integration effort across different BMS environments, and differentiation against incumbents. These gaps justify a bounded test, not scale funding.
 
-**Upgrade to Invest** when two independent customers demonstrate attributable savings, both have positive net value after implementation and fees, at least one accepts priced commercial terms, and subsequent integrations show a credible reduction in engineering effort. Require no recommendation-caused thermal breaches and closure of safety-related near-misses.
+#### 8. What would change the recommendation
 
-**Pause** if design partners cannot secure data access, sponsors, or an agreed baseline. **Do not invest** if safe recommendations produce insufficient net savings, customers will not pay, or delivery remains predominantly bespoke engineering.
+The following are **proposed decision thresholds**, not established performance claims:
 
-These are proposed decision gates, not established results.
+| Observable outcome | Decision change |
+|---|---|
+| Two independent customers each achieve at least **5% normalized cooling-energy savings**, with uncertainty excluding zero, positive customer economics after fees and implementation costs, and no intervention-related thermal-limit breach. | Move toward **Invest**, subject to delivery and commercial gates below. |
+| At least one customer accepts a priced continuation; second-customer integration takes **≤4 weeks** and at least **30% fewer engineering hours** than the first comparable deployment. | Supports repeatable delivery and willingness to pay; unlock stage-gated expansion. |
+| Signed data access, operations/finance sponsorship, and measurement agreements cannot be secured within **6 weeks**. | **Pause** deployment and resolve readiness before spending further. |
+| Credible measurement finds no economically meaningful savings at both sites, or neither customer accepts commercially viable pricing. | **Do not invest** in the current product proposition. |
+| A recommendation causes a thermal-limit breach, or required equipment-status safeguards cannot be implemented. | Immediately **Pause** live recommendations pending independent safety review. |
 
 #### 9. Proposed next step
 
-Authorize a **two-quarter advisory incubation**, within the eight-person cap, with **Northwind and Relecloud as proposed independent design partners** and Fabrikam as an optional third measurement/remediation partner. This fits the permitted design-partner structure, subject to customers agreeing to share measured results internally (Strategy Constraints, p. 1).
+**Fund a two-quarter, two-customer advisory pilot at Fabrikam and Northwind, conditional on signed participation and internal results-sharing agreements.** Keep staffing within Contoso’s limit of up to eight people; incubation permits up to three design partners and requires measured value at two independent customers plus a pricing test before continued funding. (Strategy Constraints, p. 1.)
 
-Before live recommendations:
+Begin with data-access and OT reviews, named operations and finance sponsors, equipment-status mapping, maintenance exclusions, written rollback procedures, and an agreed measurement plan. Use historical full-season telemetry where available, normalize for weather and IT load, meter the claimed cooling boundary, and use independently reviewed M&V. These priorities follow the documented implementation lessons. (Implementation Lessons, p. 1.)
 
-1. Secure signed participation, operations and finance sponsors, telemetry access, and priced pilot terms.
-2. Contract an HVAC/M&V partner; keep physical installation outside Contoso.
-3. Agree weather- and IT-load-normalized measurement, cooling-energy boundaries, tariffs, approval procedures, and stop rules.
-4. Validate equipment status, alarms, and maintenance inputs.
-5. Use historical seasonal data where available; otherwise explicitly limit conclusions to the observed period.
-
-Track verified cooling kWh and dollar savings, total-facility energy, safety events, operator effort, integration hours, ongoing support cost, and conversion to paid use. **Do not add autonomous write-back during this incubation.**
+Deliver explained recommendations with operator approval and monthly savings reports; **no automated write-back during incubation**. Reuse common connectors and mapping components, record delivery hours, and test a paid continuation. Calculate customer value from verified avoided energy costs less software, integration, metering, and operating costs. Do not annualize short-period results without seasonal validation. Use partners for physical work and remain outside hardware installation/manufacturing, consistent with Contoso’s guardrails. (Strategy Constraints, p. 1.)
 
 #### 10. Sources
 
-**Public:** IEA *Key Questions on Energy and AI* (2026); Berkeley Lab *U.S. Data Center Energy Usage Report* (2024); Uptime’s global survey and PUE analysis (2026); UAE ministry pilot announcement (2026); Phaidra production announcement (2026); Google DeepMind’s historical cooling case (2016), cited above.
+**Public**
+- IEA — [World Energy Outlook 2026: Overview and key findings](https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings), November 2026; global electricity-demand scenario.
+- Lawrence Berkeley National Laboratory — [2024 United States Data Center Energy Usage Report](https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf), December 2024; U.S. historical estimates and forecasts.
+- Siemens — [AI-Optimized Data Center Cooling](https://www.siemens.com/en-us/industries/data-centers/cooling-infrastructure-ai-optimization/), undated; vendor-reported deployment and savings claims, retrieved December 1, 2026.
+- Phaidra — [CoreWeave, Applied Digital and NVIDIA liquid-cooling announcement](https://www.phaidra.ai/blog/coreweave-applied-digital-nvidia-ai-factories-agentic-liquid-cooling), March 16, 2026; vendor collaboration and technical results.
 
-**Internal:** *Customer Interviews*, *Sales and Customer Signals*, *Project Breeze Pilot Retrospective*, *Capability Inventory*, *Implementation Lessons*, and *Strategy Constraints*, attributed by page above.
+**Internal — all marked synthetic demo documents**
+- Customer Interviews, pp. 1–5; July–September 2026 discovery.
+- Sales and Customer Signals, pp. 1–2; October 2025–September 2026 requests.
+- Project Breeze Pilot Retrospective, pp. 1–2; June–September 2025 pilot.
+- Capability Inventory, pp. 1–2; available capabilities and gaps, date not shown.
+- Implementation Lessons, p. 1; 2023–2026 engagements.
+- Strategy Constraints, p. 1; FY2027 investment guardrails.
 
 ---
 
-## Turn 2: Signature follow-up: contradiction
+## Turn 2: Signature follow-up: contradiction (live in the recording)
 
 **Prompt:** These market estimates are very different. Which one should I trust?
 
-*Latency 25.4 s · tool activity: Web Search → File Search*
+*Latency 25.5 s · activity: Skill · strategy-research*
 
 **Answer:**
 
-**Trust the IEA for the global demand outlook and Berkeley Lab for U.S. scenarios—but neither estimates Contoso’s software market.** I should have made that distinction clearer: electricity consumption, facility efficiency, and achievable cooling savings are different measures.
+**Trust the IEA for the global demand outlook and Berkeley Lab for U.S. demand scenarios—but neither is an estimate of Contoso’s addressable software market.** My earlier wording should have made that distinction clearer: the headline figures measure electricity consumption, not market revenue.
 
-##### Why the estimates look different
+##### Why the demand estimates differ
 
-| Estimate | What it measures | How I would use it |
+| Source | Scope, dates, and method | How to use it |
 |---|---|---|
-| **IEA, April 2026: 485 TWh in 2025 → approximately 950 TWh in 2030** | **Global** data-center electricity consumption; a historical estimate followed by a central projection. | My preferred baseline for the **global energy-demand trend**, because it incorporates newer evidence. Not a software revenue estimate. ([iea.org](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary)) |
-| **Berkeley Lab, December 2024: 176 TWh in 2023; 325–580 TWh in 2028** | **U.S.** data-center electricity consumption; a historical estimate followed by scenarios varying GPU shipments, utilization, and cooling efficiency. | A credible **U.S. planning range**, but older than the IEA update. The endpoints are scenarios—not a statistical confidence interval or equally likely outcomes. ([eta-publications.lbl.gov](https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf)) |
+| **IEA, World Energy Outlook 2026** | Global data-center electricity consumption; approximately **1,000 TWh in 2030**, under the Stated Policies Scenario. Published November 2026.  | Best of the retrieved sources for the **current global direction**. It is a conditional projection, not a guaranteed outcome. |
+| **Berkeley Lab, 2024 U.S. Data Center Energy Usage Report** | U.S. electricity consumption; **176 TWh estimated for 2023**, with **325–580 TWh projected for 2028**. Published December 2024; bottom-up modeling uses equipment shipments, power profiles, and cooling simulations.  | Best for the **U.S.-specific range and engineering assumptions**. The historical estimate is not current consumption, and the forecast range represents uncertainty—not a statistical confidence interval established by the retrieved evidence. |
 
-**These are not directly contradictory:** they cover different geographies, base years, forecast horizons, and assumptions. Do not average them, and do not interpret Berkeley Lab’s upper scenario as the expected outcome. ([iea.org](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary))
+**These are mainly differences in scope, not contradictory estimates:** global versus U.S., 2030 versus 2028, different publication dates, and different modeling frameworks. Do not average them. IEA and Berkeley Lab are independent originating sources; articles repeating either report do not provide additional independent confirmation.
 
-##### Which evidence should drive Contoso’s investment?
+The newer IEA publication is preferable for global context, but it does **not** supersede Berkeley Lab’s geographically narrower study. A genuine disagreement would require comparing estimates for the same geography, facility scope, year, and assumptions.
 
-**My judgment: customer-level economics should outweigh either headline forecast.** Build a bottom-up estimate using:
+##### If you mean the savings estimates
 
-> Eligible facilities × realistic adoption × tested annual price
+**Neither Siemens’ 40% nor Breeze’s 8–14% should be used as Contoso’s expected customer savings.**
 
-“Eligible” should mean the customer controls cooling, can provide usable telemetry, has measurable optimization headroom, and has a buyer with budget. Those restrictions matter: only four interviewed customers had good frequent telemetry, two had little or no usable access, and none committed to a multi-site rollout (Customer Interviews, p. 5).
+- **Siemens’ 40%** is a vendor-reported average for its white-space cooling optimization offering across more than 500 installations. The retrieved page is undated and does not establish independently audited, comparable measurement for our target sites. Use it as a competitive claim, not an underwriting assumption.
+- **Breeze’s 8–14%** comes from one advisory pilot. The range reflects different baseline methods; the team considers the lower, weather-normalized estimate more defensible. Short baseline duration, changing IT load, incomplete metering, and no independent verification prevent treating even 8% as proven. (Project Breeze Pilot Retrospective, pp. 1–2.)
 
-For achievable savings, **do not underwrite the business using the 14% Breeze estimate**. The pilot team considered the lower, weather-normalized estimate more defensible, but even that lacked independent verification; pricing and delivery economics were not established (Project Breeze Pilot Retrospective, pp. 1–2).
+They cover different equipment and operating modes, so their gap does not demonstrate that Contoso is less effective—or that Siemens’ result is transferable.
 
-##### Bottom line
+##### Which evidence should drive the investment?
 
-- **For global context:** use the IEA’s 2026 central projection.
-- **For U.S. sensitivity analysis:** retain Berkeley Lab’s scenario range, clearly labeled as a 2024 forecast.
-- **For Contoso’s revenue and return:** neither is sufficient. Use qualified sites, verified net savings, delivery costs, and actual pricing acceptance.
+**For Contoso’s decision, trust customer-level economics more than either macro forecast.** Build the opportunity bottom-up from reachable facility operators with usable telemetry, their measured cooling spend, independently verified achievable savings, accepted pricing, and delivery costs. Internal CRM signals had no approved budgets recorded, and Breeze established neither pricing nor repeatable delivery economics. (Sales and Customer Signals, p. 2; Project Breeze Pilot Retrospective, p. 2.)
 
-**My recommendation remains Pilot.** The macro evidence establishes a growing problem; it does not yet establish a profitable, repeatable Contoso business.
+**The recommendation remains Pilot, with Medium confidence.** The macro sources support a growing problem; they do not resolve whether Contoso can solve it profitably.
+
+**Sources**
+
+**Public:** [IEA, WEO 2026—Overview and key findings](https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings), November 2026; [Berkeley Lab, 2024 U.S. Data Center Energy Usage Report](https://eta-publications.lbl.gov/sites/default/files/2024-12/lbnl-2024-united-states-data-center-energy-usage-report_1.pdf), December 2024; [Siemens, AI-Optimized Data Center Cooling](https://www.siemens.com/en-us/industries/data-centers/cooling-infrastructure-ai-optimization/), undated, retrieved December 1, 2026.
+
+**Internal:** Project Breeze Pilot Retrospective, pp. 1–2; Sales and Customer Signals, p. 2. Both supplied documents are marked synthetic demo evidence.
 
 ---
 
-## Turn 3: Follow-up: falsifiability
+## Turn 3: Follow-up: falsifiability (live in the recording)
 
 **Prompt:** What evidence would change your recommendation?
 
-*Latency 22.5 s · tool activity: File Search*
+*Latency 27.5 s · activity: Skill · strategy-research*
 
 **Answer:**
 
-**I would change from Pilot to Invest when Contoso demonstrates safe, attributable savings that customers will pay for—and can deliver them repeatedly at an acceptable cost.** A larger market forecast alone would not change my recommendation.
+**I would change Pilot to Invest only when two independent customers demonstrate attributable savings, safe operation, viable pricing, and more repeatable delivery.** I would move to Pause or Do not invest if those tests fail—not simply because a market forecast changes.
 
-The following are **proposed decision gates**, not results already achieved.
+The thresholds below are **proposed investment gates**, not results already achieved or existing Contoso policy.
 
-##### Evidence that would justify **Invest**
+##### Evidence that would move me to Invest
 
-| Gate | Observable evidence required | Why it matters |
-|---|---|---|
-| **Verified customer value** | Results from **two independent customers**, using a pre-agreed, independently reviewed measurement method that adjusts for weather, IT load, and equipment changes. Savings must exceed measurement uncertainty. | Breeze’s savings estimate lacked independent verification and had a short baseline and changing IT load (Project Breeze Pilot Retrospective, p. 1).  |
-| **Positive customer economics** | Both customers demonstrate positive net value after fees, implementation, metering, and operator effort, with payback acceptable to their finance sponsors. | Breeze did not establish willingness to pay or delivery cost (Project Breeze Pilot Retrospective, p. 2).  |
-| **Demonstrated willingness to pay** | At least one customer signs a paid continuation or rollout at economically viable terms—not simply a free pilot or expression of interest. | No approved budget was recorded for the existing sales signals (Sales and Customer Signals, p. 2).  |
-| **Repeatable delivery** | A second independent deployment shows reusable connectors, point mapping, and commissioning procedures, with materially lower engineering effort. Measured support costs support a credible margin model. | Different control vendors previously required substantial new integration work; second-site effort was close to first-site effort (Implementation Lessons, p. 1).  |
-| **Safe, sustained operation** | No recommendation-caused thermal breaches; all safety-related near-misses investigated and closed. Equipment-state, maintenance, approval, and rollback safeguards are validated under representative operating conditions. | Breeze had an operator-caught near-miss because an offline cooling unit’s status was not mapped (Project Breeze Pilot Retrospective, p. 2).  |
+| Test | Observable evidence required |
+|---|---|
+| **Realized savings** | At least **5% normalized cooling-energy reduction at each of two independent customers**, with measurement uncertainty excluding zero. Agree the metered equipment boundary and baseline beforehand; account for weather, IT load, equipment changes, and operator actions; obtain independent measurement review. Do not count reporting improvements as energy savings. |
+| **Willingness to pay and economics** | At least **one signed, priced continuation**, rather than an expression of interest. Verified avoided costs must exceed customer fees, implementation, metering, and operating costs; Contoso’s price must also cover delivery and support under a credible repeatable model. |
+| **Repeatable delivery** | The second comparable deployment requires **≤4 weeks of integration and at least 30% fewer engineering hours** than the first, through reusable connectors and mapping—not omitted safeguards or unpaid partner labor. |
+| **Operating safety** | No recommendation-related thermal-limit breach; equipment status and maintenance exclusions are demonstrably enforced, and operator approval and rollback procedures work. This would support investing in the **advisory product**, not authorize autonomous control. |
 
-The requirement for two independent customers, repeatable delivery, and a tested pricing hypothesis is already Contoso’s minimum continued-funding gate (Strategy Constraints, p. 1). My proposed criteria above make that gate more decision-ready.
+These tests address the actual weaknesses in Breeze: uncertain 8–14% savings, no pricing validation, seven-week integration, and a near-miss caused by missing equipment-status data. (Project Breeze Pilot Retrospective, pp. 1–2.)  Contoso’s existing stage gate separately requires measured value from two independent customers, repeatable delivery, and a pricing hypothesis tested with at least one customer. (Strategy Constraints, p. 1.)
 
-**I would not set a universal “10% savings” hurdle.** A smaller verified saving could be commercially attractive at a large, inexpensive-to-integrate site; a larger percentage could still be unattractive after delivery costs. The hurdle should be net value and viable economics, agreed before testing.
+**Seasonal persistence matters:** a short successful test would justify stage-gated expansion, not a proven annual savings claim. If the two-quarter incubation cannot establish seasonal performance, retain that uncertainty explicitly before broader scale funding.
 
-##### Evidence that would justify **Pause**
+##### Evidence that would move me away from Pilot
 
-- Design partners cannot secure usable telemetry, metering, operations and finance sponsors, or signed participation.
-- Baseline quality makes savings inconclusive rather than negative.
-- Security approvals or facility changes prevent a meaningful test within the incubation period.
+| Signal | Decision consequence |
+|---|---|
+| Within **six weeks**, we cannot secure two partners with usable data access, named operations and finance sponsors, and signed measurement/results-sharing agreements. | **Pause** deployment funding and resolve readiness through discovery. |
+| A recommendation causes a thermal-limit breach, or offline equipment and maintenance exclusions cannot reliably be enforced. | Immediately **Pause** live recommendations pending independent safety review. If remediation cannot fit the incubation constraints, **Do not invest** in the current approach. |
+| Both sites produce no economically meaningful savings under credible measurement, or neither customer accepts commercially viable pricing. | **Do not invest** in the current optimization proposition. Reporting could be assessed separately; it should not disguise a failed savings case. |
+| Second-site effort remains close to first-site effort and economics depend on substantial custom engineering. | **Pause** scale funding. If reusable integration or a viable partner model cannot resolve this within incubation, **Do not invest** in the current delivery model. |
+| A customer-controlled comparison shows an incumbent matches or beats our net value, and the buyer assigns no paid value to our reporting or workflow advantages. | **Do not invest** in a standalone competing product for that segment; assess partnership separately. |
 
-In those cases, resolve the specific prerequisite before further live testing. Do not treat missing evidence as either success or failure.
+These are plausible failure modes: internal lessons report substantial second-site integration work, while Litware already has an incumbent and requires comparative evidence. (Implementation Lessons, p. 1; Customer Interviews, p. 3.)
 
-##### Evidence that would justify **Do not invest**
+##### What would *not* change my recommendation
 
-- Properly measured savings are negligible or insufficient to cover total customer costs.
-- Customers decline economically viable pricing after seeing verified value.
-- Integration remains substantially bespoke, with no credible path to software-led margins.
-- Safety failures recur despite remediation.
-- Success requires Contoso to enter hardware manufacturing or installation—outside its stated investment scope (Strategy Constraints, p. 1).
+A larger global market forecast, more enthusiastic interviews, or another vendor savings claim would not justify Invest on its own. IEA’s November 2026 outlook supports growing electricity demand, but does not establish Contoso’s revenue opportunity.  Internal sales signals likewise recorded interest without approved budgets. (Sales and Customer Signals, p. 2.)
 
-##### What would *not* be enough
+**Next step:** agree these gates with Fabrikam and Northwind before starting the pilot, including how uncertainty and customer economics will be calculated. Missing evidence at the stage gate is not a pass.
 
-Another enthusiastic interview, a larger electricity-demand forecast, a vendor savings claim, or a higher before/after percentage from one site would not justify Invest. Nor would success in an advisory pilot justify autonomous control: automated physical action requires a separate safety case, Legal and Risk review, and executive approval (Strategy Constraints, p. 1).
+**Sources**
 
-**Next step:** Put these gates into signed pilot scorecards before deployment and review them at the two-quarter stage gate. If seasonal persistence remains unresolved, fund only a tightly bounded extension—not broad commercialization.
+**Public:** [IEA, World Energy Outlook 2026—Overview and key findings](https://www.iea.org/reports/world-energy-outlook-2026/overview-and-key-findings), November 2026.
+
+**Internal:** Project Breeze Pilot Retrospective, pp. 1–2; Strategy Constraints, p. 1; Implementation Lessons, p. 1; Customer Interviews, p. 3; Sales and Customer Signals, p. 2. All supplied internal documents are marked synthetic demo evidence.
 
 ---
 
@@ -224,188 +240,109 @@ Another enthusiastic interview, a larger electricity-demand forecast, a vendor s
 
 **Prompt:** Design the pilot.
 
-*Latency 73.3 s · tool activity: File Search*
-
-**Research plan (streamed before any tool call):**
-
-> I’ll design a two-quarter, advisory-only pilot around customer readiness, credible savings measurement, safety, and repeatable delivery economics. I’ll use Contoso’s interviews and implementation lessons to choose sites and scope, and primary measurement-and-verification guidance to define how results should be evaluated.
+*Latency 90.1 s · activity: Skill · strategy-research → Web Search*
 
 **Answer:**
 
-### Pilot design: Contoso Cooling Advisory
+### Pilot design: advisory cooling optimization
 
-**Run a two-customer, two-quarter pilot of operator-approved cooling recommendations with independently reviewed savings measurement.** Its purpose is to establish customer value, safety, willingness to pay, and repeatable delivery—not to demonstrate autonomous control.
+**Run a 26-week, two-customer pilot at Fabrikam and Northwind, with no automated write-back.** Its purpose is to decide whether Contoso should fund a repeatable advisory product—not to demonstrate autonomous control or claim annual savings prematurely.
 
-**Confidence: Medium.** The design addresses the gaps in Breeze, but customer participation, telemetry quality, and measurement feasibility must be confirmed before live testing. Everything below is a **proposed design**, unless attributed to an internal source.
+**Confidence: Medium.** The customers are plausible participants, but signed participation, Northwind’s telemetry quality, metering adequacy, and delivery capacity remain unconfirmed. All thresholds below are proposed pilot criteria; the supplied internal evidence is synthetic demo material.
 
-#### 1. Charter and scope
+#### 1. Objectives and participants
 
-| Item | Proposed design |
-|---|---|
-| **Primary question** | Can Contoso reduce cooling costs safely, beyond normal operating practice, at two independent customers with viable delivery economics? |
-| **Duration** | Up to two quarters, including onboarding, testing, commercial validation, and final review. |
-| **Sites** | One facility each at two independent customers. |
-| **Operating mode** | Read-only integration; operators manually approve and implement every change. |
-| **Product** | Explained recommendations, approval/audit workflow, and verified energy-and-cost reporting. |
-| **Excluded** | BMS write-back, autonomous control, GPU workload scheduling, liquid-cooling redesign, hardware installation, and fleet rollout. |
-| **Funding decision** | Invest, bounded extension, pause, or stop at the final gate. |
+Answer four questions: **Does it save energy? Will customers pay? Can delivery become repeatable? Can recommendations operate safely?**
 
-This fits Contoso’s incubation limits: up to eight people for two quarters, up to three design partners, and software-led delivery with partners handling physical work (Strategy Constraints, p. 1).
-
-#### 2. Customers and entry requirements
-
-##### Proposed design partners
-
-| Customer | Role and qualification |
-|---|---|
-| **Northwind—newest owned site** | Tests delivery in a safety-sensitive enterprise environment. Northwind explicitly offered this site for a pilot, requires engineer approval, and wants weather-normalized savings before rollout funding. Its telemetry and metering still need qualification (Customer Interviews, p. 2).  |
-| **Relecloud—owned modular site** | Tests a second independent deployment with good one-minute telemetry and recommendations-plus-reporting demand. Relecloud requires measurable savings within 90 days of pilot start (Customer Interviews, p. 4).  |
-| **Fabrikam—reserve or optional third partner** | Provides rich telemetry and prior operating experience. Use it for remediation or replace a candidate that fails readiness; another Fabrikam site does not create a second independent customer (Customer Interviews, p. 2).  |
-
-**No customer is enrolled merely because an interview expressed interest.** Before committing substantial engineering, each must provide:
-
-- Signed participation, a named operations sponsor, and a finance sponsor.
-- Written permission for telemetry export and internal sharing of measured results.
-- A facilities engineer authorized to approve changes and restore settings.
-- Usable cooling-energy and IT-load metering; verified equipment-state and alarm points.
-- One-minute telemetry for critical operating signals, or an approved metering remedy.
-- Historical data and a stable-enough facility configuration to support measurement.
-- Agreed measurement, commercial terms, stop rules, and operational responsibilities.
-
-These requirements address prior lessons: slow telemetry impaired optimization, security reviews took four to ten weeks, and engagements progressed more reliably with both operations and finance sponsors (Implementation Lessons, p. 1).
-
-**Relecloud-specific gate:** agree an honest day-90 evidence milestone at signing. Do not redefine “pilot start” after onboarding delays. If credible measurement cannot meet its deadline, defer that site rather than promise results.
-
-#### 3. Technical scope and operator workflow
-
-##### Build only what the pilot needs
-
-Reuse Contoso’s analytics, forecasting, edge deployment, and reporting foundations. Prioritize a reusable point-mapping layer, equipment-state awareness, measurement pipeline, and recommendation audit trail; those are gaps in the inventory (Capability Inventory, pp. 1–2).
-
-Start with **one engineer-selected cooling subsystem per site**, expanding only after safety review. Candidate actions include chilled-water or air-handler setpoint recommendations where the customer’s engineer confirms suitability. Do not assume every Breeze setpoint is appropriate at both facilities.
-
-##### Workflow
-
-1. Ingest and validate telemetry, equipment state, alarms, and maintenance schedules.
-2. Generate a small prioritized recommendation queue.
-3. Show the current/proposed setting, rationale, expected benefit, confidence, constraints, expiry, and rollback setting.
-4. Require the authorized operator to recheck current conditions and approve or reject.
-5. Record the actual setting change—not merely the approval.
-6. Monitor the response; invalidate further advice if conditions change.
-7. Log rejection reasons, operator effort, reversals, and outcomes.
-
-**Stale recommendations expire automatically.** Approval does not override an alarm, maintenance exclusion, missing equipment status, or an engineer-defined constraint.
-
-This directly addresses Breeze’s near-miss: a recommendation was accepted while an unmapped cooling unit was offline (Project Breeze Pilot Retrospective, p. 2).
-
-#### 4. Measurement and experimental design
-
-##### Primary outcomes
-
-Measure each site separately:
-
-- **Attributable cooling-energy savings:** kWh and percentage, with uncertainty.
-- **Realized electricity-cost savings:** apply actual tariffs to measured avoided consumption; count demand-charge savings only when demonstrated.
-- **Customer net value:** savings less fees, metering, implementation, and operator effort.
-- **Contoso economics:** onboarding hours, partner costs, cloud costs, tuning, and ongoing support.
-
-Track total-facility and IT energy as guardrails. Do not claim success by shifting consumption outside the cooling measurement boundary.
-
-##### Measurement plan—signed before recommendations
-
-**Boundary:** include the affected chillers, fans, pumps, and other relevant cooling equipment. If a component cannot be metered, narrow and disclose the claim rather than assume its saving.
-
-**Baseline:** seek a full season of usable history, preferably twelve months. Validate sensor calibration, timestamps, equipment configuration, and control sequences. Use held-out baseline periods to test model accuracy.
-
-**Counterfactual:** predict normal-practice cooling consumption under the reporting period’s weather, IT load, and equipment availability:
-
-> Estimated savings = adjusted normal-practice consumption − measured consumption
-
-**Comparator:** keep existing safe operating practice as the comparison—not an artificially inefficient setting. Where engineers approve, alternate comparable periods of normal practice and AI advisory operation, with appropriate stabilization periods. Randomize the schedule only where operationally acceptable. Otherwise use a pre-specified normalized baseline and disclose weaker causal attribution.
-
-**Analysis controls:**
-
-- Pre-register outcomes, exclusions, model changes, and treatment of missing data.
-- Record maintenance, migrations, equipment upgrades, and unrelated efficiency work.
-- Include zero-impact periods and rejected recommendations in the deployed-product result.
-- Report results by site; do not pool two sites to hide a failure.
-- Have an independent M&V specialist review the design and final calculations.
-- Establish the minimum detectable saving and required observation period before testing.
-
-Breeze lacked independent verification, used a three-week baseline, omitted separate fan metering, and experienced changing weather and IT load (Project Breeze Pilot Retrospective, p. 1).
-
-**Seasonal limitation:** six months cannot automatically prove annual persistence. Any annualized figure must be labeled as modeled, with coverage and uncertainty disclosed. Unsupported seasons remain an open gate.
-
-#### 5. Safety, security, and stop rules
-
-The customer’s facilities engineer sets equipment-specific bounds, maximum step sizes, stabilization periods, and acceptable thermal margins. **No generic temperature limit is imposed by Contoso.**
-
-| Trigger | Required action |
-|---|---|
-| Missing/stale critical telemetry, unknown equipment state, active excluded alarm, or maintenance | Suppress recommendations immediately. |
-| A guardrail is approached or crossed | Operator restores the last approved safe setting; suspend the affected recommendation class. |
-| Recommendation-related near-miss | Suspend affected live testing, investigate, remediate, and require documented reapproval. |
-| Recommendation-related thermal breach or service impact | Halt affected-site testing and escalate to customer operations, Contoso Risk, and the pilot steering group. |
-| Unresolved attribution or persistent measurement failure | Stop savings claims; continue only approved diagnostic work. |
-| Material security incident | Disable the connection and follow the customer’s incident process. |
-
-Use customer-approved read-only access, least privilege, tenant isolation, audit logs, and an edge/export architecture approved through OT security review. Loss of Contoso connectivity must leave existing cooling operation unchanged.
-
-Advisory success will **not** authorize automation. Automated physical action requires a separate safety case, Legal and Risk review, and executive approval (Strategy Constraints, p. 1).
-
-#### 6. Schedule, staffing, and commercial test
-
-##### Two-quarter schedule
-
-| Phase | Timing | Exit requirement |
+| Participant | Site and rationale | Conditions before admission |
 |---|---|---|
-| **Qualification and contracting** | Weeks 1–2 | Two signed candidates; sponsors, data feasibility, commercial terms, and partner scope agreed. |
-| **Security, integration, baseline validation** | Weeks 2–8 | Approved access, validated mapping/metering, signed M&V plan. Capture and compare engineering hours. |
-| **Shadow operation** | Weeks 8–10 | Recommendations withheld from implementation; engineer reviews and failure-mode tests passed. |
-| **Bounded live advisory** | Weeks 10–22 | Controlled expansion; weekly safety/value reviews; Relecloud evidence report by day 90. |
-| **Verification and commercial decision** | Weeks 23–26 | Independent results, full cost accounting, paid continuation decision, investment memo. |
+| **Fabrikam Financial** | Its 4 MW enterprise site previously hosted Breeze. Current discovery records one-minute BMS/DCIM telemetry and interest in savings reporting. It provides continuity, but is not a new-customer replication. (Customer Interviews, p. 2; Project Breeze Pilot Retrospective, p. 1.)  | Confirm current access and configuration; instrument the claimed cooling boundary; identify operations and finance sponsors. |
+| **Northwind Health Systems** | Its newest site has BACnet/IP access and an explicitly willing pilot host. It supplies the second independent customer and a healthcare operating context. Every change must receive facilities-engineer approval. (Customer Interviews, p. 2.)  | Verify one-minute telemetry, equipment-status visibility, export rights, and adequate energy metering; no clinical-system changes. |
+| **Relecloud—reserve only** | Good telemetry at its owned site, but its sponsor requires measurable savings within 90 days of pilot start. (Customer Interviews, p. 4.)  | Admit only if readiness allows that deadline; do not redefine when its 90-day clock starts. |
 
-These are planning windows, not guarantees. Failed gates do not compress safety work to preserve the calendar.
+Use **two active partners**. Do not substitute Fabrikam’s second site for a second independent customer. Before week 6, require signed access, results-sharing, measurement, and participation agreements plus named operations and finance sponsors. Contoso permits up to three design partners and requires two independent customers at the funding gate. (Strategy Constraints, p. 1.)
 
-##### Team and budget
+#### 2. Scope and operating safeguards
 
-Reserve an eight-person core: pilot/product lead, two integration engineers, two ML/data scientists, one platform engineer, one QA/safety engineer, and one commercial/finance lead. Contract HVAC and independent M&V expertise; use shared security and Legal support.
+**In scope:** read-only telemetry ingestion; explained recommendations for a small, engineer-approved set of existing cooling setpoints; operator workflow; energy/cost reporting; reusable point mapping.
 
-This requires explicit capacity allocation: Contoso’s current solution-engineering pool is shared, and mechanical partner relationships are not yet contracted (Capability Inventory, p. 2).
+**Out of scope:** autonomous or supervised write-back, IT workload scheduling, liquid-cooling redesign, hardware manufacturing, and portfolio-wide deployment. Customer or contracted partners handle any metering installation. Contoso’s guardrails favor software leverage and partners for physical work. (Strategy Constraints, p. 1.)
 
-Approve a costed ceiling covering loaded staff, partners, infrastructure, travel, and contingency. **Do not invent a dollar budget before staffing rates and partner quotes are available.** Release funding at readiness and live-operation gates.
+Before any live recommendation:
 
-##### Commercial experiment
+- The customer’s qualified facilities engineer defines approved operating bounds, change rates, thermal limits, and rollback procedures. Existing BMS interlocks remain authoritative.
+- Map and validate equipment status, alarms, redundancy, and maintenance schedules. Suppress recommendations when required data is stale, missing, inconsistent, or outside validated conditions; visibly notify operators and log the reason.
+- Begin in shadow mode. Each live recommendation shows its rationale, expected effect, applicable equipment, expiry, and rollback action. An authorized operator approves, applies, and records every change.
+- Any recommendation-related thermal-limit breach, credible near-miss, or unsafe advice stops live recommendations at that site. Resume only after root-cause correction and customer safety sign-off. Missing telemetry pauses advice, not the cooling plant.
 
-- Offer a priced pilot with transparent discounts and separately identified customer-funded physical work.
-- Before live testing, present a priced annual continuation proposal with defined service scope.
-- Record procurement decisions and objections.
-- Require at least one paid continuation at viable terms for Invest.
-- Do not use savings-share as the default until measurement and liability terms are established.
+These safeguards address Breeze’s near-miss: an offline CRAH unit’s status was not mapped. (Project Breeze Pilot Retrospective, p. 2.)  A breach is an automatic failure of the pilot safety gate; zero breaches alone is not proof of safety.
 
-#### 7. Final decision scorecard
+#### 3. Measurement and attribution
 
-All thresholds must be signed before live testing.
+**Agree the measurement plan with customer finance and an independent M&V reviewer before interventions.** Use system-level isolation consistent with DOE FEMP Option B: measure relevant parameters of the targeted system before and after intervention. FEMP’s 2024 guidelines and September 2025 data-center addendum provide the methodological reference—not evidence that Contoso will save a particular percentage.
 
-| Dimension | Proposed pass condition |
+##### Boundary and instrumentation
+
+Define the cooling equipment included at each site: chillers, cooling towers, pumps, and affected CRAH fans where applicable. Meter those loads, plus IT electrical load, local weather, rack inlet temperatures, equipment status, setpoints, and operating schedules. Use one-minute or better telemetry with synchronized timestamps and documented meter accuracy.
+
+Do not label chiller-only savings as total cooling savings. If metering is incomplete, narrow the claim or defer admission. Whole-site energy and PUE are secondary checks, not substitutes for cooling attribution.
+
+##### Baseline and comparison
+
+Request **12 months of historical data**, with at least one full relevant season where usable; supplement it with **4–6 weeks of prospective business-as-usual data**. Historical data is not presumed usable simply because it exists. Validate configuration continuity, completeness, meter accuracy, and coverage of expected weather/load conditions. Internal lessons recommend a full-season weather-normalized baseline where possible. (Implementation Lessons, p. 1.)
+
+Fit a site-specific baseline to measured cooling electricity using weather, IT load, and operating conditions. Validate it on held-out baseline periods, freeze the method before intervention, and preregister exclusions and non-routine adjustment rules. Do not adjust away variables changed by the intervention itself.
+
+Where customer engineering approves, use prescheduled business-as-usual versus advisory periods, with adequate settling time and randomized ordering. Choose the block length with the M&V reviewer based on plant dynamics; never compromise safety to preserve the experiment. If crossover is infeasible, use the adjusted baseline and disclose its weaker causal attribution.
+
+**Savings = predicted business-as-usual cooling kWh under reporting-period conditions − measured cooling kWh.** Report cumulative kWh, percentage savings, uncertainty, operating conditions, rejected advice, and non-routine changes. Include unfavorable periods; do not cherry-pick accepted recommendations or low-energy weeks. Analyze each customer separately.
+
+Use baseline variability and autocorrelation to determine whether the available test duration can distinguish a 5% effect. Report **95% uncertainty intervals**, including measurement and model uncertainty. A noisy result is **inconclusive**, not zero savings or a pass. Do not extrapolate outside validated conditions or claim annual persistence from a partial-season test.
+
+#### 4. Schedule and gates
+
+| Weeks | Work and exit requirement |
 |---|---|
-| **Value** | Both independent customers show positive attributable savings exceeding measurement uncertainty and acceptable net economics. |
-| **Safety** | No recommendation-caused thermal breach or service impact; every near-miss closed and safeguards revalidated. |
-| **Demand** | At least one signed paid continuation at economically viable terms. |
-| **Repeatability** | Second-site onboarding demonstrates reusable assets and lower like-for-like engineering effort. Suggested target: **30% reduction**, explicitly a proposed management target—not an established benchmark. |
-| **Contoso economics** | Measured delivery/support costs support the agreed margin model without relying on unpaid bespoke engineering. |
-| **Persistence** | Evidence covers the operating conditions claimed; missing seasons are not represented as validated. |
+| **1–6: readiness** | Signed partners, sponsors, OT/security review, metering audit, historical-data assessment, measurement agreement, safety envelope, and priced-continuation proposal. Begin integrations as approvals permit. No live advice. |
+| **3–10: integration and baseline** | Stagger customer onboarding to reuse connectors and mapping. Collect prospective baseline; validate status/maintenance inputs; complete shadow-mode review. Live launch requires engineering and M&V sign-off. |
+| **11–22: advisory test** | Up to 12 weeks of approved recommendations and comparison periods. Weekly operations review; monthly finance reports; track support and integration effort. |
+| **23–26: decision** | Independent measurement review, delivery-cost analysis, customer pricing decision, safety review, and investment-committee stage gate. |
 
-**Invest** only if the commercial, delivery, safety, and value gates pass. **Bounded extension** if results are credible but seasonal coverage remains unresolved. **Pause** for remediable readiness or measurement gaps. **Stop** for weak net value, rejected viable pricing, persistent bespoke delivery, or unresolved safety failures.
+OT reviews previously took 4–10 weeks, so this is a conditional schedule, not a promise. (Implementation Lessons, p. 1.)  If access slips or the measurement plan requires more observations, reduce scope or report an incomplete test. Do not compress safety reviews or automatically extend funding beyond the two-quarter cap.
 
-#### 8. Immediate authorization request
+#### 5. Success criteria and economics
 
-Approve **qualification and contracting first**, not unconditional live deployment. Within two weeks, the pilot lead should return with:
+| Dimension | Proposed pass criterion |
+|---|---|
+| **Measured value** | Each customer achieves **≥5% normalized cooling-energy savings**, with its 95% uncertainty interval excluding zero. Both must pass; a pooled average cannot hide a failing site. |
+| **Safety** | Zero recommendation-related thermal-limit breaches, no unresolved near-misses, and demonstrated enforcement of data-quality, equipment-status, approval, and rollback safeguards. |
+| **Commercial validation** | At least one customer signs a priced continuation. Customer economics are positive after fees, implementation, metering, and operator effort; pricing covers Contoso’s credible delivery/support costs. |
+| **Repeatability** | Second comparable integration takes **≤4 elapsed weeks** from agreed prerequisites being available and **≥30% fewer engineering hours** than the first. Also disclose end-to-end calendar time, access delays, site complexity, partner costs, and prior Breeze reuse. |
 
-1. Two signed design-partner agreements.
-2. A costed staffing and partner plan.
-3. Site-specific measurement feasibility and day-90 commitments.
-4. Draft safety and experimental protocols.
-5. Priced pilot and continuation offers.
+Do not make the delivery comparison artificially favorable. If sites differ too much, report component-level reuse and retain repeatability as unresolved rather than declaring a pass.
 
-**The governing principle: earn the right to expand through verified results—not recommendation volume or optimistic savings percentages.**
+Calculate avoided electricity cost using actual applicable tariffs. Include demand-charge savings only when billing data supports them. Record customer implementation costs and all Contoso labor, cloud, partner, M&V, and support costs. Separate measured-period value from any qualified annual projection. Offer a fixed-fee continuation first; do not commit to savings-share terms before attribution and liability are agreed.
+
+Track recommendation acceptance, rejection reasons, operator minutes, support incidents, and data completeness as diagnostics. High acceptance is not itself success: Breeze achieved 61% acceptance without proving commercial savings. (Project Breeze Pilot Retrospective, p. 1.)
+
+#### 6. Resourcing and funding
+
+Use a team of **up to eight people**: one pilot/product lead, two integration engineers, one data engineer, one ML engineer, one platform/security engineer, one qualified HVAC specialist, and one independent M&V specialist. Contractor and part-time allocations must fit the approved staffing envelope; use normal corporate Legal/Risk review rather than assuming additional dedicated capacity.
+
+This is a requested allocation, not available headcount: Contoso currently has roughly six shared solution engineers and no licensed mechanical engineer. Secure capacity and a contracted domain specialist before committing dates. (Capability Inventory, pp. 1–2.)
+
+Approve a **not-to-exceed budget before launch**, based on named staffing allocations and supplier quotes: labor + cloud + integration/metering partners + independent M&V + explicit contingency. No defensible dollar amount is available in the supplied evidence. Release funding in readiness and live-test tranches within the existing two-quarter cap. (Strategy Constraints, p. 1.)
+
+#### 7. Final decision and durable outputs
+
+**Invest in staged advisory-product expansion** only if both customers pass value and safety gates, at least one accepts viable pricing, and delivery shows credible reuse. This does not authorize automated control, which requires a separate safety case, Legal/Risk review, and executive approval. (Strategy Constraints, p. 1.)
+
+**Pause** if participation, measurement precision, safety remediation, or repeatability remains unresolved. **Do not invest in the current proposition** if credible tests show uneconomic savings at both sites or customers reject viable pricing. One successful site is insufficient for scale funding.
+
+Regardless of outcome, preserve the signed M&V plan, versioned data/model records, reusable connector and point map, intervention/incident logs, independently reviewed site results, delivery-cost ledger, and pricing responses. The pilot must explain whether failure came from weak value, inadequate evidence, integration cost, or buyer economics—not merely produce a demo.
+
+#### Sources
+
+**Public:** DOE FEMP, [M&V Guidelines, Version 5.0](https://www.energy.gov/sites/default/files/2024-10/mv_guide_5_0.pdf), 2024; [Data Center Addendum](https://www.energy.gov/sites/default/files/2025-09/femp_mv_5_0_data-center-addendum_092025.pdf), September 2025.
+
+**Internal:** Customer Interviews, pp. 2, 4; Project Breeze Pilot Retrospective, pp. 1–2; Implementation Lessons, p. 1; Capability Inventory, pp. 1–2; Strategy Constraints, p. 1. All supplied internal documents are marked synthetic demo evidence.
